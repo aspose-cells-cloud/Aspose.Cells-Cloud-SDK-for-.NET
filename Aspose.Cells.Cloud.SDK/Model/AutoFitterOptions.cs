@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents all auto fitter options.
@@ -42,61 +35,50 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Gets and set the type of auto fitting row height of merged cells.
         /// </summary>
-        public virtual string AutoFitMergedCellsType { get; set; }
+        [JsonPropertyName("AutoFitMergedCellsType")]
+        public string? AutoFitMergedCellsType { get; set; }
 
         /// <summary>
         /// Ignores the hidden rows/columns.
         /// </summary>
-        public virtual bool? IgnoreHidden { get; set; }
+        [JsonPropertyName("IgnoreHidden")]
+        public bool? IgnoreHidden { get; set; }
 
         /// <summary>
         /// Indicates whether only fit the rows which height are not customed.
         /// </summary>
-        public virtual bool? OnlyAuto { get; set; }
+        [JsonPropertyName("OnlyAuto")]
+        public bool? OnlyAuto { get; set; }
 
         /// <summary>
         /// Gets or sets default edit language.
         /// </summary>
-        public virtual string DefaultEditLanguage { get; set; }
+        [JsonPropertyName("DefaultEditLanguage")]
+        public string? DefaultEditLanguage { get; set; }
 
         /// <summary>
         /// Gets and sets the max row height(in unit of Point) when autofitting rows.
         /// </summary>
-        public virtual double? MaxRowHeight { get; set; }
+        [JsonPropertyName("MaxRowHeight")]
+        public double? MaxRowHeight { get; set; }
 
         /// <summary>
         /// Gets and sets the type of auto fitting wrapped text.
         /// </summary>
-        public virtual string AutoFitWrappedTextType { get; set; }
+        [JsonPropertyName("AutoFitWrappedTextType")]
+        public string? AutoFitWrappedTextType { get; set; }
 
         /// <summary>
         /// Gets and sets the formatted strategy.
         /// </summary>
-        public virtual string FormatStrategy { get; set; }
+        [JsonPropertyName("FormatStrategy")]
+        public string? FormatStrategy { get; set; }
 
         /// <summary>
         /// Indicates whether fit for rendering purpose.
         /// </summary>
-        public virtual bool? ForRendering { get; set; }
+        [JsonPropertyName("ForRendering")]
+        public bool? ForRendering { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AutoFitterOptions {\n");
-            sb.Append("  AutoFitMergedCellsType: ").Append(this.AutoFitMergedCellsType).Append("\n");
-            sb.Append("  IgnoreHidden: ").Append(this.IgnoreHidden).Append("\n");
-            sb.Append("  OnlyAuto: ").Append(this.OnlyAuto).Append("\n");
-            sb.Append("  DefaultEditLanguage: ").Append(this.DefaultEditLanguage).Append("\n");
-            sb.Append("  MaxRowHeight: ").Append(this.MaxRowHeight).Append("\n");
-            sb.Append("  AutoFitWrappedTextType: ").Append(this.AutoFitWrappedTextType).Append("\n");
-            sb.Append("  FormatStrategy: ").Append(this.FormatStrategy).Append("\n");
-            sb.Append("  ForRendering: ").Append(this.ForRendering).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

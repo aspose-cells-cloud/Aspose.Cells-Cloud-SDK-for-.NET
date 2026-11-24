@@ -25,180 +25,162 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// ImageOrPrintOptions.
+    /// Model ImageOrPrintOptions.
     /// </summary>
     public class ImageOrPrintOptions
     {
         /// <summary>
         /// Gets or sets TextCrossType.
         /// </summary>
-        public virtual string TextCrossType { get; set; }
+        [JsonPropertyName("TextCrossType")]
+        public string? TextCrossType { get; set; }
 
         /// <summary>
         /// Gets or sets GridlineType.
         /// </summary>
-        public virtual string GridlineType { get; set; }
+        [JsonPropertyName("GridlineType")]
+        public string? GridlineType { get; set; }
 
         /// <summary>
         /// Gets or sets OutputBlankPageWhenNothingToPrint.
         /// </summary>
-        public virtual bool? OutputBlankPageWhenNothingToPrint { get; set; }
+        [JsonPropertyName("OutputBlankPageWhenNothingToPrint")]
+        public bool? OutputBlankPageWhenNothingToPrint { get; set; }
 
         /// <summary>
         /// Gets or sets CheckWorkbookDefaultFont.
         /// </summary>
-        public virtual bool? CheckWorkbookDefaultFont { get; set; }
+        [JsonPropertyName("CheckWorkbookDefaultFont")]
+        public bool? CheckWorkbookDefaultFont { get; set; }
 
         /// <summary>
         /// Gets or sets DefaultFont.
         /// </summary>
-        public virtual string DefaultFont { get; set; }
+        [JsonPropertyName("DefaultFont")]
+        public string? DefaultFont { get; set; }
 
         /// <summary>
         /// Gets or sets IsOptimized.
         /// </summary>
-        public virtual bool? IsOptimized { get; set; }
+        [JsonPropertyName("IsOptimized")]
+        public bool? IsOptimized { get; set; }
 
         /// <summary>
         /// Gets or sets PageCount.
         /// </summary>
-        public virtual int? PageCount { get; set; }
+        [JsonPropertyName("PageCount")]
+        public int? PageCount { get; set; }
 
         /// <summary>
         /// Gets or sets PageIndex.
         /// </summary>
-        public virtual int? PageIndex { get; set; }
+        [JsonPropertyName("PageIndex")]
+        public int? PageIndex { get; set; }
 
         /// <summary>
         /// Gets or sets IsFontSubstitutionCharGranularity.
         /// </summary>
-        public virtual bool? IsFontSubstitutionCharGranularity { get; set; }
+        [JsonPropertyName("IsFontSubstitutionCharGranularity")]
+        public bool? IsFontSubstitutionCharGranularity { get; set; }
 
         /// <summary>
         /// Gets or sets Transparent.
         /// </summary>
-        public virtual bool? Transparent { get; set; }
+        [JsonPropertyName("Transparent")]
+        public bool? Transparent { get; set; }
 
         /// <summary>
         /// Gets or sets OnlyArea.
         /// </summary>
-        public virtual bool? OnlyArea { get; set; }
+        [JsonPropertyName("OnlyArea")]
+        public bool? OnlyArea { get; set; }
 
         /// <summary>
         /// Gets or sets SVGFitToViewPort.
         /// </summary>
-        public virtual bool? SVGFitToViewPort { get; set; }
+        [JsonPropertyName("SVGFitToViewPort")]
+        public bool? SVGFitToViewPort { get; set; }
 
         /// <summary>
         /// Gets or sets EmbededImageNameInSvg.
         /// </summary>
-        public virtual string EmbededImageNameInSvg { get; set; }
+        [JsonPropertyName("EmbededImageNameInSvg")]
+        public string? EmbededImageNameInSvg { get; set; }
 
         /// <summary>
         /// Gets or sets AllColumnsInOnePagePerSheet.
         /// </summary>
-        public virtual bool? AllColumnsInOnePagePerSheet { get; set; }
+        [JsonPropertyName("AllColumnsInOnePagePerSheet")]
+        public bool? AllColumnsInOnePagePerSheet { get; set; }
 
         /// <summary>
         /// Gets or sets PrintWithStatusDialog.
         /// </summary>
-        public virtual bool? PrintWithStatusDialog { get; set; }
+        [JsonPropertyName("PrintWithStatusDialog")]
+        public bool? PrintWithStatusDialog { get; set; }
 
         /// <summary>
         /// Gets or sets HorizontalResolution.
         /// </summary>
-        public virtual int? HorizontalResolution { get; set; }
+        [JsonPropertyName("HorizontalResolution")]
+        public int? HorizontalResolution { get; set; }
 
         /// <summary>
         /// Gets or sets VerticalResolution.
         /// </summary>
-        public virtual int? VerticalResolution { get; set; }
+        [JsonPropertyName("VerticalResolution")]
+        public int? VerticalResolution { get; set; }
 
         /// <summary>
         /// Gets or sets DefaultEditLanguage.
         /// </summary>
-        public virtual string DefaultEditLanguage { get; set; }
+        [JsonPropertyName("DefaultEditLanguage")]
+        public string? DefaultEditLanguage { get; set; }
 
         /// <summary>
         /// Gets or sets TiffColorDepth.
         /// </summary>
-        public virtual string TiffColorDepth { get; set; }
+        [JsonPropertyName("TiffColorDepth")]
+        public string? TiffColorDepth { get; set; }
 
         /// <summary>
         /// Gets or sets TiffCompression.
         /// </summary>
-        public virtual string TiffCompression { get; set; }
+        [JsonPropertyName("TiffCompression")]
+        public string? TiffCompression { get; set; }
 
         /// <summary>
         /// Gets or sets PrintingPage.
         /// </summary>
-        public virtual string PrintingPage { get; set; }
+        [JsonPropertyName("PrintingPage")]
+        public string? PrintingPage { get; set; }
 
         /// <summary>
         /// Gets or sets Quality.
         /// </summary>
-        public virtual int? Quality { get; set; }
+        [JsonPropertyName("Quality")]
+        public int? Quality { get; set; }
 
         /// <summary>
         /// Gets or sets ImageType.
         /// </summary>
-        public virtual string ImageType { get; set; }
+        [JsonPropertyName("ImageType")]
+        public string? ImageType { get; set; }
 
         /// <summary>
         /// Gets or sets OnePagePerSheet.
         /// </summary>
-        public virtual bool? OnePagePerSheet { get; set; }
+        [JsonPropertyName("OnePagePerSheet")]
+        public bool? OnePagePerSheet { get; set; }
 
         /// <summary>
         /// Gets or sets TiffBinarizationMethod.
         /// </summary>
-        public virtual string TiffBinarizationMethod { get; set; }
+        [JsonPropertyName("TiffBinarizationMethod")]
+        public string? TiffBinarizationMethod { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ImageOrPrintOptions {\n");
-            sb.Append("  TextCrossType: ").Append(this.TextCrossType).Append("\n");
-            sb.Append("  GridlineType: ").Append(this.GridlineType).Append("\n");
-            sb.Append("  OutputBlankPageWhenNothingToPrint: ").Append(this.OutputBlankPageWhenNothingToPrint).Append("\n");
-            sb.Append("  CheckWorkbookDefaultFont: ").Append(this.CheckWorkbookDefaultFont).Append("\n");
-            sb.Append("  DefaultFont: ").Append(this.DefaultFont).Append("\n");
-            sb.Append("  IsOptimized: ").Append(this.IsOptimized).Append("\n");
-            sb.Append("  PageCount: ").Append(this.PageCount).Append("\n");
-            sb.Append("  PageIndex: ").Append(this.PageIndex).Append("\n");
-            sb.Append("  IsFontSubstitutionCharGranularity: ").Append(this.IsFontSubstitutionCharGranularity).Append("\n");
-            sb.Append("  Transparent: ").Append(this.Transparent).Append("\n");
-            sb.Append("  OnlyArea: ").Append(this.OnlyArea).Append("\n");
-            sb.Append("  SVGFitToViewPort: ").Append(this.SVGFitToViewPort).Append("\n");
-            sb.Append("  EmbededImageNameInSvg: ").Append(this.EmbededImageNameInSvg).Append("\n");
-            sb.Append("  AllColumnsInOnePagePerSheet: ").Append(this.AllColumnsInOnePagePerSheet).Append("\n");
-            sb.Append("  PrintWithStatusDialog: ").Append(this.PrintWithStatusDialog).Append("\n");
-            sb.Append("  HorizontalResolution: ").Append(this.HorizontalResolution).Append("\n");
-            sb.Append("  VerticalResolution: ").Append(this.VerticalResolution).Append("\n");
-            sb.Append("  DefaultEditLanguage: ").Append(this.DefaultEditLanguage).Append("\n");
-            sb.Append("  TiffColorDepth: ").Append(this.TiffColorDepth).Append("\n");
-            sb.Append("  TiffCompression: ").Append(this.TiffCompression).Append("\n");
-            sb.Append("  PrintingPage: ").Append(this.PrintingPage).Append("\n");
-            sb.Append("  Quality: ").Append(this.Quality).Append("\n");
-            sb.Append("  ImageType: ").Append(this.ImageType).Append("\n");
-            sb.Append("  OnePagePerSheet: ").Append(this.OnePagePerSheet).Append("\n");
-            sb.Append("  TiffBinarizationMethod: ").Append(this.TiffBinarizationMethod).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

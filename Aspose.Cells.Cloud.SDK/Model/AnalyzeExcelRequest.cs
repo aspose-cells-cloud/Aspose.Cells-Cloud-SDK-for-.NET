@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Can you please provide the features that you would like me to summarize for the class?
@@ -40,33 +34,23 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class AnalyzeExcelRequest
     {
         /// <summary>
-        /// The class has a property called "Files" that is a list of FileInfo objects with a default value of an empty list.
+        /// The class has a property called "Files" that is a list of FileInfo objects with a default value of
+        /// an empty list.
         /// </summary>
-        public virtual IList<FileInfo> Files { get; set; }
+        [JsonPropertyName("Files")]
+        public List<FileInfo>? Files { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets NeedThumbnail.
         /// </summary>
-        public virtual bool? NeedThumbnail { get; set; }
+        [JsonPropertyName("NeedThumbnail")]
+        public bool? NeedThumbnail { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets BuildSuggestoinSheet.
         /// </summary>
-        public virtual bool? BuildSuggestoinSheet { get; set; }
+        [JsonPropertyName("BuildSuggestoinSheet")]
+        public bool? BuildSuggestoinSheet { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AnalyzeExcelRequest {\n");
-            sb.Append("  Files: ").Append(this.Files).Append("\n");
-            sb.Append("  NeedThumbnail: ").Append(this.NeedThumbnail).Append("\n");
-            sb.Append("  BuildSuggestoinSheet: ").Append(this.BuildSuggestoinSheet).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

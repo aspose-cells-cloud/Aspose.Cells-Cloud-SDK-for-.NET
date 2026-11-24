@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the Worksheets Response.
@@ -40,33 +33,11 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class WorksheetsResponse : CellsCloudResponse
     {
         /// <summary>
-        /// Property `Worksheets` of type `Worksheets` with the XML element name "worksheets" is defined in the class.
+        /// Property `Worksheets` of type `Worksheets` with the XML element name "worksheets" is defined in the
+        /// class.
         /// </summary>
-        public virtual Worksheets Worksheets { get; set; }
+        [JsonPropertyName("Worksheets")]
+        public Worksheets? Worksheets { get; set; }
 
-        /// <summary>
-        /// Gets or sets Code.
-        /// </summary>
-        public override int? Code { get; set; }
-
-        /// <summary>
-        /// Gets or sets Status.
-        /// </summary>
-        public override string Status { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class WorksheetsResponse {\n");
-            sb.Append("  Worksheets: ").Append(this.Worksheets).Append("\n");
-            sb.Append("  Code: ").Append(this.Code).Append("\n");
-            sb.Append("  Status: ").Append(this.Status).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

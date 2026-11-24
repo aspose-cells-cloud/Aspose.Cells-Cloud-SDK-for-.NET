@@ -25,73 +25,48 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents tile picture as texture.
-    ///            
     /// </summary>
     public class TilePicOption
     {
         /// <summary>
         /// Gets or sets the X offset for tiling picture.
-        ///  
         /// </summary>
-        public virtual double? OffsetX { get; set; }
+        [JsonPropertyName("OffsetX")]
+        public double? OffsetX { get; set; }
 
         /// <summary>
         /// Gets or sets the Y offset for tiling picture.
-        ///  
         /// </summary>
-        public virtual double? OffsetY { get; set; }
+        [JsonPropertyName("OffsetY")]
+        public double? OffsetY { get; set; }
 
         /// <summary>
         /// Gets or sets the X scale for tiling picture.
-        ///  
         /// </summary>
-        public virtual double? ScaleX { get; set; }
+        [JsonPropertyName("ScaleX")]
+        public double? ScaleX { get; set; }
 
         /// <summary>
         /// Gets or sets the Y scale for tiling picture.
-        ///  
         /// </summary>
-        public virtual double? ScaleY { get; set; }
+        [JsonPropertyName("ScaleY")]
+        public double? ScaleY { get; set; }
 
         /// <summary>
         /// Gets or sets the alignment for tiling.
-        ///  
         /// </summary>
-        public virtual string AlignmentType { get; set; }
+        [JsonPropertyName("AlignmentType")]
+        public string? AlignmentType { get; set; }
 
         /// <summary>
         /// Gets or sets the mirror type for tiling.
-        ///  
         /// </summary>
-        public virtual string MirrorType { get; set; }
+        [JsonPropertyName("MirrorType")]
+        public string? MirrorType { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class TilePicOption {\n");
-            sb.Append("  OffsetX: ").Append(this.OffsetX).Append("\n");
-            sb.Append("  OffsetY: ").Append(this.OffsetY).Append("\n");
-            sb.Append("  ScaleX: ").Append(this.ScaleX).Append("\n");
-            sb.Append("  ScaleY: ").Append(this.ScaleY).Append("\n");
-            sb.Append("  AlignmentType: ").Append(this.AlignmentType).Append("\n");
-            sb.Append("  MirrorType: ").Append(this.MirrorType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

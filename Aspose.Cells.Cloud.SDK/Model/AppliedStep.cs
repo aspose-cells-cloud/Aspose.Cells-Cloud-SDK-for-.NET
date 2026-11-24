@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Each data manipulation step that is performed when you get the query data.
@@ -42,25 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Data manipulation step name.
         /// </summary>
-        public virtual string StepName { get; set; }
+        [JsonPropertyName("StepName")]
+        public string? StepName { get; set; }
 
         /// <summary>
         /// Data manipulation name.
         /// </summary>
-        public virtual AppliedOperate AppliedOperate { get; set; }
+        [JsonPropertyName("AppliedOperate")]
+        public AppliedOperate? AppliedOperate { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AppliedStep {\n");
-            sb.Append("  StepName: ").Append(this.StepName).Append("\n");
-            sb.Append("  AppliedOperate: ").Append(this.AppliedOperate).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

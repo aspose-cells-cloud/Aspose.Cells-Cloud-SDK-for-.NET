@@ -25,96 +25,50 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// I'm happy to help! Could you please provide me with the features you would like me to summarize into a class summary?
+    /// I'm happy to help! Could you please provide me with the features you would like me to summarize into
+    /// a class summary?
     /// </summary>
     public class ImportCSVDataOption : ImportOption
     {
         /// <summary>
         /// A property named SeparatorString of type string that can be accessed and modified publicly.
         /// </summary>
-        public virtual string SeparatorString { get; set; }
+        [JsonPropertyName("SeparatorString")]
+        public string? SeparatorString { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets ConvertNumericData.
         /// </summary>
-        public virtual bool? ConvertNumericData { get; set; }
+        [JsonPropertyName("ConvertNumericData")]
+        public bool? ConvertNumericData { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets FirstRow.
         /// </summary>
-        public virtual int? FirstRow { get; set; }
+        [JsonPropertyName("FirstRow")]
+        public int? FirstRow { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets FirstColumn.
         /// </summary>
-        public virtual int? FirstColumn { get; set; }
+        [JsonPropertyName("FirstColumn")]
+        public int? FirstColumn { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets SourceFile.
         /// </summary>
-        public virtual string SourceFile { get; set; }
+        [JsonPropertyName("SourceFile")]
+        public string? SourceFile { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets CustomParsers.
         /// </summary>
-        public virtual IList<CustomParserConfig> CustomParsers { get; set; }
+        [JsonPropertyName("CustomParsers")]
+        public List<CustomParserConfig>? CustomParsers { get; set; }
 
-        /// <summary>
-        /// Gets or sets DestinationWorksheet.
-        /// </summary>
-        public override string DestinationWorksheet { get; set; }
-
-        /// <summary>
-        /// Gets or sets IsInsert.
-        /// </summary>
-        public override bool? IsInsert { get; set; }
-
-        /// <summary>
-        /// Gets or sets ImportDataType.
-        /// </summary>
-        public override string ImportDataType { get; set; }
-
-        /// <summary>
-        /// Gets or sets DataSource.
-        /// </summary>
-        public override DataSource DataSource { get; set; }
-
-        /// <summary>
-        /// Gets or sets Source.
-        /// </summary>
-        public override FileSource Source { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ImportCSVDataOption {\n");
-            sb.Append("  SeparatorString: ").Append(this.SeparatorString).Append("\n");
-            sb.Append("  ConvertNumericData: ").Append(this.ConvertNumericData).Append("\n");
-            sb.Append("  FirstRow: ").Append(this.FirstRow).Append("\n");
-            sb.Append("  FirstColumn: ").Append(this.FirstColumn).Append("\n");
-            sb.Append("  SourceFile: ").Append(this.SourceFile).Append("\n");
-            sb.Append("  CustomParsers: ").Append(this.CustomParsers).Append("\n");
-            sb.Append("  DestinationWorksheet: ").Append(this.DestinationWorksheet).Append("\n");
-            sb.Append("  IsInsert: ").Append(this.IsInsert).Append("\n");
-            sb.Append("  ImportDataType: ").Append(this.ImportDataType).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  Source: ").Append(this.Source).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

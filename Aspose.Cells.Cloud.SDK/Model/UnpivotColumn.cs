@@ -25,54 +25,39 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Unpivot column.
     /// </summary>
     public class UnpivotColumn : AppliedOperate
     {
+        /// <summary>Creates a new <see cref="UnpivotColumn" /> and fills the
+        /// inherited AppliedOperateType discriminator with this type's own name,
+        /// which is what the service dispatches on.</summary>
+        public UnpivotColumn()
+        {
+            this.AppliedOperateType = "UnpivotColumn";
+        }
+
         /// <summary>
         /// Indicates unpivot column names.
         /// </summary>
-        public virtual IList<string> UnpivotColumnNames { get; set; }
+        [JsonPropertyName("UnpivotColumnNames")]
+        public List<string>? UnpivotColumnNames { get; set; }
 
         /// <summary>
         /// Indicates the column is used to store the name of unpivot columns.
         /// </summary>
-        public virtual string ColumnMapName { get; set; }
+        [JsonPropertyName("ColumnMapName")]
+        public string? ColumnMapName { get; set; }
 
         /// <summary>
         /// Indicates the column is used to store the value of unpivot columns.
         /// </summary>
-        public virtual string ValueMapName { get; set; }
+        [JsonPropertyName("ValueMapName")]
+        public string? ValueMapName { get; set; }
 
-        /// <summary>
-        /// Gets or sets AppliedOperateType.
-        /// </summary>
-        public override string AppliedOperateType { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class UnpivotColumn {\n");
-            sb.Append("  UnpivotColumnNames: ").Append(this.UnpivotColumnNames).Append("\n");
-            sb.Append("  ColumnMapName: ").Append(this.ColumnMapName).Append("\n");
-            sb.Append("  ValueMapName: ").Append(this.ValueMapName).Append("\n");
-            sb.Append("  AppliedOperateType: ").Append(this.AppliedOperateType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

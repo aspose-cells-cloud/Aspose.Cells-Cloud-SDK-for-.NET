@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents a single row in a worksheet.
@@ -42,61 +35,44 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Gets the group level of the row.
         /// </summary>
-        public virtual int? GroupLevel { get; set; }
+        [JsonPropertyName("GroupLevel")]
+        public int? GroupLevel { get; set; }
 
         /// <summary>
         /// Gets and sets the row height in unit of Points.
         /// </summary>
-        public virtual double? Height { get; set; }
+        [JsonPropertyName("Height")]
+        public double? Height { get; set; }
 
         /// <summary>
         /// Gets the index of this row.
         /// </summary>
-        public virtual int? Index { get; set; }
+        [JsonPropertyName("Index")]
+        public int? Index { get; set; }
 
         /// <summary>
         /// Indicates whether the row contains any data
         /// </summary>
-        public virtual bool? IsBlank { get; set; }
+        [JsonPropertyName("IsBlank")]
+        public bool? IsBlank { get; set; }
 
         /// <summary>
         /// Indicates that row height and default font height matches.
         /// </summary>
-        public virtual bool? IsHeightMatched { get; set; }
+        [JsonPropertyName("IsHeightMatched")]
+        public bool? IsHeightMatched { get; set; }
 
         /// <summary>
         /// Indicates whether the row is hidden.
         /// </summary>
-        public virtual bool? IsHidden { get; set; }
+        [JsonPropertyName("IsHidden")]
+        public bool? IsHidden { get; set; }
 
         /// <summary>
         /// Represents the style of this row.
         /// </summary>
-        public virtual LinkElement Style { get; set; }
+        [JsonPropertyName("Style")]
+        public LinkElement? Style { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Row {\n");
-            sb.Append("  GroupLevel: ").Append(this.GroupLevel).Append("\n");
-            sb.Append("  Height: ").Append(this.Height).Append("\n");
-            sb.Append("  Index: ").Append(this.Index).Append("\n");
-            sb.Append("  IsBlank: ").Append(this.IsBlank).Append("\n");
-            sb.Append("  IsHeightMatched: ").Append(this.IsHeightMatched).Append("\n");
-            sb.Append("  IsHidden: ").Append(this.IsHidden).Append("\n");
-            sb.Append("  Style: ").Append(this.Style).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

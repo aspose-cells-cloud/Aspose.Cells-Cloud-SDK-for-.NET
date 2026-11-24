@@ -25,66 +25,48 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// MergeTableOptions.
+    /// Model MergeTableOptions.
     /// </summary>
     public class MergeTableOptions
     {
         /// <summary>
         /// Gets or sets MainTable.
         /// </summary>
-        public virtual CombinationSourceData MainTable { get; set; }
+        [JsonPropertyName("MainTable")]
+        public CombinationSourceData? MainTable { get; set; }
 
         /// <summary>
         /// Gets or sets SecondaryTable.
         /// </summary>
-        public virtual CombinationSourceData SecondaryTable { get; set; }
+        [JsonPropertyName("SecondaryTable")]
+        public CombinationSourceData? SecondaryTable { get; set; }
 
         /// <summary>
         /// Gets or sets DataMergeType.
         /// </summary>
-        public virtual string DataMergeType { get; set; }
+        [JsonPropertyName("DataMergeType")]
+        public string? DataMergeType { get; set; }
 
         /// <summary>
         /// Gets or sets OverwriteMainTable.
         /// </summary>
-        public virtual bool? OverwriteMainTable { get; set; }
+        [JsonPropertyName("OverwriteMainTable")]
+        public bool? OverwriteMainTable { get; set; }
 
         /// <summary>
         /// Gets or sets SyncDataToTargetWorkbook.
         /// </summary>
-        public virtual bool? SyncDataToTargetWorkbook { get; set; }
+        [JsonPropertyName("SyncDataToTargetWorkbook")]
+        public bool? SyncDataToTargetWorkbook { get; set; }
 
         /// <summary>
         /// Gets or sets MergedDataToPosition.
         /// </summary>
-        public virtual DataOutputLocation MergedDataToPosition { get; set; }
+        [JsonPropertyName("MergedDataToPosition")]
+        public DataOutputLocation? MergedDataToPosition { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class MergeTableOptions {\n");
-            sb.Append("  MainTable: ").Append(this.MainTable).Append("\n");
-            sb.Append("  SecondaryTable: ").Append(this.SecondaryTable).Append("\n");
-            sb.Append("  DataMergeType: ").Append(this.DataMergeType).Append("\n");
-            sb.Append("  OverwriteMainTable: ").Append(this.OverwriteMainTable).Append("\n");
-            sb.Append("  SyncDataToTargetWorkbook: ").Append(this.SyncDataToTargetWorkbook).Append("\n");
-            sb.Append("  MergedDataToPosition: ").Append(this.MergedDataToPosition).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

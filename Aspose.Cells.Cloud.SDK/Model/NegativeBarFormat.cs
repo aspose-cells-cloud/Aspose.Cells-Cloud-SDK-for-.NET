@@ -25,60 +25,38 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Represents the color settings of the data bars for negative values that are
-    ///    defined by a data bar conditional formating rule.
-    ///             
+    /// Represents the color settings of the data bars for negative values that are    defined by a data bar
+    /// conditional formating rule.
     /// </summary>
     public class NegativeBarFormat
     {
         /// <summary>
-        /// Gets or sets a FormatColor object that you can use to specify the border color for negative data bars.
-        ///  
+        /// Gets or sets a FormatColor object that you can use to specify the border color for negative data
+        /// bars.
         /// </summary>
-        public virtual Color BorderColor { get; set; }
+        [JsonPropertyName("BorderColor")]
+        public Color? BorderColor { get; set; }
 
         /// <summary>
         /// Gets whether to use the same border color as positive data bars.
-        ///  
         /// </summary>
-        public virtual string BorderColorType { get; set; }
+        [JsonPropertyName("BorderColorType")]
+        public string? BorderColorType { get; set; }
 
         /// <summary>
         /// Gets or sets a FormatColor object that you can use to specify the fill color for negative data bars.
-        ///  
         /// </summary>
-        public virtual Color Color { get; set; }
+        [JsonPropertyName("Color")]
+        public Color? Color { get; set; }
 
         /// <summary>
         /// Gets or sets whether to use the same fill color as positive data bars.
-        ///  
         /// </summary>
-        public virtual string ColorType { get; set; }
+        [JsonPropertyName("ColorType")]
+        public string? ColorType { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class NegativeBarFormat {\n");
-            sb.Append("  BorderColor: ").Append(this.BorderColor).Append("\n");
-            sb.Append("  BorderColorType: ").Append(this.BorderColorType).Append("\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("  ColorType: ").Append(this.ColorType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

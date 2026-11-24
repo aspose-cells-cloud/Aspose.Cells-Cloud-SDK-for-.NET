@@ -25,59 +25,36 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents the marker in a line chart, scatter chart, or radar chart.
-    ///            
     /// </summary>
     public class Marker
     {
         /// <summary>
         /// Gets the border.
-        ///  
         /// </summary>
-        public virtual Line Border { get; set; }
+        [JsonPropertyName("Border")]
+        public Line? Border { get; set; }
 
         /// <summary>
         /// Gets the area.
-        ///  
         /// </summary>
-        public virtual Area Area { get; set; }
+        [JsonPropertyName("Area")]
+        public Area? Area { get; set; }
 
         /// <summary>
         /// Represents the marker size in unit of points. Applies to line chart, scatter chart, or radar chart.
-        ///  
         /// </summary>
-        public virtual int? MarkerSize { get; set; }
+        [JsonPropertyName("MarkerSize")]
+        public int? MarkerSize { get; set; }
 
         /// <summary>
         /// Represents the marker style. Applies to line chart, scatter chart, or radar chart.
-        ///  
         /// </summary>
-        public virtual string MarkerStyle { get; set; }
+        [JsonPropertyName("MarkerStyle")]
+        public string? MarkerStyle { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Marker {\n");
-            sb.Append("  Border: ").Append(this.Border).Append("\n");
-            sb.Append("  Area: ").Append(this.Area).Append("\n");
-            sb.Append("  MarkerSize: ").Append(this.MarkerSize).Append("\n");
-            sb.Append("  MarkerStyle: ").Append(this.MarkerStyle).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

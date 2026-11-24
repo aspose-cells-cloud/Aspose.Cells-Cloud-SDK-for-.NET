@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the result of the file split.
@@ -42,19 +36,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents cells cloud file information.
         /// </summary>
-        public virtual IList<CellsCloudFileInfo> Documents { get; set; }
+        [JsonPropertyName("Documents")]
+        public List<CellsCloudFileInfo>? Documents { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SplitResult {\n");
-            sb.Append("  Documents: ").Append(this.Documents).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

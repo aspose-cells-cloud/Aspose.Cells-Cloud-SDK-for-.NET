@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents sort key.
@@ -42,49 +36,39 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents the key of sorting.
         /// </summary>
-        public virtual int? Key { get; set; }
+        [JsonPropertyName("Key")]
+        public int? Key { get; set; }
 
         /// <summary>
         /// Represents the order of sorting.
         /// </summary>
-        public virtual string SortOrder { get; set; }
+        [JsonPropertyName("SortOrder")]
+        public string? SortOrder { get; set; }
 
         /// <summary>
-        /// This class includes a property named CustomList that is an array of strings with both getter and setter methods.
+        /// This class includes a property named CustomList that is an array of strings with both getter and
+        /// setter methods.
         /// </summary>
-        public virtual List<string> CustomList { get; set; }
+        [JsonPropertyName("CustomList")]
+        public List<string>? CustomList { get; set; }
 
         /// <summary>
         /// Indicates the order of sorting.
         /// </summary>
-        public virtual string Order { get; set; }
+        [JsonPropertyName("Order")]
+        public string? Order { get; set; }
 
         /// <summary>
         /// Gets the sorted column index(absolute position, column A is 0, B is 1, ...).
         /// </summary>
-        public virtual int? Index { get; set; }
+        [JsonPropertyName("Index")]
+        public int? Index { get; set; }
 
         /// <summary>
         /// Represents the type of sorting.
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SortKey {\n");
-            sb.Append("  Key: ").Append(this.Key).Append("\n");
-            sb.Append("  SortOrder: ").Append(this.SortOrder).Append("\n");
-            sb.Append("  CustomList: ").Append(this.CustomList).Append("\n");
-            sb.Append("  Order: ").Append(this.Order).Append("\n");
-            sb.Append("  Index: ").Append(this.Index).Append("\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

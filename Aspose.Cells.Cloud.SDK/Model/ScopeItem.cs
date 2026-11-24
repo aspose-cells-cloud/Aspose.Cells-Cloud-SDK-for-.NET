@@ -25,42 +25,27 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Define the specific range in your Excel worksheet where you want the spreadsheet operations to be performed. This ensures that only the cells within the selected range are processed, and any operations are confined to this area.
+    /// Define the specific range in your Excel worksheet where you want the spreadsheet operations to be
+    /// performed. This ensures that only the cells within the selected range are processed, and any
+    /// operations are confined to this area.
     /// </summary>
     public class ScopeItem
     {
         /// <summary>
         /// The specific worksheet of spreadsheet.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
         /// <summary>
         /// The specific ranges of worksheet.
         /// </summary>
-        public virtual List<string> Ranges { get; set; }
+        [JsonPropertyName("Ranges")]
+        public List<string>? Ranges { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ScopeItem {\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("  Ranges: ").Append(this.Ranges).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,200 +25,171 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.DeleteWorksheetDateFilter" /> operation.
+    /// Request for the DeleteWorksheetDateFilter operation: DELETE
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/autoFilter/dateFilter.
     /// </summary>
-    public class DeleteWorksheetDateFilterRequest : IRequestModel
+    public class DeleteWorksheetDateFilterRequest : IRequestOption
     {
+        /// <summary>
+        /// Specifies how to group dateTime values.
+        /// </summary>
+        public string DateTimeGroupingType { get; set; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteWorksheetDateFilterRequest"/> class.
+        /// The integer offset of the field on which you want to base the filter (from the left of the list; the
+        /// leftmost field is field 0).
         /// </summary>
-        public DeleteWorksheetDateFilterRequest()
-        {
+        public int FieldIndex { get; set; }
 
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="DeleteWorksheetDateFilterRequest"/> class.
-            /// </summary>
-            /// <param name="name">The workbook name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="fieldIndex">The integer offset of the field on which you want to base the filter (from the left of the list; the leftmost field is field 0).</param>
-            /// <param name="dateTimeGroupingType">Specifies how to group dateTime values.</param>
-            /// <param name="year">The year.</param>
-            /// <param name="month">The month.</param>
-            /// <param name="day">The day.</param>
-            /// <param name="hour">The hour.</param>
-            /// <param name="minute">The minute.</param>
-            /// <param name="second">The second.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public DeleteWorksheetDateFilterRequest(string  name, string  sheetName, int?  fieldIndex, string  dateTimeGroupingType, int?  year = null, int?  month = null, int?  day = null, int?  hour = null, int?  minute = null, int?  second = null, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.fieldIndex = fieldIndex;
-                this.dateTimeGroupingType = dateTimeGroupingType;
-                this.year = year;
-                this.month = month;
-                this.day = day;
-                this.hour = hour;
-                this.minute = minute;
-                this.second = second;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The workbook name.
         /// </summary>
-        public string name { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The worksheet name.
         /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// The integer offset of the field on which you want to base the filter (from the left of the list; the leftmost field is field 0).
-        /// </summary>
-        public int? fieldIndex { get; set; }
-
-
-        /// <summary>
-        /// Specifies how to group dateTime values.
-        /// </summary>
-        public string dateTimeGroupingType { get; set; }
-
-
-        /// <summary>
-        /// The year.
-        /// </summary>
-        public int? year { get; set; }
-
-
-        /// <summary>
-        /// The month.
-        /// </summary>
-        public int? month { get; set; }
-
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The day.
         /// </summary>
-        public int? day { get; set; }
-
-
-        /// <summary>
-        /// The hour.
-        /// </summary>
-        public int? hour { get; set; }
-
-
-        /// <summary>
-        /// The minute.
-        /// </summary>
-        public int? minute { get; set; }
-
-
-        /// <summary>
-        /// The second.
-        /// </summary>
-        public int? second { get; set; }
-
+        public int? Day { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// The hour.
+        /// </summary>
+        public int? Hour { get; set; }
+
+        /// <summary>
+        /// The minute.
+        /// </summary>
+        public int? Minute { get; set; }
+
+        /// <summary>
+        /// The month.
+        /// </summary>
+        public int? Month { get; set; }
+
+        /// <summary>
+        /// The second.
+        /// </summary>
+        public int? Second { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// The year.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public int? Year { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="DeleteWorksheetDateFilterRequest" /> with its required parameters.</summary>
+        public DeleteWorksheetDateFilterRequest(string dateTimeGroupingType, int fieldIndex, string name, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.DateTimeGroupingType = dateTimeGroupingType;
+            this.FieldIndex = fieldIndex;
+            this.Name = name;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "DELETE";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/autoFilter/dateFilter";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("fieldIndex", RequestFormatter.ToStringInvariant(this.FieldIndex));
+            query.Add("dateTimeGroupingType", RequestFormatter.ToStringInvariant(this.DateTimeGroupingType));
+            if (this.Year.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling DeleteWorksheetDateFilter");
+                query.Add("year", RequestFormatter.ToStringInvariant(this.Year));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.Month.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling DeleteWorksheetDateFilter");
+                query.Add("month", RequestFormatter.ToStringInvariant(this.Month));
             }
-
-            // verify the required parameter 'fieldIndex' is set
-            if ( this.fieldIndex == null)
+            if (this.Day.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'fieldIndex' when calling DeleteWorksheetDateFilter");
+                query.Add("day", RequestFormatter.ToStringInvariant(this.Day));
             }
-
-            // verify the required parameter 'dateTimeGroupingType' is set
-            if (string.IsNullOrEmpty (this.dateTimeGroupingType ))
+            if (this.Hour.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'dateTimeGroupingType' when calling DeleteWorksheetDateFilter");
+                query.Add("hour", RequestFormatter.ToStringInvariant(this.Hour));
             }
-
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/autoFilter/dateFilter";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "fieldIndex", this.fieldIndex);
-            path = UrlHelper.AddQueryParameterToUrl(path, "dateTimeGroupingType", this.dateTimeGroupingType);
-            if(this.year != null)  path = UrlHelper.AddQueryParameterToUrl(path, "year", this.year);
-            if(this.month != null)  path = UrlHelper.AddQueryParameterToUrl(path, "month", this.month);
-            if(this.day != null)  path = UrlHelper.AddQueryParameterToUrl(path, "day", this.day);
-            if(this.hour != null)  path = UrlHelper.AddQueryParameterToUrl(path, "hour", this.hour);
-            if(this.minute != null)  path = UrlHelper.AddQueryParameterToUrl(path, "minute", this.minute);
-            if(this.second != null)  path = UrlHelper.AddQueryParameterToUrl(path, "second", this.second);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+            if (this.Minute.HasValue)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("minute", RequestFormatter.ToStringInvariant(this.Minute));
             }
+            if (this.Second.HasValue)
+            {
+                query.Add("second", RequestFormatter.ToStringInvariant(this.Second));
+            }
+            if (this.Folder != null)
+            {
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
+            }
+            if (this.StorageName != null)
+            {
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "DELETE", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

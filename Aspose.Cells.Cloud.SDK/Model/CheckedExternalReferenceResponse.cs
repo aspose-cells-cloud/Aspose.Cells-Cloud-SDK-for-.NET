@@ -25,60 +25,31 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// 
+    /// Model CheckedExternalReferenceResponse.
     /// </summary>
     public class CheckedExternalReferenceResponse : CellsCloudResponse
     {
         /// <summary>
-        /// 
+        /// Gets or sets ReferenceOtherWorkbook.
         /// </summary>
-        public virtual bool? ReferenceOtherWorkbook { get; set; }
+        [JsonPropertyName("ReferenceOtherWorkbook")]
+        public bool? ReferenceOtherWorkbook { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets ReferenceOtherWorksheet.
         /// </summary>
-        public virtual bool? ReferenceOtherWorksheet { get; set; }
+        [JsonPropertyName("ReferenceOtherWorksheet")]
+        public bool? ReferenceOtherWorksheet { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Formulas.
         /// </summary>
-        public virtual IList<string> Formulas { get; set; }
+        [JsonPropertyName("Formulas")]
+        public List<string>? Formulas { get; set; }
 
-        /// <summary>
-        /// Gets or sets Code.
-        /// </summary>
-        public override int? Code { get; set; }
-
-        /// <summary>
-        /// Gets or sets Status.
-        /// </summary>
-        public override string Status { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CheckedExternalReferenceResponse {\n");
-            sb.Append("  ReferenceOtherWorkbook: ").Append(this.ReferenceOtherWorkbook).Append("\n");
-            sb.Append("  ReferenceOtherWorksheet: ").Append(this.ReferenceOtherWorksheet).Append("\n");
-            sb.Append("  Formulas: ").Append(this.Formulas).Append("\n");
-            sb.Append("  Code: ").Append(this.Code).Append("\n");
-            sb.Append("  Status: ").Append(this.Status).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

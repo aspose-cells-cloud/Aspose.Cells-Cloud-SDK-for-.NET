@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents a legend entry in a chart legend.
@@ -40,46 +33,29 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class LegendEntry : LinkElement
     {
         /// <summary>
-        /// True if the text in the object changes font size when the object size changes. 
-        ///                         The default value is True.
+        /// True if the text in the object changes font size when the object size changes.
+        /// The default value is True.
         /// </summary>
-        public virtual bool? AutoScaleFont { get; set; }
+        [JsonPropertyName("AutoScaleFont")]
+        public bool? AutoScaleFont { get; set; }
 
         /// <summary>
         /// Gets and sets the display mode of the background
         /// </summary>
-        public virtual string BackgroundMode { get; set; }
+        [JsonPropertyName("BackgroundMode")]
+        public string? BackgroundMode { get; set; }
 
         /// <summary>
         /// Gets a  object of the specified ChartFrame object.
         /// </summary>
-        public virtual Font Font { get; set; }
+        [JsonPropertyName("Font")]
+        public Font? Font { get; set; }
 
         /// <summary>
         /// Gets and sets whether the legend entry is deleted.
         /// </summary>
-        public virtual bool? IsDeleted { get; set; }
+        [JsonPropertyName("IsDeleted")]
+        public bool? IsDeleted { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class LegendEntry {\n");
-            sb.Append("  AutoScaleFont: ").Append(this.AutoScaleFont).Append("\n");
-            sb.Append("  BackgroundMode: ").Append(this.BackgroundMode).Append("\n");
-            sb.Append("  Font: ").Append(this.Font).Append("\n");
-            sb.Append("  IsDeleted: ").Append(this.IsDeleted).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

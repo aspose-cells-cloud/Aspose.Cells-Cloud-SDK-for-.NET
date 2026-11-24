@@ -1,26 +1,39 @@
-namespace Aspose.Cells.Cloud.SDK.Api.ExampleQuickstart
+using System;
+using System.IO;
+using Aspose.Cells.Cloud;
+using Aspose.Cells.Cloud.SDK.Model;
+using Aspose.Cells.Cloud.SDK.Request;
+
+namespace Aspose.Cells.Cloud.SDK.Examples
 {
-    using System;
-    using Aspose.Cells.Cloud.SDK.Api;
-    using Aspose.Cells.Cloud.SDK.Request;
-
-    public class Example_Protect
+    /// <summary>Repairs a local workbook and saves every returned file.</summary>
+    public static class Example_Repair
     {
-        public static void Run()
+        public static void Run(AsposeCellsCloudClient client)
         {
-            ProtectSpreadsheet();
-            UnprotectSpreadsheet();
-        }
-        public static void ProtectSpreadsheet()
-        {
-            CellsApi cellsApi = new CellsApi(Environment.GetEnvironmentVariable("ProductClientId"), Environment.GetEnvironmentVariable("ProductClientSecret"));
-            cellsApi.ProtectSpreadsheet(new ProtectSpreadsheetRequest { Spreadsheet = "Book1.xlsx" , password= "123456" , modifyPassword ="654321" } , "ProtectedBook1.xlsx");
-        }
+            var response = client.Do(new PostRepairRequest(
+                FileParameter.FromPath("EmployeeSalesSummary.xlsx")));
 
-        public static void UnprotectSpreadsheet()
-        {
-            CellsApi cellsApi = new CellsApi(Environment.GetEnvironmentVariable("ProductClientId"), Environment.GetEnvironmentVariable("ProductClientSecret"));
-            cellsApi.UnprotectSpreadsheet(new UnprotectSpreadsheetRequest { Spreadsheet = "ProtectedBook1.xlsx", password = "123456", modifyPassword = "654321" }, "UnprotectedBook1.xlsx");
+            var result = response.GetJson<FilesResult>();
+            if (result?.Files is null || result.Files.Count == 0)
+            {
+                Console.WriteLine("Repair returned no files.");
+                return;
+            }
+
+            foreach (var file in result.Files)
+            {
+                if (string.IsNullOrEmpty(file.FileContent))
+                {
+                    continue;
+                }
+
+                var name = string.IsNullOrEmpty(file.Filename)
+                    ? "RepairedWorkbook.xlsx"
+                    : Path.GetFileName(file.Filename) ?? "RepairedWorkbook.xlsx";
+                File.WriteAllBytes(name, Convert.FromBase64String(file.FileContent));
+                Console.WriteLine($"Saved {name}");
+            }
         }
     }
 }

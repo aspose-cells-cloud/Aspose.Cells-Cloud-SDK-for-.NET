@@ -25,81 +25,63 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Signature in file.
-    ///             
     /// </summary>
     public class DigitalSignature
     {
         /// <summary>
         /// The purpose to signature.
         /// </summary>
-        public virtual string Comments { get; set; }
+        [JsonPropertyName("Comments")]
+        public string? Comments { get; set; }
 
         /// <summary>
         /// The time when the document was signed.
         /// </summary>
-        public virtual string SignTime { get; set; }
+        [JsonPropertyName("SignTime")]
+        public string? SignTime { get; set; }
 
         /// <summary>
-        /// Specifies a GUID which can be cross-referenced with the GUID of the signature line stored in the document content. Default value is Empty (all zeroes) Guid.
+        /// Specifies a GUID which can be cross-referenced with the GUID of the signature line stored in the
+        /// document content. Default value is Empty (all zeroes) Guid.
         /// </summary>
-        public virtual string Id { get; set; }
+        [JsonPropertyName("Id")]
+        public string? Id { get; set; }
 
         /// <summary>
         /// Specifies the text of actual signature in the digital signature. Default value is Empty.
-        ///             
         /// </summary>
-        public virtual string Password { get; set; }
+        [JsonPropertyName("Password")]
+        public string? Password { get; set; }
 
         /// <summary>
         /// Specifies an image for the digital signature. Default value is null.
         /// </summary>
-        public virtual byte[] Image { get; set; }
+        [JsonPropertyName("Image")]
+        public List<int>? Image { get; set; }
 
         /// <summary>
         /// Specifies the class ID of the signature provider. Default value is Empty (all zeroes) Guid.
-        ///             
         /// </summary>
-        public virtual string ProviderId { get; set; }
+        [JsonPropertyName("ProviderId")]
+        public string? ProviderId { get; set; }
 
         /// <summary>
-        /// If this digital signature is valid and the document has not been tampered with, this value will be true.
+        /// If this digital signature is valid and the document has not been tampered with, this value will be
+        /// true.
         /// </summary>
-        public virtual bool? IsValid { get; set; }
+        [JsonPropertyName("IsValid")]
+        public bool? IsValid { get; set; }
 
         /// <summary>
         /// XAdES type. Default value is None(XAdES is off).
         /// </summary>
-        public virtual string XAdESType { get; set; }
+        [JsonPropertyName("XAdESType")]
+        public string? XAdESType { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DigitalSignature {\n");
-            sb.Append("  Comments: ").Append(this.Comments).Append("\n");
-            sb.Append("  SignTime: ").Append(this.SignTime).Append("\n");
-            sb.Append("  Id: ").Append(this.Id).Append("\n");
-            sb.Append("  Password: ").Append(this.Password).Append("\n");
-            sb.Append("  Image: ").Append(this.Image).Append("\n");
-            sb.Append("  ProviderId: ").Append(this.ProviderId).Append("\n");
-            sb.Append("  IsValid: ").Append(this.IsValid).Append("\n");
-            sb.Append("  XAdESType: ").Append(this.XAdESType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

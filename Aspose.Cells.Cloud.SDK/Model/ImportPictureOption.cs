@@ -25,96 +25,49 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class summary: The features of the topic were explored, discussing its components, patterns, and significance.
+    /// Class summary: The features of the topic were explored, discussing its components, patterns, and
+    /// significance.
     /// </summary>
     public class ImportPictureOption : ImportOption
     {
         /// <summary>
         /// A property "UpperLeftRow" of type integer with a public getter and setter is defined.
         /// </summary>
-        public virtual int? UpperLeftRow { get; set; }
+        [JsonPropertyName("UpperLeftRow")]
+        public int? UpperLeftRow { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets UpperLeftColumn.
         /// </summary>
-        public virtual int? UpperLeftColumn { get; set; }
+        [JsonPropertyName("UpperLeftColumn")]
+        public int? UpperLeftColumn { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets LowerRightRow.
         /// </summary>
-        public virtual int? LowerRightRow { get; set; }
+        [JsonPropertyName("LowerRightRow")]
+        public int? LowerRightRow { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets LowerRightColumn.
         /// </summary>
-        public virtual int? LowerRightColumn { get; set; }
+        [JsonPropertyName("LowerRightColumn")]
+        public int? LowerRightColumn { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Filename.
         /// </summary>
-        public virtual string Filename { get; set; }
+        [JsonPropertyName("Filename")]
+        public string? Filename { get; set; }
 
         /// <summary>
         /// base64
         /// </summary>
-        public virtual string Data { get; set; }
+        [JsonPropertyName("Data")]
+        public string? Data { get; set; }
 
-        /// <summary>
-        /// Gets or sets DestinationWorksheet.
-        /// </summary>
-        public override string DestinationWorksheet { get; set; }
-
-        /// <summary>
-        /// Gets or sets IsInsert.
-        /// </summary>
-        public override bool? IsInsert { get; set; }
-
-        /// <summary>
-        /// Gets or sets ImportDataType.
-        /// </summary>
-        public override string ImportDataType { get; set; }
-
-        /// <summary>
-        /// Gets or sets DataSource.
-        /// </summary>
-        public override DataSource DataSource { get; set; }
-
-        /// <summary>
-        /// Gets or sets Source.
-        /// </summary>
-        public override FileSource Source { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ImportPictureOption {\n");
-            sb.Append("  UpperLeftRow: ").Append(this.UpperLeftRow).Append("\n");
-            sb.Append("  UpperLeftColumn: ").Append(this.UpperLeftColumn).Append("\n");
-            sb.Append("  LowerRightRow: ").Append(this.LowerRightRow).Append("\n");
-            sb.Append("  LowerRightColumn: ").Append(this.LowerRightColumn).Append("\n");
-            sb.Append("  Filename: ").Append(this.Filename).Append("\n");
-            sb.Append("  Data: ").Append(this.Data).Append("\n");
-            sb.Append("  DestinationWorksheet: ").Append(this.DestinationWorksheet).Append("\n");
-            sb.Append("  IsInsert: ").Append(this.IsInsert).Append("\n");
-            sb.Append("  ImportDataType: ").Append(this.ImportDataType).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  Source: ").Append(this.Source).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

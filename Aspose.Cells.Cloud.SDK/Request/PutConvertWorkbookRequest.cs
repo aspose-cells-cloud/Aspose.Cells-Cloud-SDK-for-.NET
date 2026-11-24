@@ -25,236 +25,215 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PutConvertWorkbook" /> operation.
+    /// Request for the PutConvertWorkbook operation: PUT /v3.0/cells/convert.
     /// </summary>
-    public class PutConvertWorkbookRequest : IRequestModel
+    public class PutConvertWorkbookRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PutConvertWorkbookRequest"/> class.
-        /// </summary>
-        public PutConvertWorkbookRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PutConvertWorkbookRequest"/> class.
-        /// </summary>
-        /// <param name="file">File to upload</param>
-        /// <param name="format">The format to convert(CSV/XLS/HTML/MHTML/ODS/PDF/XML/TXT/TIFF/XLSB/XLSM/XLSX/XLTM/XLTX/XPS/PNG/JPG/JPEG/GIF/EMF/BMP/MD[Markdown]/Numbers).</param>
-        /// <param name="password">The password needed to open an Excel file.</param>
-        /// <param name="outPath">Path to save the result. If it's a single file, the `outPath` should encompass both the filename and extension. In the case of multiple files, the `outPath` should only include the folder.</param>
-        /// <param name="storageName">The storage name where the file is situated.</param>
-        /// <param name="checkExcelRestriction">Whether check restriction of excel file when user modify cells related objects.</param>
-        /// <param name="streamFormat">The format of the input file stream. </param>
-        /// <param name="region">The regional settings for workbook.</param>
-        /// <param name="pageWideFitOnPerSheet">The page wide fit on worksheet.</param>
-        /// <param name="pageTallFitOnPerSheet">The page tall fit on worksheet.</param>
-        /// <param name="sheetName">Convert the specified worksheet. </param>
-        /// <param name="pageIndex">Convert the specified page  of worksheet, sheetName is required. </param>
-        /// <param name="onePagePerSheet">When converting to PDF format, one page per sheet. </param>
-        /// <param name="autoRowsFit">Auto-fits all rows in this workbook.</param>
-        /// <param name="autoColumnsFit">Auto-fits the columns width in this workbook.</param>
-        /// <param name="fontsLocation">Use Custom fonts.</param>
-        public PutConvertWorkbookRequest(string localPath ,  string format  ,  string password   = null,  string outPath   = null,  string storageName   = null,  bool? checkExcelRestriction   = null,  string streamFormat   = null,  string region   = null,  bool? pageWideFitOnPerSheet   = null,  bool? pageTallFitOnPerSheet   = null,  string sheetName   = null,  int? pageIndex   = null,  bool? onePagePerSheet   = null,  bool? autoRowsFit   = null,  bool? autoColumnsFit   = null,  string fontsLocation   = null)
-        {
-            this.LocalPath = localPath ;
-            this.format = format;
-            this.password = password;
-            this.outPath = outPath;
-            this.storageName = storageName;
-            this.checkExcelRestriction = checkExcelRestriction;
-            this.streamFormat = streamFormat;
-            this.region = region;
-            this.pageWideFitOnPerSheet = pageWideFitOnPerSheet;
-            this.pageTallFitOnPerSheet = pageTallFitOnPerSheet;
-            this.sheetName = sheetName;
-            this.pageIndex = pageIndex;
-            this.onePagePerSheet = onePagePerSheet;
-            this.AutoRowsFit = autoRowsFit;
-            this.AutoColumnsFit = autoColumnsFit;
-            this.FontsLocation = fontsLocation;
-        }
-        
         /// <summary>
         /// File to upload
         /// </summary>
-            public string LocalPath { get; set; }
-            public IDictionary<string, System.IO.Stream> File { get; set; }      
-
+        public FileParameter File { get; set; }
 
         /// <summary>
-        /// The format to convert(CSV/XLS/HTML/MHTML/ODS/PDF/XML/TXT/TIFF/XLSB/XLSM/XLSX/XLTM/XLTX/XPS/PNG/JPG/JPEG/GIF/EMF/BMP/MD[Markdown]/Numbers).
+        /// The format to
+        /// convert(CSV/XLS/HTML/MHTML/ODS/PDF/XML/TXT/TIFF/XLSB/XLSM/XLSX/XLTM/XLTX/XPS/PNG/JPG/JPEG/GIF/EMF/BMP/MD[Markdown]/Numbers).
         /// </summary>
-        public string format { get; set; }
-
-
-        /// <summary>
-        /// The password needed to open an Excel file.
-        /// </summary>
-        public string password { get; set; }
-
-
-        /// <summary>
-        /// Path to save the result. If it's a single file, the `outPath` should encompass both the filename and extension. In the case of multiple files, the `outPath` should only include the folder.
-        /// </summary>
-        public string outPath { get; set; }
-
-
-        /// <summary>
-        /// The storage name where the file is situated.
-        /// </summary>
-        public string storageName { get; set; }
-
-
-        /// <summary>
-        /// Whether check restriction of excel file when user modify cells related objects.
-        /// </summary>
-        public bool? checkExcelRestriction { get; set; }
-
-
-        /// <summary>
-        /// The format of the input file stream. 
-        /// </summary>
-        public string streamFormat { get; set; }
-
-
-        /// <summary>
-        /// The regional settings for workbook.
-        /// </summary>
-        public string region { get; set; }
-
-
-        /// <summary>
-        /// The page wide fit on worksheet.
-        /// </summary>
-        public bool? pageWideFitOnPerSheet { get; set; }
-
-
-        /// <summary>
-        /// The page tall fit on worksheet.
-        /// </summary>
-        public bool? pageTallFitOnPerSheet { get; set; }
-
-
-        /// <summary>
-        /// Convert the specified worksheet. 
-        /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// Convert the specified page  of worksheet, sheetName is required. 
-        /// </summary>
-        public int? pageIndex { get; set; }
-
-
-        /// <summary>
-        /// When converting to PDF format, one page per sheet. 
-        /// </summary>
-        public bool? onePagePerSheet { get; set; }
-
-
-        /// <summary>
-        /// Auto-fits all rows in this workbook.
-        /// </summary>
-        public bool? AutoRowsFit { get; set; }
-
+        public string Format { get; set; }
 
         /// <summary>
         /// Auto-fits the columns width in this workbook.
         /// </summary>
         public bool? AutoColumnsFit { get; set; }
 
+        /// <summary>
+        /// Auto-fits all rows in this workbook.
+        /// </summary>
+        public bool? AutoRowsFit { get; set; }
+
+        /// <summary>
+        /// Whether check restriction of excel file when user modify cells related objects.
+        /// </summary>
+        public bool? CheckExcelRestriction { get; set; }
 
         /// <summary>
         /// Use Custom fonts.
         /// </summary>
-        public string FontsLocation { get; set; }
-        
+        public string? FontsLocation { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// When converting to PDF format, one page per sheet.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public bool? OnePagePerSheet { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// Path to save the result. If it's a single file, the `outPath` should encompass both the filename and
+        /// extension. In the case of multiple files, the `outPath` should only include the folder.
+        /// </summary>
+        public string? OutPath { get; set; }
+
+        /// <summary>
+        /// Convert the specified page  of worksheet, sheetName is required.
+        /// </summary>
+        public int? PageIndex { get; set; }
+
+        /// <summary>
+        /// The page tall fit on worksheet.
+        /// </summary>
+        public bool? PageTallFitOnPerSheet { get; set; }
+
+        /// <summary>
+        /// The page wide fit on worksheet.
+        /// </summary>
+        public bool? PageWideFitOnPerSheet { get; set; }
+
+        /// <summary>
+        /// The password needed to open an Excel file.
+        /// </summary>
+        public string? Password { get; set; }
+
+        /// <summary>
+        /// The regional settings for workbook.
+        /// </summary>
+        public string? Region { get; set; }
+
+        /// <summary>
+        /// Convert the specified worksheet.
+        /// </summary>
+        public string? SheetName { get; set; }
+
+        /// <summary>
+        /// The storage name where the file is situated.
+        /// </summary>
+        public string? StorageName { get; set; }
+
+        /// <summary>
+        /// The format of the input file stream.
+        /// </summary>
+        public string? StreamFormat { get; set; }
+
+        /// <summary>Creates a new <see cref="PutConvertWorkbookRequest" /> with its required parameters.</summary>
+        public PutConvertWorkbookRequest(FileParameter file, string format)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.File = file;
+            this.Format = format;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'file' is set
-            if (   string.IsNullOrEmpty(this.LocalPath) &&  this.File == null    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/convert";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("format", RequestFormatter.ToStringInvariant(this.Format));
+            if (this.Password != null)
             {
-                throw new ApiException(400, "Missing required parameter 'file' when calling PutConvertWorkbook");
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
-
-            // verify the required parameter 'format' is set
-            if (string.IsNullOrEmpty (this.format ))
+            if (this.OutPath != null)
             {
-                throw new ApiException(400, "Missing required parameter 'format' when calling PutConvertWorkbook");
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
             }
-
-            var path = baseUri + "/cells/convert";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "format", this.format);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if(this.checkExcelRestriction != null)  path = UrlHelper.AddQueryParameterToUrl(path, "checkExcelRestriction", this.checkExcelRestriction);
-            if (!string.IsNullOrEmpty(this.streamFormat))  path = UrlHelper.AddQueryParameterToUrl(path, "streamFormat", this.streamFormat);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if(this.pageWideFitOnPerSheet != null)  path = UrlHelper.AddQueryParameterToUrl(path, "pageWideFitOnPerSheet", this.pageWideFitOnPerSheet);
-            if(this.pageTallFitOnPerSheet != null)  path = UrlHelper.AddQueryParameterToUrl(path, "pageTallFitOnPerSheet", this.pageTallFitOnPerSheet);
-            if (!string.IsNullOrEmpty(this.sheetName))  path = UrlHelper.AddQueryParameterToUrl(path, "sheetName", this.sheetName);
-            if(this.pageIndex != null)  path = UrlHelper.AddQueryParameterToUrl(path, "pageIndex", this.pageIndex);
-            if(this.onePagePerSheet != null)  path = UrlHelper.AddQueryParameterToUrl(path, "onePagePerSheet", this.onePagePerSheet);
-            if(this.AutoRowsFit != null)  path = UrlHelper.AddQueryParameterToUrl(path, "autoRowsFit", this.AutoRowsFit);
-            if(this.AutoColumnsFit != null)  path = UrlHelper.AddQueryParameterToUrl(path, "autoColumnsFit", this.AutoColumnsFit);
-            if (!string.IsNullOrEmpty(this.FontsLocation))  path = UrlHelper.AddQueryParameterToUrl(path, "fontsLocation", this.FontsLocation);
-            if (this.extendQueryParameterMap != null)
+            if (this.StorageName != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            if (!string.IsNullOrEmpty(LocalPath ) && System.IO.File.Exists(LocalPath )) {
-                        System.IO.FileInfo fileInfo = new System.IO.FileInfo(LocalPath);
-                        localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(LocalPath), fileInfo.Name));
-               }
-
-            if (File != null){
-                    foreach (KeyValuePair<string, System.IO.Stream> keyValueFileParam in File )
-                    {
-                        localVarFileParams.Add(keyValueFileParam.Key, UrlHelper.ToFileInfo(keyValueFileParam.Value, keyValueFileParam.Key));
-                    }
+            if (this.CheckExcelRestriction.HasValue)
+            {
+                query.Add("checkExcelRestriction", RequestFormatter.ToStringInvariant(this.CheckExcelRestriction));
             }
+            if (this.StreamFormat != null)
+            {
+                query.Add("streamFormat", RequestFormatter.ToStringInvariant(this.StreamFormat));
+            }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            if (this.PageWideFitOnPerSheet.HasValue)
+            {
+                query.Add("pageWideFitOnPerSheet", RequestFormatter.ToStringInvariant(this.PageWideFitOnPerSheet));
+            }
+            if (this.PageTallFitOnPerSheet.HasValue)
+            {
+                query.Add("pageTallFitOnPerSheet", RequestFormatter.ToStringInvariant(this.PageTallFitOnPerSheet));
+            }
+            if (this.SheetName != null)
+            {
+                query.Add("sheetName", RequestFormatter.ToStringInvariant(this.SheetName));
+            }
+            if (this.PageIndex.HasValue)
+            {
+                query.Add("pageIndex", RequestFormatter.ToStringInvariant(this.PageIndex));
+            }
+            if (this.OnePagePerSheet.HasValue)
+            {
+                query.Add("onePagePerSheet", RequestFormatter.ToStringInvariant(this.OnePagePerSheet));
+            }
+            if (this.AutoRowsFit.HasValue)
+            {
+                query.Add("AutoRowsFit", RequestFormatter.ToStringInvariant(this.AutoRowsFit));
+            }
+            if (this.AutoColumnsFit.HasValue)
+            {
+                query.Add("AutoColumnsFit", RequestFormatter.ToStringInvariant(this.AutoColumnsFit));
+            }
+            if (this.FontsLocation != null)
+            {
+                query.Add("FontsLocation", RequestFormatter.ToStringInvariant(this.FontsLocation));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.File != null)
+            {
+                form.Add("@File", this.File);
+            }
+            return form;
         }
     }
 }

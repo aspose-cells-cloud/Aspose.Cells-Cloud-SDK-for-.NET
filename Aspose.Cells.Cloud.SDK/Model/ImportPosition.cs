@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// I can help with that. Just provide me with the features you'd like me to summarize.
@@ -42,31 +35,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// "Property SheetName of type string with a public get and set accessor."
         /// </summary>
-        public virtual string SheetName { get; set; }
+        [JsonPropertyName("SheetName")]
+        public string? SheetName { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets RowIndex.
         /// </summary>
-        public virtual int? RowIndex { get; set; }
+        [JsonPropertyName("RowIndex")]
+        public int? RowIndex { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets ColumnIndex.
         /// </summary>
-        public virtual int? ColumnIndex { get; set; }
+        [JsonPropertyName("ColumnIndex")]
+        public int? ColumnIndex { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ImportPosition {\n");
-            sb.Append("  SheetName: ").Append(this.SheetName).Append("\n");
-            sb.Append("  RowIndex: ").Append(this.RowIndex).Append("\n");
-            sb.Append("  ColumnIndex: ").Append(this.ColumnIndex).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

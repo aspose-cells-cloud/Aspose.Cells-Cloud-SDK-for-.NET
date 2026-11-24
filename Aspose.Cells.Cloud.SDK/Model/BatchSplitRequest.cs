@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Class summary: Identifying key features of a statistical dataset and methods for data analysis.
@@ -41,75 +34,63 @@ namespace Aspose.Cells.Cloud.SDK.Model
     {
         /// <summary>
         /// The directory stores files that need to format conversion.
-        ///             
         /// </summary>
-        public virtual string SourceFolder { get; set; }
+        [JsonPropertyName("SourceFolder")]
+        public string? SourceFolder { get; set; }
 
         /// <summary>
         /// Aspose Cloud storage name
         /// </summary>
-        public virtual string SourceStorage { get; set; }
+        [JsonPropertyName("SourceStorage")]
+        public string? SourceStorage { get; set; }
 
         /// <summary>
         /// Indicates the match condition that needs to be processed for the file name.
         /// </summary>
-        public virtual MatchConditionRequest MatchCondition { get; set; }
+        [JsonPropertyName("MatchCondition")]
+        public MatchConditionRequest? MatchCondition { get; set; }
 
         /// <summary>
         /// Output file format
         /// </summary>
-        public virtual string Format { get; set; }
+        [JsonPropertyName("Format")]
+        public string? Format { get; set; }
 
         /// <summary>
         /// From worksheet index of workbook.
         /// </summary>
-        public virtual int? FromIndex { get; set; }
+        [JsonPropertyName("FromIndex")]
+        public int? FromIndex { get; set; }
 
         /// <summary>
         /// To worksheet index of workbook.
         /// </summary>
-        public virtual int? ToIndex { get; set; }
+        [JsonPropertyName("ToIndex")]
+        public int? ToIndex { get; set; }
 
         /// <summary>
         /// The directory that stores files whose format conversion was successful.
         /// </summary>
-        public virtual string OutFolder { get; set; }
+        [JsonPropertyName("OutFolder")]
+        public string? OutFolder { get; set; }
 
         /// <summary>
         /// Aspose Cloud storage name.
         /// </summary>
-        public virtual string OutStorage { get; set; }
+        [JsonPropertyName("OutStorage")]
+        public string? OutStorage { get; set; }
 
         /// <summary>
         /// The regional settings for workbook.
         /// </summary>
-        public virtual string Region { get; set; }
+        [JsonPropertyName("Region")]
+        public string? Region { get; set; }
 
         /// <summary>
         /// Indicates save options.
         /// </summary>
-        public virtual SaveOptions SaveOptions { get; set; }
+        [JsonPropertyName("SaveOptions")]
+        public SaveOptions? SaveOptions { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class BatchSplitRequest {\n");
-            sb.Append("  SourceFolder: ").Append(this.SourceFolder).Append("\n");
-            sb.Append("  SourceStorage: ").Append(this.SourceStorage).Append("\n");
-            sb.Append("  MatchCondition: ").Append(this.MatchCondition).Append("\n");
-            sb.Append("  Format: ").Append(this.Format).Append("\n");
-            sb.Append("  FromIndex: ").Append(this.FromIndex).Append("\n");
-            sb.Append("  ToIndex: ").Append(this.ToIndex).Append("\n");
-            sb.Append("  OutFolder: ").Append(this.OutFolder).Append("\n");
-            sb.Append("  OutStorage: ").Append(this.OutStorage).Append("\n");
-            sb.Append("  Region: ").Append(this.Region).Append("\n");
-            sb.Append("  SaveOptions: ").Append(this.SaveOptions).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

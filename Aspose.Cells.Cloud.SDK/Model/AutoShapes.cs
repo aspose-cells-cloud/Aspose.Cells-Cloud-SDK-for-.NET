@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Sure! Just provide me with the features you would like me to summarize into one sentence.
@@ -42,25 +36,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Property Summary: Contains a list of LinkElement objects identified by the XML element "autoshape".
         /// </summary>
-        public virtual IList<LinkElement> AutoShapeList { get; set; }
+        [JsonPropertyName("AutoShapeList")]
+        public List<LinkElement>? AutoShapeList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AutoShapes {\n");
-            sb.Append("  AutoShapeList: ").Append(this.AutoShapeList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

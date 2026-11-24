@@ -25,73 +25,48 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Encapsulates the object that represents fill formatting for a shape.
-    ///            
     /// </summary>
     public class FillFormat
     {
         /// <summary>
         /// Gets and sets the fill type.
-        ///  
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
         /// <summary>
         /// Gets  object.
-        ///  
         /// </summary>
-        public virtual SolidFill SolidFill { get; set; }
+        [JsonPropertyName("SolidFill")]
+        public SolidFill? SolidFill { get; set; }
 
         /// <summary>
         /// Gets  object.
-        ///  
         /// </summary>
-        public virtual PatternFill PatternFill { get; set; }
+        [JsonPropertyName("PatternFill")]
+        public PatternFill? PatternFill { get; set; }
 
         /// <summary>
         /// Gets  object.
-        ///  
         /// </summary>
-        public virtual TextureFill TextureFill { get; set; }
+        [JsonPropertyName("TextureFill")]
+        public TextureFill? TextureFill { get; set; }
 
         /// <summary>
         /// Gets  object.
-        ///  
         /// </summary>
-        public virtual GradientFill GradientFill { get; set; }
+        [JsonPropertyName("GradientFill")]
+        public GradientFill? GradientFill { get; set; }
 
         /// <summary>
         /// Gets and sets the picture image data.
-        ///  
         /// </summary>
-        public virtual string ImageData { get; set; }
+        [JsonPropertyName("ImageData")]
+        public string? ImageData { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class FillFormat {\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("  SolidFill: ").Append(this.SolidFill).Append("\n");
-            sb.Append("  PatternFill: ").Append(this.PatternFill).Append("\n");
-            sb.Append("  TextureFill: ").Append(this.TextureFill).Append("\n");
-            sb.Append("  GradientFill: ").Append(this.GradientFill).Append("\n");
-            sb.Append("  ImageData: ").Append(this.ImageData).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,93 +25,85 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
+    using Aspose.Cells.Cloud.SDK.Model;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostConvertWorksheetToImage" /> operation.
+    /// Request for the PostConvertWorksheetToImage operation: POST /v3.0/cells/convertWorksheetToImage.
     /// </summary>
-    public class PostConvertWorksheetToImageRequest : IRequestModel
+    public class PostConvertWorksheetToImageRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="PostConvertWorksheetToImageRequest"/> class.
+        /// Parameter convertWorksheetOptions.
         /// </summary>
-        public PostConvertWorksheetToImageRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostConvertWorksheetToImageRequest"/> class.
-            /// </summary>
-            /// <param name="convertWorksheetOptions"></param>
-            /// <param name="fontsLocation">Use Custom fonts.</param>
-            public PostConvertWorksheetToImageRequest(ConvertWorksheetOptions  convertWorksheetOptions, string  fontsLocation = null)
-            {
-                this.convertWorksheetOptions = convertWorksheetOptions;
-                this.FontsLocation = fontsLocation;
-            }
-        
-        /// <summary>
-        /// Gets or sets convertWorksheetOptions.
-        /// </summary>
-        public ConvertWorksheetOptions convertWorksheetOptions { get; set; }
-
+        public ConvertWorksheetOptions ConvertWorksheetOptions { get; set; }
 
         /// <summary>
         /// Use Custom fonts.
         /// </summary>
-        public string FontsLocation { get; set; }
-        
+        public string? FontsLocation { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostConvertWorksheetToImageRequest" /> with its required parameters.</summary>
+        public PostConvertWorksheetToImageRequest(ConvertWorksheetOptions convertWorksheetOptions)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.ConvertWorksheetOptions = convertWorksheetOptions;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'convertWorksheetOptions' is set
-            if ( this.convertWorksheetOptions == null)
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/convertWorksheetToImage";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.FontsLocation != null)
             {
-                throw new ApiException(400, "Missing required parameter 'convertWorksheetOptions' when calling PostConvertWorksheetToImage");
+                query.Add("FontsLocation", RequestFormatter.ToStringInvariant(this.FontsLocation));
             }
-
-            var path = baseUri + "/cells/convertWorksheetToImage";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            if (!string.IsNullOrEmpty(this.FontsLocation))  path = UrlHelper.AddQueryParameterToUrl(path, "fontsLocation", this.FontsLocation);
-            if (this.extendQueryParameterMap != null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            localVarPostBody = ( this.convertWorksheetOptions != null ? JsonConvert.SerializeObject(this.convertWorksheetOptions) : null);
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return this.ConvertWorksheetOptions;
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

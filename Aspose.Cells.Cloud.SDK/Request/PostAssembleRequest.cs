@@ -25,140 +25,124 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostAssemble" /> operation.
+    /// Request for the PostAssemble operation: POST /v3.0/cells/assemble.
     /// </summary>
-    public class PostAssembleRequest : IRequestModel
+    public class PostAssembleRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="PostAssembleRequest"/> class.
+        /// Parameter datasource.
         /// </summary>
-        public PostAssembleRequest()
-        {
+        public string Datasource { get; set; }
 
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostAssembleRequest"/> class.
-        /// </summary>
-        /// <param name="file">File to upload</param>
-        /// <param name="datasource"></param>
-        /// <param name="outFormat">The format to convert(CSV/XLS/HTML/MHTML/ODS/PDF/XML/TXT/TIFF/XLSB/XLSM/XLSX/XLTM/XLTX/XPS/PNG/JPG/JPEG/GIF/EMF/BMP/MD[Markdown]/Numbers)</param>
-        /// <param name="password">The password needed to open an Excel file.</param>
-        /// <param name="checkExcelRestriction">Whether check restriction of excel file when user modify cells related objects.</param>
-        /// <param name="region">The regional settings for workbook.</param>
-        public PostAssembleRequest(IDictionary<string, System.IO.Stream>  file, string  datasource, string  outFormat = null, string  password = null, bool?  checkExcelRestriction = null, string  region = null)
-        {
-            this.File = file;
-            this.datasource = datasource;
-            this.outFormat = outFormat;
-            this.password = password;
-            this.checkExcelRestriction = checkExcelRestriction;
-            this.region = region;
-        }
-        
         /// <summary>
         /// File to upload
         /// </summary>
-            public IDictionary<string, System.IO.Stream> File { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets datasource.
-        /// </summary>
-        public string datasource { get; set; }
-
-
-        /// <summary>
-        /// The format to convert(CSV/XLS/HTML/MHTML/ODS/PDF/XML/TXT/TIFF/XLSB/XLSM/XLSX/XLTM/XLTX/XPS/PNG/JPG/JPEG/GIF/EMF/BMP/MD[Markdown]/Numbers)
-        /// </summary>
-        public string outFormat { get; set; }
-
-
-        /// <summary>
-        /// The password needed to open an Excel file.
-        /// </summary>
-        public string password { get; set; }
-
+        public FileParameter File { get; set; }
 
         /// <summary>
         /// Whether check restriction of excel file when user modify cells related objects.
         /// </summary>
-        public bool? checkExcelRestriction { get; set; }
+        public bool? CheckExcelRestriction { get; set; }
 
+        /// <summary>
+        /// The format to
+        /// convert(CSV/XLS/HTML/MHTML/ODS/PDF/XML/TXT/TIFF/XLSB/XLSM/XLSX/XLTM/XLTX/XPS/PNG/JPG/JPEG/GIF/EMF/BMP/MD[Markdown]/Numbers)
+        /// </summary>
+        public string? OutFormat { get; set; }
+
+        /// <summary>
+        /// The password needed to open an Excel file.
+        /// </summary>
+        public string? Password { get; set; }
 
         /// <summary>
         /// The regional settings for workbook.
         /// </summary>
-        public string region { get; set; }
-        
+        public string? Region { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostAssembleRequest" /> with its required parameters.</summary>
+        public PostAssembleRequest(string datasource, FileParameter file)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Datasource = datasource;
+            this.File = file;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'file' is set
-            if ( this.File == null   )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/assemble";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("datasource", RequestFormatter.ToStringInvariant(this.Datasource));
+            if (this.OutFormat != null)
             {
-                throw new ApiException(400, "Missing required parameter 'file' when calling PostAssemble");
+                query.Add("outFormat", RequestFormatter.ToStringInvariant(this.OutFormat));
             }
-
-            // verify the required parameter 'datasource' is set
-            if (string.IsNullOrEmpty (this.datasource ))
+            if (this.Password != null)
             {
-                throw new ApiException(400, "Missing required parameter 'datasource' when calling PostAssemble");
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
-
-            var path = baseUri + "/cells/assemble";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "datasource", this.datasource);
-            if (!string.IsNullOrEmpty(this.outFormat))  path = UrlHelper.AddQueryParameterToUrl(path, "outFormat", this.outFormat);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if(this.checkExcelRestriction != null)  path = UrlHelper.AddQueryParameterToUrl(path, "checkExcelRestriction", this.checkExcelRestriction);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (this.extendQueryParameterMap != null)
+            if (this.CheckExcelRestriction.HasValue)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("checkExcelRestriction", RequestFormatter.ToStringInvariant(this.CheckExcelRestriction));
             }
-
-             
-            if (File != null){
-                    foreach (KeyValuePair<string, System.IO.Stream> keyValueFileParam in File )
-                    {
-                        localVarFileParams.Add(keyValueFileParam.Key, UrlHelper.ToFileInfo(keyValueFileParam.Value, keyValueFileParam.Key));
-                    }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
             }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
+
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.File != null)
+            {
+                form.Add("@File", this.File);
+            }
+            return form;
         }
     }
 }

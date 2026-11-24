@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents split workbook task parameter.
@@ -42,61 +35,50 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents data source of task object.
         /// </summary>
-        public virtual FileSource Workbook { get; set; }
+        [JsonPropertyName("Workbook")]
+        public FileSource? Workbook { get; set; }
 
         /// <summary>
         /// Represents data source of task object.
         /// </summary>
-        public virtual FileSource DestinationFilePosition { get; set; }
+        [JsonPropertyName("DestinationFilePosition")]
+        public FileSource? DestinationFilePosition { get; set; }
 
         /// <summary>
         /// Represents destination data source.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// Represents destination data source.
         /// </summary>
-        public virtual DataSource TargetDataSource { get; set; }
+        [JsonPropertyName("TargetDataSource")]
+        public DataSource? TargetDataSource { get; set; }
 
         /// <summary>
         /// Represents destination data file format.
         /// </summary>
-        public virtual string DestinationFileFormat { get; set; }
+        [JsonPropertyName("DestinationFileFormat")]
+        public string? DestinationFileFormat { get; set; }
 
         /// <summary>
         /// SheetName /NewGuid
         /// </summary>
-        public virtual string SplitNameRule { get; set; }
+        [JsonPropertyName("SplitNameRule")]
+        public string? SplitNameRule { get; set; }
 
         /// <summary>
         /// When destination file format is image , vertical resolution can not be null.
         /// </summary>
-        public virtual int? VerticalResolution { get; set; }
+        [JsonPropertyName("VerticalResolution")]
+        public int? VerticalResolution { get; set; }
 
         /// <summary>
         /// When destination file format is image , horizontal resolution can not be null.
         /// </summary>
-        public virtual int? HorizontalResolution { get; set; }
+        [JsonPropertyName("HorizontalResolution")]
+        public int? HorizontalResolution { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SplitWorkbookTaskParameter {\n");
-            sb.Append("  Workbook: ").Append(this.Workbook).Append("\n");
-            sb.Append("  DestinationFilePosition: ").Append(this.DestinationFilePosition).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  TargetDataSource: ").Append(this.TargetDataSource).Append("\n");
-            sb.Append("  DestinationFileFormat: ").Append(this.DestinationFileFormat).Append("\n");
-            sb.Append("  SplitNameRule: ").Append(this.SplitNameRule).Append("\n");
-            sb.Append("  VerticalResolution: ").Append(this.VerticalResolution).Append("\n");
-            sb.Append("  HorizontalResolution: ").Append(this.HorizontalResolution).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

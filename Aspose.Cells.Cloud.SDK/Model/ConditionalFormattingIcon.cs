@@ -25,52 +25,30 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents  the custom  icon of conditional formatting rule.
-    ///            
     /// </summary>
     public class ConditionalFormattingIcon
     {
         /// <summary>
         /// Gets the icon set data.
-        ///  
         /// </summary>
-        public virtual string ImageData { get; set; }
+        [JsonPropertyName("ImageData")]
+        public string? ImageData { get; set; }
 
         /// <summary>
         /// Gets and sets the icon's index in the icon set.
-        ///  
         /// </summary>
-        public virtual int? Index { get; set; }
+        [JsonPropertyName("Index")]
+        public int? Index { get; set; }
 
         /// <summary>
         /// Gets and sets the icon set type.
-        ///  
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ConditionalFormattingIcon {\n");
-            sb.Append("  ImageData: ").Append(this.ImageData).Append("\n");
-            sb.Append("  Index: ").Append(this.Index).Append("\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates range set style request.
@@ -42,26 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Encapsulates the object that represents a range of cells within a spreadsheet.
         /// </summary>
-        public virtual Range Range { get; set; }
+        [JsonPropertyName("Range")]
+        public Range? Range { get; set; }
 
         /// <summary>
         /// Represents display style of excel document,such as font,color,alignment,border,etc.
-        ///             
         /// </summary>
-        public virtual Style Style { get; set; }
+        [JsonPropertyName("Style")]
+        public Style? Style { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class RangeSetStyleRequest {\n");
-            sb.Append("  Range: ").Append(this.Range).Append("\n");
-            sb.Append("  Style: ").Append(this.Style).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

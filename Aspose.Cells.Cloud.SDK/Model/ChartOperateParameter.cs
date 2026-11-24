@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents chart operate parameter.
@@ -42,85 +35,68 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents chart index.
         /// </summary>
-        public virtual int? ChartIndex { get; set; }
+        [JsonPropertyName("ChartIndex")]
+        public int? ChartIndex { get; set; }
 
         /// <summary>
         /// Represents chart type.
         /// </summary>
-        public virtual string ChartType { get; set; }
+        [JsonPropertyName("ChartType")]
+        public string? ChartType { get; set; }
 
         /// <summary>
         /// Represents upper left row index of chart.
         /// </summary>
-        public virtual int? UpperLeftRow { get; set; }
+        [JsonPropertyName("UpperLeftRow")]
+        public int? UpperLeftRow { get; set; }
 
         /// <summary>
         /// Represents upper left column index of chart.
         /// </summary>
-        public virtual int? UpperLeftColumn { get; set; }
+        [JsonPropertyName("UpperLeftColumn")]
+        public int? UpperLeftColumn { get; set; }
 
         /// <summary>
         /// Represents lower right row index of chart.
         /// </summary>
-        public virtual int? LowerRightRow { get; set; }
+        [JsonPropertyName("LowerRightRow")]
+        public int? LowerRightRow { get; set; }
 
         /// <summary>
         /// Represents lower right column index of chart.
         /// </summary>
-        public virtual int? LowerRightColumn { get; set; }
+        [JsonPropertyName("LowerRightColumn")]
+        public int? LowerRightColumn { get; set; }
 
         /// <summary>
         /// Represents chart area.
         /// </summary>
-        public virtual string Area { get; set; }
+        [JsonPropertyName("Area")]
+        public string? Area { get; set; }
 
         /// <summary>
         /// Represents whether to plot the series from a range of cell values by row or by column.
         /// </summary>
-        public virtual bool? IsVertical { get; set; }
+        [JsonPropertyName("IsVertical")]
+        public bool? IsVertical { get; set; }
 
         /// <summary>
         /// Represents chart category data.
         /// </summary>
-        public virtual string CategoryData { get; set; }
+        [JsonPropertyName("CategoryData")]
+        public string? CategoryData { get; set; }
 
         /// <summary>
         /// Represents whether auto get serial name.
         /// </summary>
-        public virtual bool? IsAutoGetSerialName { get; set; }
+        [JsonPropertyName("IsAutoGetSerialName")]
+        public bool? IsAutoGetSerialName { get; set; }
 
         /// <summary>
         /// Represents chart title.
         /// </summary>
-        public virtual string Title { get; set; }
+        [JsonPropertyName("Title")]
+        public string? Title { get; set; }
 
-        /// <summary>
-        /// Gets or sets OperateType.
-        /// </summary>
-        public override string OperateType { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ChartOperateParameter {\n");
-            sb.Append("  ChartIndex: ").Append(this.ChartIndex).Append("\n");
-            sb.Append("  ChartType: ").Append(this.ChartType).Append("\n");
-            sb.Append("  UpperLeftRow: ").Append(this.UpperLeftRow).Append("\n");
-            sb.Append("  UpperLeftColumn: ").Append(this.UpperLeftColumn).Append("\n");
-            sb.Append("  LowerRightRow: ").Append(this.LowerRightRow).Append("\n");
-            sb.Append("  LowerRightColumn: ").Append(this.LowerRightColumn).Append("\n");
-            sb.Append("  Area: ").Append(this.Area).Append("\n");
-            sb.Append("  IsVertical: ").Append(this.IsVertical).Append("\n");
-            sb.Append("  CategoryData: ").Append(this.CategoryData).Append("\n");
-            sb.Append("  IsAutoGetSerialName: ").Append(this.IsAutoGetSerialName).Append("\n");
-            sb.Append("  Title: ").Append(this.Title).Append("\n");
-            sb.Append("  OperateType: ").Append(this.OperateType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

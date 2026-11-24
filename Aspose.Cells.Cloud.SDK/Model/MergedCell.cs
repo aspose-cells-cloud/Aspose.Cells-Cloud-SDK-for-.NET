@@ -25,60 +25,37 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// I'm happy to help! Could you please provide me with the features you would like me to summarize for the class?
+    /// I'm happy to help! Could you please provide me with the features you would like me to summarize for
+    /// the class?
     /// </summary>
     public class MergedCell : LinkElement
     {
         /// <summary>
         /// An integer property named "EndColumn" with the XML element name "endcolumn".
         /// </summary>
-        public virtual int? EndColumn { get; set; }
+        [JsonPropertyName("EndColumn")]
+        public int? EndColumn { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets EndRow.
         /// </summary>
-        public virtual int? EndRow { get; set; }
+        [JsonPropertyName("EndRow")]
+        public int? EndRow { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets StartColumn.
         /// </summary>
-        public virtual int? StartColumn { get; set; }
+        [JsonPropertyName("StartColumn")]
+        public int? StartColumn { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets StartRow.
         /// </summary>
-        public virtual int? StartRow { get; set; }
+        [JsonPropertyName("StartRow")]
+        public int? StartRow { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class MergedCell {\n");
-            sb.Append("  EndColumn: ").Append(this.EndColumn).Append("\n");
-            sb.Append("  EndRow: ").Append(this.EndRow).Append("\n");
-            sb.Append("  StartColumn: ").Append(this.StartColumn).Append("\n");
-            sb.Append("  StartRow: ").Append(this.StartRow).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

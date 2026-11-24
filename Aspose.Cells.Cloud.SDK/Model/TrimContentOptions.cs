@@ -25,90 +25,78 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// 
+    /// Model TrimContentOptions.
     /// </summary>
     public class TrimContentOptions
     {
         /// <summary>
-        /// Represents data source.  There are three types of data, they are CloudFileSystem, RequestFiles, HttpUri.
+        /// Represents data source.  There are three types of data, they are CloudFileSystem, RequestFiles,
+        /// HttpUri.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// Represents file information. Include of filename, filesize, and file content(base64String).
         /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
         /// <summary>
         /// Trim Content
         /// </summary>
-        public virtual string TrimContent { get; set; }
+        [JsonPropertyName("TrimContent")]
+        public string? TrimContent { get; set; }
 
         /// <summary>
         /// If the trim leading value is true, the trim content before and after cell values will be deleted.
         /// </summary>
-        public virtual bool? TrimLeading { get; set; }
+        [JsonPropertyName("TrimLeading")]
+        public bool? TrimLeading { get; set; }
 
         /// <summary>
         /// If the trim trailing value is true, the trim content before and after cell values will be deleted.
         /// </summary>
-        public virtual bool? TrimTrailing { get; set; }
+        [JsonPropertyName("TrimTrailing")]
+        public bool? TrimTrailing { get; set; }
 
         /// <summary>
-        /// When the trim space between word to 1 parameter is true, it enables the removal of extra spaces between words within a cell, ensuring that only a single space is maintained between words.
+        /// When the trim space between word to 1 parameter is true, it enables the removal of extra spaces
+        /// between words within a cell, ensuring that only a single space is maintained between words.
         /// </summary>
-        public virtual bool? TrimSpaceBetweenWordTo1 { get; set; }
+        [JsonPropertyName("TrimSpaceBetweenWordTo1")]
+        public bool? TrimSpaceBetweenWordTo1 { get; set; }
 
         /// <summary>
         /// Gets or sets TrimNonBreakingSpaces.
         /// </summary>
-        public virtual bool? TrimNonBreakingSpaces { get; set; }
+        [JsonPropertyName("TrimNonBreakingSpaces")]
+        public bool? TrimNonBreakingSpaces { get; set; }
 
         /// <summary>
-        /// When this parameter is enabled (set to True), it deletes extra line breaks within the selected range, ensuring that only necessary line breaks are retained.
+        /// When this parameter is enabled (set to True), it deletes extra line breaks within the selected
+        /// range, ensuring that only necessary line breaks are retained.
         /// </summary>
-        public virtual bool? RemoveExtraLineBreaks { get; set; }
+        [JsonPropertyName("RemoveExtraLineBreaks")]
+        public bool? RemoveExtraLineBreaks { get; set; }
 
         /// <summary>
-        /// When this parameter is enabled (set to True), it removes all line breaks within the selected range, resulting in a continuous block of text without any line breaks.
+        /// When this parameter is enabled (set to True), it removes all line breaks within the selected range,
+        /// resulting in a continuous block of text without any line breaks.
         /// </summary>
-        public virtual bool? RemoveAllLineBreaks { get; set; }
+        [JsonPropertyName("RemoveAllLineBreaks")]
+        public bool? RemoveAllLineBreaks { get; set; }
 
         /// <summary>
-        /// Specifies the range of cells within the worksheet where the spreadsheet operations will be performed. This parameter allows users to define the exact area to be processed, ensuring that operations are applied only to the designated cells.
+        /// Specifies the range of cells within the worksheet where the spreadsheet operations will be
+        /// performed. This parameter allows users to define the exact area to be processed, ensuring that
+        /// operations are applied only to the designated cells.
         /// </summary>
-        public virtual ScopeOptions ScopeOptions { get; set; }
+        [JsonPropertyName("ScopeOptions")]
+        public ScopeOptions? ScopeOptions { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class TrimContentOptions {\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("  TrimContent: ").Append(this.TrimContent).Append("\n");
-            sb.Append("  TrimLeading: ").Append(this.TrimLeading).Append("\n");
-            sb.Append("  TrimTrailing: ").Append(this.TrimTrailing).Append("\n");
-            sb.Append("  TrimSpaceBetweenWordTo1: ").Append(this.TrimSpaceBetweenWordTo1).Append("\n");
-            sb.Append("  TrimNonBreakingSpaces: ").Append(this.TrimNonBreakingSpaces).Append("\n");
-            sb.Append("  RemoveExtraLineBreaks: ").Append(this.RemoveExtraLineBreaks).Append("\n");
-            sb.Append("  RemoveAllLineBreaks: ").Append(this.RemoveAllLineBreaks).Append("\n");
-            sb.Append("  ScopeOptions: ").Append(this.ScopeOptions).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

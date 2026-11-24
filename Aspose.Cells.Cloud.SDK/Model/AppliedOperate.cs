@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// A data operation that is used to obtain a query of data.
@@ -42,19 +35,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Property summary: Utilizes a custom JSON converter to serialize and deserialize an enum property.
         /// </summary>
-        public virtual string AppliedOperateType { get; set; }
+        [JsonPropertyName("AppliedOperateType")]
+        public string? AppliedOperateType { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AppliedOperate {\n");
-            sb.Append("  AppliedOperateType: ").Append(this.AppliedOperateType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,58 +25,34 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Describe the Top10 conditional formatting rule. This conditional formatting
-    ///     rule highlights cells whose values fall in the top N or bottom N bracket,
-    ///     as specified.
+    /// Describe the Top10 conditional formatting rule. This conditional formatting     rule highlights
+    /// cells whose values fall in the top N or bottom N bracket,     as specified.
     /// </summary>
     public class Top10
     {
         /// <summary>
-        /// Get or set whether a "top/bottom n" rule is a "bottom n" rule.
-        ///             Default value is false.
-        ///  
+        /// Get or set whether a "top/bottom n" rule is a "bottom n" rule.             Default value is false.
         /// </summary>
-        public virtual bool? IsBottom { get; set; }
+        [JsonPropertyName("IsBottom")]
+        public bool? IsBottom { get; set; }
 
         /// <summary>
-        /// Get or set whether a "top/bottom n" rule is a "top/bottom n percent" rule.
-        ///             Default value is false.
-        ///  
+        /// Get or set whether a "top/bottom n" rule is a "top/bottom n percent" rule.             Default value
+        /// is false.
         /// </summary>
-        public virtual bool? IsPercent { get; set; }
+        [JsonPropertyName("IsPercent")]
+        public bool? IsPercent { get; set; }
 
         /// <summary>
-        /// Get or set the value of "n" in a "top/bottom n" conditional formatting rule.
-        ///             If IsPercent is true, the value must between 0 and 100.
-        ///             Otherwise it must between 0 and 1000.
-        ///             Default value is 10.
-        ///  
+        /// Get or set the value of "n" in a "top/bottom n" conditional formatting rule.             If
+        /// IsPercent is true, the value must between 0 and 100.             Otherwise it must between 0 and
+        /// 1000.             Default value is 10.
         /// </summary>
-        public virtual int? Rank { get; set; }
+        [JsonPropertyName("Rank")]
+        public int? Rank { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Top10 {\n");
-            sb.Append("  IsBottom: ").Append(this.IsBottom).Append("\n");
-            sb.Append("  IsPercent: ").Append(this.IsPercent).Append("\n");
-            sb.Append("  Rank: ").Append(this.Rank).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

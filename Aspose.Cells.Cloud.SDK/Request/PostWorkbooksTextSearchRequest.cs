@@ -25,116 +25,101 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostWorkbooksTextSearch" /> operation.
+    /// Request for the PostWorkbooksTextSearch operation: POST /v3.0/cells/{name}/findText.
     /// </summary>
-    public class PostWorkbooksTextSearchRequest : IRequestModel
+    public class PostWorkbooksTextSearchRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostWorkbooksTextSearchRequest"/> class.
-        /// </summary>
-        public PostWorkbooksTextSearchRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostWorkbooksTextSearchRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="text">Text sample.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PostWorkbooksTextSearchRequest(string  name, string  text, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.text = text;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// Text sample.
         /// </summary>
-        public string text { get; set; }
-
+        public string Text { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostWorkbooksTextSearchRequest" /> with its required parameters.</summary>
+        public PostWorkbooksTextSearchRequest(string name, string text)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.Text = text;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/findText";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("text", RequestFormatter.ToStringInvariant(this.Text));
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostWorkbooksTextSearch");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'text' is set
-            if (string.IsNullOrEmpty (this.text ))
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'text' when calling PostWorkbooksTextSearch");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            var path = baseUri + "/cells/{name}/findText";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddQueryParameterToUrl(path, "text", this.text);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

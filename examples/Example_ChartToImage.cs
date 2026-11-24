@@ -1,29 +1,25 @@
-namespace Aspose.Cells.Cloud.SDK.Tests.Api.Example
+using Aspose.Cells.Cloud;
+using Aspose.Cells.Cloud.SDK.Request;
+
+namespace Aspose.Cells.Cloud.SDK.Examples
 {
-    using Aspose.Cells.Cloud.SDK.Request;
-    using Aspose.Cells.Cloud.SDK.Api;
-
-    public class CellsApiExample
+    /// <summary>Exports a chart from a cloud workbook to an image.</summary>
+    public static class Example_ChartToImage
     {
-        string CellsCloudClientId ="....";//get from https://dashboard.aspose.cloud/#/applications
-        string CellsCloudClientSecret="...";//get from https://dashboard.aspose.cloud/#/applications
-       string ExampleXlsx = "example.xlsx";
-        string RemoteFolder = "NetSDK";
+        private const string RemoteFolder = "NetSDK";
 
-        public void Example()
-		{
-			CellsApi cellsApi = new CellsApi("xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
-			var uploadRequest = new UploadFileRequest(ExampleXlsx, RemoteFolder + "/" + ExampleXlsx);
-                cellsApi.UploadFile(uploadRequest);
-                var request = new GetWorksheetChartRequest(
-                    name: ExampleXlsx,
-                    sheetName: "Sheet4",
-                    chartNumber: 0,
-                    format: "svg",
-                    folder: RemoteFolder,
-                    storageName: ""
-                );
-                cellsApi.GetWorksheetChart(request);
+        public static void Run(AsposeCellsCloudClient client)
+        {
+            const string workbook = "EmployeeSalesSummary.xlsx";
+            ExampleSupport.Upload(client, workbook, RemoteFolder + "/" + workbook);
+
+            // Export chart 0 of worksheet "Sales" with the v4.0 export endpoint.
+            var response = client.Do(new ExportChartAsFormatRequest(0, "svg", workbook, "Sales")
+            {
+                Folder = RemoteFolder,
+            });
+
+            ExampleSupport.Save(response.Body, "EmployeeSalesSummary_Sales_Chart.svg");
         }
     }
 }

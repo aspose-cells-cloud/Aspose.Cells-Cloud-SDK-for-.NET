@@ -25,48 +25,31 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class summary: Understanding the various features and tools available in Adobe Illustrator to create dynamic and professional vector graphics, including shapes, text, brushes, gradients, and layers.
+    /// Class summary: Understanding the various features and tools available in Adobe Illustrator to create
+    /// dynamic and professional vector graphics, including shapes, text, brushes, gradients, and layers.
     /// </summary>
     public class GradientFillStop
     {
         /// <summary>
         /// Color property of type DTO.Color that has a getter and a setter.
         /// </summary>
-        public virtual Color Color { get; set; }
+        [JsonPropertyName("Color")]
+        public Color? Color { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Position.
         /// </summary>
-        public virtual double? Position { get; set; }
+        [JsonPropertyName("Position")]
+        public double? Position { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Transparency.
         /// </summary>
-        public virtual double? Transparency { get; set; }
+        [JsonPropertyName("Transparency")]
+        public double? Transparency { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class GradientFillStop {\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("  Position: ").Append(this.Position).Append("\n");
-            sb.Append("  Transparency: ").Append(this.Transparency).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

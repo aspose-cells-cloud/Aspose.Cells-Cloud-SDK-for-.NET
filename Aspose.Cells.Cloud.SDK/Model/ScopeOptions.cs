@@ -25,42 +25,28 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Specifies the range of cells within the worksheet where the spreadsheet operations will be performed. This parameter allows users to define the exact area to be processed, ensuring that operations are applied only to the designated cells.
+    /// Specifies the range of cells within the worksheet where the spreadsheet operations will be
+    /// performed. This parameter allows users to define the exact area to be processed, ensuring that
+    /// operations are applied only to the designated cells.
     /// </summary>
     public class ScopeOptions
     {
         /// <summary>
-        /// ScopeOptionsType is a type that represents options or settings that are specific to a particular scope.
+        /// ScopeOptionsType is a type that represents options or settings that are specific to a particular
+        /// scope.
         /// </summary>
-        public virtual string Scope { get; set; }
+        [JsonPropertyName("Scope")]
+        public string? Scope { get; set; }
 
         /// <summary>
-        /// Specifies the designated work area within the worksheet where operations are to be performed. 
+        /// Specifies the designated work area within the worksheet where operations are to be performed.
         /// </summary>
-        public virtual List<ScopeItem> ScopeItems { get; set; }
+        [JsonPropertyName("ScopeItems")]
+        public List<ScopeItem>? ScopeItems { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ScopeOptions {\n");
-            sb.Append("  Scope: ").Append(this.Scope).Append("\n");
-            sb.Append("  ScopeItems: ").Append(this.ScopeItems).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

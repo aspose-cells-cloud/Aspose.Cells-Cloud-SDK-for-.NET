@@ -25,48 +25,31 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class summary: This class covers various features related to data visualization and graphical representation of data sets.
+    /// Class summary: This class covers various features related to data visualization and graphical
+    /// representation of data sets.
     /// </summary>
     public class FormulaFormatCondition
     {
         /// <summary>
         /// Gets and sets the value or expression associated with conditional formatting.
         /// </summary>
-        public virtual string Formula1 { get; set; }
+        [JsonPropertyName("Formula1")]
+        public string? Formula1 { get; set; }
 
         /// <summary>
         /// Gets and sets the value or expression associated with conditional formatting.
         /// </summary>
-        public virtual string Formula2 { get; set; }
+        [JsonPropertyName("Formula2")]
+        public string? Formula2 { get; set; }
 
         /// <summary>
         /// Gets and sets the conditional format operator type.
         /// </summary>
-        public virtual string Operator { get; set; }
+        [JsonPropertyName("Operator")]
+        public string? Operator { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class FormulaFormatCondition {\n");
-            sb.Append("  Formula1: ").Append(this.Formula1).Append("\n");
-            sb.Append("  Formula2: ").Append(this.Formula2).Append("\n");
-            sb.Append("  Operator: ").Append(this.Operator).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

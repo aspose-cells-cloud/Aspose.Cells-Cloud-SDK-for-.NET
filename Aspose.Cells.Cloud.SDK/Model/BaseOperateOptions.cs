@@ -25,36 +25,19 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// 
+    /// Model BaseOperateOptions.
     /// </summary>
     public abstract class BaseOperateOptions
     {
         /// <summary>
-        /// The property "Name" is a virtual string type with a public access modifier and a default value of an empty string.
+        /// The property "Name" is a virtual string type with a public access modifier and a default value of an
+        /// empty string.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class BaseOperateOptions {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

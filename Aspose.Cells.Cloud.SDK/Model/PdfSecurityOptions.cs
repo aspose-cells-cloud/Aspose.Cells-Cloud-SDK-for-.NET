@@ -25,84 +25,66 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// PdfSecurityOptions.
+    /// Model PdfSecurityOptions.
     /// </summary>
     public class PdfSecurityOptions
     {
         /// <summary>
         /// Gets or sets AnnotationsPermission.
         /// </summary>
-        public virtual bool? AnnotationsPermission { get; set; }
+        [JsonPropertyName("AnnotationsPermission")]
+        public bool? AnnotationsPermission { get; set; }
 
         /// <summary>
         /// Gets or sets AssembleDocumentPermission.
         /// </summary>
-        public virtual bool? AssembleDocumentPermission { get; set; }
+        [JsonPropertyName("AssembleDocumentPermission")]
+        public bool? AssembleDocumentPermission { get; set; }
 
         /// <summary>
         /// Gets or sets ExtractContentPermission.
         /// </summary>
-        public virtual bool? ExtractContentPermission { get; set; }
+        [JsonPropertyName("ExtractContentPermission")]
+        public bool? ExtractContentPermission { get; set; }
 
         /// <summary>
         /// Gets or sets FillFormsPermission.
         /// </summary>
-        public virtual bool? FillFormsPermission { get; set; }
+        [JsonPropertyName("FillFormsPermission")]
+        public bool? FillFormsPermission { get; set; }
 
         /// <summary>
         /// Gets or sets FullQualityPrintPermission.
         /// </summary>
-        public virtual bool? FullQualityPrintPermission { get; set; }
+        [JsonPropertyName("FullQualityPrintPermission")]
+        public bool? FullQualityPrintPermission { get; set; }
 
         /// <summary>
         /// Gets or sets ModifyDocumentPermission.
         /// </summary>
-        public virtual bool? ModifyDocumentPermission { get; set; }
+        [JsonPropertyName("ModifyDocumentPermission")]
+        public bool? ModifyDocumentPermission { get; set; }
 
         /// <summary>
         /// Gets or sets OwnerPassword.
         /// </summary>
-        public virtual string OwnerPassword { get; set; }
+        [JsonPropertyName("OwnerPassword")]
+        public string? OwnerPassword { get; set; }
 
         /// <summary>
         /// Gets or sets PrintPermission.
         /// </summary>
-        public virtual bool? PrintPermission { get; set; }
+        [JsonPropertyName("PrintPermission")]
+        public bool? PrintPermission { get; set; }
 
         /// <summary>
         /// Gets or sets UserPassword.
         /// </summary>
-        public virtual string UserPassword { get; set; }
+        [JsonPropertyName("UserPassword")]
+        public string? UserPassword { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PdfSecurityOptions {\n");
-            sb.Append("  AnnotationsPermission: ").Append(this.AnnotationsPermission).Append("\n");
-            sb.Append("  AssembleDocumentPermission: ").Append(this.AssembleDocumentPermission).Append("\n");
-            sb.Append("  ExtractContentPermission: ").Append(this.ExtractContentPermission).Append("\n");
-            sb.Append("  FillFormsPermission: ").Append(this.FillFormsPermission).Append("\n");
-            sb.Append("  FullQualityPrintPermission: ").Append(this.FullQualityPrintPermission).Append("\n");
-            sb.Append("  ModifyDocumentPermission: ").Append(this.ModifyDocumentPermission).Append("\n");
-            sb.Append("  OwnerPassword: ").Append(this.OwnerPassword).Append("\n");
-            sb.Append("  PrintPermission: ").Append(this.PrintPermission).Append("\n");
-            sb.Append("  UserPassword: ").Append(this.UserPassword).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

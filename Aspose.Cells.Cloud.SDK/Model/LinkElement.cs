@@ -25,36 +25,19 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class summary: The features include automatic emergency braking, lane keeping assist, adaptive cruise control, blind spot monitoring, and rear cross-traffic alert.
+    /// Class summary: The features include automatic emergency braking, lane keeping assist, adaptive
+    /// cruise control, blind spot monitoring, and rear cross-traffic alert.
     /// </summary>
     public class LinkElement
     {
         /// <summary>
         /// The class has a property named "link" of type Link, which has a public get and set accessors.
         /// </summary>
-        public virtual Link link { get; set; }
+        [JsonPropertyName("link")]
+        public Link? Link { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class LinkElement {\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

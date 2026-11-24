@@ -25,136 +25,113 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.CalculationFormula" /> operation.
+    /// Request for the CalculationFormula operation: PUT /v4.0/cells/calculate/formula.
     /// </summary>
-    public class CalculationFormulaRequest : IRequestModel
+    public class CalculationFormulaRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CalculationFormulaRequest"/> class.
+        /// The formula expression to calculate (e.g., "SUM(A1:A10)" or "=A1+B1").
         /// </summary>
-        public CalculationFormulaRequest()
-        {
+        public string Formula { get; set; }
 
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="CalculationFormulaRequest"/> class.
-        /// </summary>
-        /// <param name="spreadsheet">Upload spreadsheet file.</param>
-        /// <param name="worksheet">The worksheet name where the formula will be evaluated.</param>
-        /// <param name="formula">The formula expression to calculate (e.g., "SUM(A1:A10)" or "=A1+B1").</param>
-        /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-        /// <param name="password">The password for opening spreadsheet file.</param>
-        public CalculationFormulaRequest(string  spreadsheet, string  worksheet, string  formula, string  region = null, string  password = null)
-        {
-            this.Spreadsheet = spreadsheet;
-            this.worksheet = worksheet;
-            this.formula = formula;
-            this.region = region;
-            this.password = password;
-        }
-        
         /// <summary>
         /// Upload spreadsheet file.
         /// </summary>
-            public string Spreadsheet { get; set; }
-
+        public FileParameter Spreadsheet { get; set; }
 
         /// <summary>
         /// The worksheet name where the formula will be evaluated.
         /// </summary>
-        public string worksheet { get; set; }
-
-
-        /// <summary>
-        /// The formula expression to calculate (e.g., "SUM(A1:A10)" or "=A1+B1").
-        /// </summary>
-        public string formula { get; set; }
-
-
-        /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
-        /// </summary>
-        public string region { get; set; }
-
+        public string Worksheet { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="CalculationFormulaRequest" /> with its required parameters.</summary>
+        public CalculationFormulaRequest(string formula, FileParameter spreadsheet, string worksheet)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Formula = formula;
+            this.Spreadsheet = spreadsheet;
+            this.Worksheet = worksheet;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'spreadsheet' is set
-            if (    string.IsNullOrEmpty(this.Spreadsheet)    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/calculate/formula";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("worksheet", RequestFormatter.ToStringInvariant(this.Worksheet));
+            query.Add("formula", RequestFormatter.ToStringInvariant(this.Formula));
+            if (this.Region != null)
             {
-                throw new ApiException(400, "Missing required parameter 'spreadsheet' when calling CalculationFormula");
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
             }
-
-            // verify the required parameter 'worksheet' is set
-            if (string.IsNullOrEmpty (this.worksheet ))
+            if (this.Password != null)
             {
-                throw new ApiException(400, "Missing required parameter 'worksheet' when calling CalculationFormula");
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
-
-            // verify the required parameter 'formula' is set
-            if (string.IsNullOrEmpty (this.formula ))
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'formula' when calling CalculationFormula");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            var path = baseUri + "/cells/calculate/formula";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "worksheet", this.worksheet);
-            path = UrlHelper.AddQueryParameterToUrl(path, "formula", this.formula);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
+
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.Spreadsheet != null)
+            {
+                form.Add("@Spreadsheet", this.Spreadsheet);
             }
-
-             if (!string.IsNullOrEmpty(Spreadsheet ) && System.IO.File.Exists(Spreadsheet )) {
-                 System.IO.FileInfo fileInfo = new System.IO.FileInfo(Spreadsheet);
-                 localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(Spreadsheet), fileInfo.Name));
-             } 
-
-
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+            return form;
         }
     }
 }

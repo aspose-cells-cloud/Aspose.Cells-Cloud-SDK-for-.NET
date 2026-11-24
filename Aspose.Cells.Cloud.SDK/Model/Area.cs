@@ -25,73 +25,50 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Encapsulates the object that represents an area format.
-    ///            
     /// </summary>
     public class Area
     {
         /// <summary>
         /// Gets or sets the background  of the .
-        ///  
         /// </summary>
-        public virtual Color BackgroundColor { get; set; }
+        [JsonPropertyName("BackgroundColor")]
+        public Color? BackgroundColor { get; set; }
 
         /// <summary>
         /// Represents a  object that contains fill formatting properties for the specified chart or shape.
-        ///  
         /// </summary>
-        public virtual FillFormat FillFormat { get; set; }
+        [JsonPropertyName("FillFormat")]
+        public FillFormat? FillFormat { get; set; }
 
         /// <summary>
         /// Gets or sets the foreground .
-        ///  
         /// </summary>
-        public virtual Color ForegroundColor { get; set; }
+        [JsonPropertyName("ForegroundColor")]
+        public Color? ForegroundColor { get; set; }
 
         /// <summary>
         /// This class has a property named "Format" of type string with both getter and setter methods.
         /// </summary>
-        public virtual string Format { get; set; }
+        [JsonPropertyName("Format")]
+        public string? Format { get; set; }
 
         /// <summary>
-        /// If the property is true and the value of chart point is a negative number,
-        ///             the foreground color and background color will be exchanged.
-        ///  
+        /// If the property is true and the value of chart point is a negative number,             the
+        /// foreground color and background color will be exchanged.
         /// </summary>
-        public virtual bool? InvertIfNegative { get; set; }
+        [JsonPropertyName("InvertIfNegative")]
+        public bool? InvertIfNegative { get; set; }
 
         /// <summary>
-        /// Returns or sets the degree of transparency of the area as a value from 0.0 (opaque) through 1.0 (clear).
-        ///  
+        /// Returns or sets the degree of transparency of the area as a value from 0.0 (opaque) through 1.0
+        /// (clear).
         /// </summary>
-        public virtual double? Transparency { get; set; }
+        [JsonPropertyName("Transparency")]
+        public double? Transparency { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Area {\n");
-            sb.Append("  BackgroundColor: ").Append(this.BackgroundColor).Append("\n");
-            sb.Append("  FillFormat: ").Append(this.FillFormat).Append("\n");
-            sb.Append("  ForegroundColor: ").Append(this.ForegroundColor).Append("\n");
-            sb.Append("  Format: ").Append(this.Format).Append("\n");
-            sb.Append("  InvertIfNegative: ").Append(this.InvertIfNegative).Append("\n");
-            sb.Append("  Transparency: ").Append(this.Transparency).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,161 +25,147 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostClearContents" /> operation.
+    /// Request for the PostClearContents operation: POST
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/cells/clearcontents.
     /// </summary>
-    public class PostClearContentsRequest : IRequestModel
+    public class PostClearContentsRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostClearContentsRequest"/> class.
-        /// </summary>
-        public PostClearContentsRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostClearContentsRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="range">Represents the range to which the specified cells applies.</param>
-            /// <param name="startRow">The start row index.</param>
-            /// <param name="startColumn">The start column index.</param>
-            /// <param name="endRow">The end row index.</param>
-            /// <param name="endColumn">The end column index.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PostClearContentsRequest(string  name, string  sheetName, string  range = null, int?  startRow = null, int?  startColumn = null, int?  endRow = null, int?  endColumn = null, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.range = range;
-                this.startRow = startRow;
-                this.startColumn = startColumn;
-                this.endRow = endRow;
-                this.endColumn = endColumn;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The worksheet name.
         /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// Represents the range to which the specified cells applies.
-        /// </summary>
-        public string range { get; set; }
-
-
-        /// <summary>
-        /// The start row index.
-        /// </summary>
-        public int? startRow { get; set; }
-
-
-        /// <summary>
-        /// The start column index.
-        /// </summary>
-        public int? startColumn { get; set; }
-
-
-        /// <summary>
-        /// The end row index.
-        /// </summary>
-        public int? endRow { get; set; }
-
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The end column index.
         /// </summary>
-        public int? endColumn { get; set; }
+        public int? EndColumn { get; set; }
 
+        /// <summary>
+        /// The end row index.
+        /// </summary>
+        public int? EndRow { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// Represents the range to which the specified cells applies.
+        /// </summary>
+        public string? Range { get; set; }
+
+        /// <summary>
+        /// The start column index.
+        /// </summary>
+        public int? StartColumn { get; set; }
+
+        /// <summary>
+        /// The start row index.
+        /// </summary>
+        public int? StartRow { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostClearContentsRequest" /> with its required parameters.</summary>
+        public PostClearContentsRequest(string name, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/cells/clearcontents";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.Range != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostClearContents");
+                query.Add("range", RequestFormatter.ToStringInvariant(this.Range));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.StartRow.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PostClearContents");
+                query.Add("startRow", RequestFormatter.ToStringInvariant(this.StartRow));
             }
-
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/cells/clearcontents";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            if (!string.IsNullOrEmpty(this.range))  path = UrlHelper.AddQueryParameterToUrl(path, "range", this.range);
-            if(this.startRow != null)  path = UrlHelper.AddQueryParameterToUrl(path, "startRow", this.startRow);
-            if(this.startColumn != null)  path = UrlHelper.AddQueryParameterToUrl(path, "startColumn", this.startColumn);
-            if(this.endRow != null)  path = UrlHelper.AddQueryParameterToUrl(path, "endRow", this.endRow);
-            if(this.endColumn != null)  path = UrlHelper.AddQueryParameterToUrl(path, "endColumn", this.endColumn);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+            if (this.StartColumn.HasValue)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("startColumn", RequestFormatter.ToStringInvariant(this.StartColumn));
             }
+            if (this.EndRow.HasValue)
+            {
+                query.Add("endRow", RequestFormatter.ToStringInvariant(this.EndRow));
+            }
+            if (this.EndColumn.HasValue)
+            {
+                query.Add("endColumn", RequestFormatter.ToStringInvariant(this.EndColumn));
+            }
+            if (this.Folder != null)
+            {
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
+            }
+            if (this.StorageName != null)
+            {
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

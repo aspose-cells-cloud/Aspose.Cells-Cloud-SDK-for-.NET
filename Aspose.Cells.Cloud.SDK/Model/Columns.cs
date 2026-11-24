@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Columns
@@ -42,37 +36,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// The max column index.
         /// </summary>
-        public virtual int? MaxColumn { get; set; }
+        [JsonPropertyName("MaxColumn")]
+        public int? MaxColumn { get; set; }
 
         /// <summary>
         /// Column count.
         /// </summary>
-        public virtual int? ColumnsCount { get; set; }
+        [JsonPropertyName("ColumnsCount")]
+        public int? ColumnsCount { get; set; }
 
         /// <summary>
         /// Columns list.
         /// </summary>
-        public virtual IList<LinkElement> ColumnsList { get; set; }
+        [JsonPropertyName("ColumnsList")]
+        public List<LinkElement>? ColumnsList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Columns {\n");
-            sb.Append("  MaxColumn: ").Append(this.MaxColumn).Append("\n");
-            sb.Append("  ColumnsCount: ").Append(this.ColumnsCount).Append("\n");
-            sb.Append("  ColumnsList: ").Append(this.ColumnsList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

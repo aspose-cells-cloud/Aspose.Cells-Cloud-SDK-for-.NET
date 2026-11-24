@@ -25,36 +25,21 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class features: Weekly lectures, group projects, midterm and final exams, and participation in class discussions.
+    /// Class features: Weekly lectures, group projects, midterm and final exams, and participation in class
+    /// discussions.
     /// </summary>
     public class FilesResult
     {
         /// <summary>
-        /// A property named **Files** of type **IList FileInfo ** containing a collection of file information objects.
+        /// A property named **Files** of type **IList FileInfo ** containing a collection of file information
+        /// objects.
         /// </summary>
-        public virtual IList<FileInfo> Files { get; set; }
+        [JsonPropertyName("Files")]
+        public List<FileInfo>? Files { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class FilesResult {\n");
-            sb.Append("  Files: ").Append(this.Files).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -1,15 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <TargetFrameworks>Net6</TargetFrameworks>
-	  <OutputType>Exe</OutputType>
-	  <ImplicitUsings>enable</ImplicitUsings>
-	  <Nullable>enable</Nullable>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>Aspose.Cells.Cloud.SDK.Examples</RootNamespace>
+    <AssemblyName>Aspose.Cells.Cloud.SDK.Examples</AssemblyName>
   </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Aspose.Cells.Cloud.SDK\Aspose.Cells.Cloud.SDK.csproj" />
   </ItemGroup>
+
+  <!-- Sample workbooks referenced by the examples. Copying them to the output
+       directory keeps the samples runnable from either the project directory
+       or bin/. -->
+  <ItemGroup>
+    <Content Include="*.xlsx" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

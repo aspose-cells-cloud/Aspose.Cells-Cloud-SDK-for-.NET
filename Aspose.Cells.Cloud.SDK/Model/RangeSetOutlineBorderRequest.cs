@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates range set outline border request.
@@ -42,37 +35,27 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Encapsulates the object that represents a range of cells within a spreadsheet.
         /// </summary>
-        public virtual Range Range { get; set; }
+        [JsonPropertyName("Range")]
+        public Range? Range { get; set; }
 
         /// <summary>
         /// LeftBorder, RightBorder, TopBorder, BottomBorder, DiagonalDown, DiagonalUp, Vertical and Horizontal.
         /// </summary>
-        public virtual string borderEdge { get; set; }
+        [JsonPropertyName("borderEdge")]
+        public string? BorderEdge { get; set; }
 
         /// <summary>
-        /// None, Thin, Medium, Dashed, Dotted, Thick, Double, Hair, MediumDashed, DashDot, MediumDashDot, DashDotDot, MediumDashDotDot and SlantedDashDot.
+        /// None, Thin, Medium, Dashed, Dotted, Thick, Double, Hair, MediumDashed, DashDot, MediumDashDot,
+        /// DashDotDot, MediumDashDotDot and SlantedDashDot.
         /// </summary>
-        public virtual string borderStyle { get; set; }
+        [JsonPropertyName("borderStyle")]
+        public string? BorderStyle { get; set; }
 
         /// <summary>
         /// Border color.
         /// </summary>
-        public virtual Color borderColor { get; set; }
+        [JsonPropertyName("borderColor")]
+        public Color? BorderColor { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class RangeSetOutlineBorderRequest {\n");
-            sb.Append("  Range: ").Append(this.Range).Append("\n");
-            sb.Append("  borderEdge: ").Append(this.borderEdge).Append("\n");
-            sb.Append("  borderStyle: ").Append(this.borderStyle).Append("\n");
-            sb.Append("  borderColor: ").Append(this.borderColor).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

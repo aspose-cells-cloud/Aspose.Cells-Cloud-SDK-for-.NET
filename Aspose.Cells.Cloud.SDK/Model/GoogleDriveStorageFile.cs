@@ -25,66 +25,18 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// GoogleDriveStorageFile.
+    /// Model GoogleDriveStorageFile.
     /// </summary>
     public class GoogleDriveStorageFile : StorageFile
     {
         /// <summary>
         /// Gets or sets MimeType.
         /// </summary>
-        public virtual string MimeType { get; set; }
+        [JsonPropertyName("MimeType")]
+        public string? MimeType { get; set; }
 
-        /// <summary>
-        /// Gets or sets Name.
-        /// </summary>
-        public override string Name { get; set; }
-
-        /// <summary>
-        /// Gets or sets IsFolder.
-        /// </summary>
-        public override bool? IsFolder { get; set; }
-
-        /// <summary>
-        /// Gets or sets ModifiedDate.
-        /// </summary>
-        public override DateTime? ModifiedDate { get; set; }
-
-        /// <summary>
-        /// Gets or sets Size.
-        /// </summary>
-        public override long? Size { get; set; }
-
-        /// <summary>
-        /// Gets or sets Path.
-        /// </summary>
-        public override string Path { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class GoogleDriveStorageFile {\n");
-            sb.Append("  MimeType: ").Append(this.MimeType).Append("\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  IsFolder: ").Append(this.IsFolder).Append("\n");
-            sb.Append("  ModifiedDate: ").Append(this.ModifiedDate).Append("\n");
-            sb.Append("  Size: ").Append(this.Size).Append("\n");
-            sb.Append("  Path: ").Append(this.Path).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

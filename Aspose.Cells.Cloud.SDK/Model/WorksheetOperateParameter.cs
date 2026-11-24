@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents worksheet operate parameter.
@@ -42,43 +35,26 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents worksheet name.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Represents worksheet type.
         /// </summary>
-        public virtual string SheetType { get; set; }
+        [JsonPropertyName("SheetType")]
+        public string? SheetType { get; set; }
 
         /// <summary>
         /// rename worksheet name
         /// </summary>
-        public virtual string NewName { get; set; }
+        [JsonPropertyName("NewName")]
+        public string? NewName { get; set; }
 
         /// <summary>
         /// Represents move position.
         /// </summary>
-        public virtual WorksheetMovingRequest MovingRequest { get; set; }
+        [JsonPropertyName("MovingRequest")]
+        public WorksheetMovingRequest? MovingRequest { get; set; }
 
-        /// <summary>
-        /// Gets or sets OperateType.
-        /// </summary>
-        public override string OperateType { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class WorksheetOperateParameter {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  SheetType: ").Append(this.SheetType).Append("\n");
-            sb.Append("  NewName: ").Append(this.NewName).Append("\n");
-            sb.Append("  MovingRequest: ").Append(this.MovingRequest).Append("\n");
-            sb.Append("  OperateType: ").Append(this.OperateType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

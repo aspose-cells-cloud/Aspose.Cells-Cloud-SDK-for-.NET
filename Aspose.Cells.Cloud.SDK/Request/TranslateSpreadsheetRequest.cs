@@ -25,148 +25,133 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.TranslateSpreadsheet" /> operation.
+    /// Request for the TranslateSpreadsheet operation: PUT /v4.0/cells/ai/translate/spreadsheet.
     /// </summary>
-    public class TranslateSpreadsheetRequest : IRequestModel
+    public class TranslateSpreadsheetRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TranslateSpreadsheetRequest"/> class.
-        /// </summary>
-        public TranslateSpreadsheetRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TranslateSpreadsheetRequest"/> class.
-        /// </summary>
-        /// <param name="spreadsheet">Upload spreadsheet file.</param>
-        /// <param name="targetLanguage">The target language code for translation (e.g., "es", "fr", "de").</param>
-        /// <param name="customEndpoint">Optional. Full Chat Completions endpoint URL.</param>
-        /// <param name="customApiKey">Optional. API key for the custom AI service.</param>
-        /// <param name="customModel">Optional. Model name to use.</param>
-        /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-        /// <param name="password">The password for opening spreadsheet file.</param>
-        public TranslateSpreadsheetRequest(string  spreadsheet, string  targetLanguage, string  customEndpoint = null, string  customApiKey = null, string  customModel = null, string  region = null, string  password = null)
-        {
-            this.Spreadsheet = spreadsheet;
-            this.targetLanguage = targetLanguage;
-            this.customEndpoint = customEndpoint;
-            this.customApiKey = customApiKey;
-            this.customModel = customModel;
-            this.region = region;
-            this.password = password;
-        }
-        
         /// <summary>
         /// Upload spreadsheet file.
         /// </summary>
-            public string Spreadsheet { get; set; }
-
+        public FileParameter Spreadsheet { get; set; }
 
         /// <summary>
         /// The target language code for translation (e.g., "es", "fr", "de").
         /// </summary>
-        public string targetLanguage { get; set; }
-
-
-        /// <summary>
-        /// Optional. Full Chat Completions endpoint URL.
-        /// </summary>
-        public string customEndpoint { get; set; }
-
+        public string TargetLanguage { get; set; }
 
         /// <summary>
         /// Optional. API key for the custom AI service.
         /// </summary>
-        public string customApiKey { get; set; }
+        public string? CustomApiKey { get; set; }
 
+        /// <summary>
+        /// Optional. Full Chat Completions endpoint URL.
+        /// </summary>
+        public string? CustomEndpoint { get; set; }
 
         /// <summary>
         /// Optional. Model name to use.
         /// </summary>
-        public string customModel { get; set; }
-
-
-        /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
-        /// </summary>
-        public string region { get; set; }
-
+        public string? CustomModel { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="TranslateSpreadsheetRequest" /> with its required parameters.</summary>
+        public TranslateSpreadsheetRequest(FileParameter spreadsheet, string targetLanguage)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Spreadsheet = spreadsheet;
+            this.TargetLanguage = targetLanguage;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'spreadsheet' is set
-            if (    string.IsNullOrEmpty(this.Spreadsheet)    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/ai/translate/spreadsheet";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("targetLanguage", RequestFormatter.ToStringInvariant(this.TargetLanguage));
+            if (this.CustomEndpoint != null)
             {
-                throw new ApiException(400, "Missing required parameter 'spreadsheet' when calling TranslateSpreadsheet");
+                query.Add("customEndpoint", RequestFormatter.ToStringInvariant(this.CustomEndpoint));
             }
-
-            // verify the required parameter 'targetLanguage' is set
-            if (string.IsNullOrEmpty (this.targetLanguage ))
+            if (this.CustomApiKey != null)
             {
-                throw new ApiException(400, "Missing required parameter 'targetLanguage' when calling TranslateSpreadsheet");
+                query.Add("customApiKey", RequestFormatter.ToStringInvariant(this.CustomApiKey));
             }
-
-            var path = baseUri + "/cells/ai/translate/spreadsheet";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "targetLanguage", this.targetLanguage);
-            if (!string.IsNullOrEmpty(this.customEndpoint))  path = UrlHelper.AddQueryParameterToUrl(path, "customEndpoint", this.customEndpoint);
-            if (!string.IsNullOrEmpty(this.customApiKey))  path = UrlHelper.AddQueryParameterToUrl(path, "customApiKey", this.customApiKey);
-            if (!string.IsNullOrEmpty(this.customModel))  path = UrlHelper.AddQueryParameterToUrl(path, "customModel", this.customModel);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+            if (this.CustomModel != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("customModel", RequestFormatter.ToStringInvariant(this.CustomModel));
             }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            if (this.Password != null)
+            {
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
-             if (!string.IsNullOrEmpty(Spreadsheet ) && System.IO.File.Exists(Spreadsheet )) {
-                 System.IO.FileInfo fileInfo = new System.IO.FileInfo(Spreadsheet);
-                 localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(Spreadsheet), fileInfo.Name));
-             } 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.Spreadsheet != null)
+            {
+                form.Add("@Spreadsheet", this.Spreadsheet);
+            }
+            return form;
         }
     }
 }

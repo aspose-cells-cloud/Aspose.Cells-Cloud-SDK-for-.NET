@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the Floor Response.
@@ -42,31 +35,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// This class has a public property "Floor" of type "Floor" with both a getter and a setter.
         /// </summary>
-        public virtual Floor Floor { get; set; }
+        [JsonPropertyName("Floor")]
+        public Floor? Floor { get; set; }
 
-        /// <summary>
-        /// Gets or sets Code.
-        /// </summary>
-        public override int? Code { get; set; }
-
-        /// <summary>
-        /// Gets or sets Status.
-        /// </summary>
-        public override string Status { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class FloorResponse {\n");
-            sb.Append("  Floor: ").Append(this.Floor).Append("\n");
-            sb.Append("  Code: ").Append(this.Code).Append("\n");
-            sb.Append("  Status: ").Append(this.Status).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

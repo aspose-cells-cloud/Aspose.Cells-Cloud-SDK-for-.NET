@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Character Count Options.
@@ -40,27 +33,17 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class CharacterCountOptions
     {
         /// <summary>
-        /// Represents data source.  There are three types of data, they are CloudFileSystem, RequestFiles, HttpUri.
+        /// Represents data source.  There are three types of data, they are CloudFileSystem, RequestFiles,
+        /// HttpUri.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// Represents file information. Include of filename, filesize, and file content(base64String).
         /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CharacterCountOptions {\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

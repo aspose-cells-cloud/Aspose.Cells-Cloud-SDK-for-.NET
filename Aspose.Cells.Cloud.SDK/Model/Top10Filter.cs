@@ -25,65 +25,41 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents the top 10 filter.
-    ///            
     /// </summary>
     public class Top10Filter
     {
         /// <summary>
         /// An integer property named FieldIndex that can be accessed and modified.
-        ///             
         /// </summary>
-        public virtual int? FieldIndex { get; set; }
+        [JsonPropertyName("FieldIndex")]
+        public int? FieldIndex { get; set; }
 
         /// <summary>
-        ///  
         /// </summary>
-        public virtual string Criteria { get; set; }
+        [JsonPropertyName("Criteria")]
+        public string? Criteria { get; set; }
 
         /// <summary>
         /// Indicates whether the items is percent.
-        ///  
         /// </summary>
-        public virtual bool? IsPercent { get; set; }
+        [JsonPropertyName("IsPercent")]
+        public bool? IsPercent { get; set; }
 
         /// <summary>
         /// Indicates whether it's top filter.
-        ///  
         /// </summary>
-        public virtual bool? IsTop { get; set; }
+        [JsonPropertyName("IsTop")]
+        public bool? IsTop { get; set; }
 
         /// <summary>
         /// Gets and sets the items of the filter.
-        ///  
         /// </summary>
-        public virtual int? Items { get; set; }
+        [JsonPropertyName("Items")]
+        public int? Items { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Top10Filter {\n");
-            sb.Append("  FieldIndex: ").Append(this.FieldIndex).Append("\n");
-            sb.Append("  Criteria: ").Append(this.Criteria).Append("\n");
-            sb.Append("  IsPercent: ").Append(this.IsPercent).Append("\n");
-            sb.Append("  IsTop: ").Append(this.IsTop).Append("\n");
-            sb.Append("  Items: ").Append(this.Items).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

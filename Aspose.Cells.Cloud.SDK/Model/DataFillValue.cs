@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents that the data is populated with the specified value.
@@ -40,49 +33,34 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class DataFillValue
     {
         /// <summary>
-        /// Represents default bool value. 
+        /// Represents default bool value.
         /// </summary>
-        public virtual bool? DefaultBoolean { get; set; }
+        [JsonPropertyName("DefaultBoolean")]
+        public bool? DefaultBoolean { get; set; }
 
         /// <summary>
-        /// Represents default string value. 
-        ///             
+        /// Represents default string value.
         /// </summary>
-        public virtual string DefaultString { get; set; }
+        [JsonPropertyName("DefaultString")]
+        public string? DefaultString { get; set; }
 
         /// <summary>
-        /// Represents default number value. 
-        ///             
+        /// Represents default number value.
         /// </summary>
-        public virtual int? DefaultNumber { get; set; }
+        [JsonPropertyName("DefaultNumber")]
+        public int? DefaultNumber { get; set; }
 
         /// <summary>
-        /// Represents default double value. 
-        ///             
+        /// Represents default double value.
         /// </summary>
-        public virtual double? DefaultDouble { get; set; }
+        [JsonPropertyName("DefaultDouble")]
+        public double? DefaultDouble { get; set; }
 
         /// <summary>
-        /// Represents default date value. 
-        ///             
+        /// Represents default date value.
         /// </summary>
-        public virtual string DefaultDate { get; set; }
+        [JsonPropertyName("DefaultDate")]
+        public string? DefaultDate { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataFillValue {\n");
-            sb.Append("  DefaultBoolean: ").Append(this.DefaultBoolean).Append("\n");
-            sb.Append("  DefaultString: ").Append(this.DefaultString).Append("\n");
-            sb.Append("  DefaultNumber: ").Append(this.DefaultNumber).Append("\n");
-            sb.Append("  DefaultDouble: ").Append(this.DefaultDouble).Append("\n");
-            sb.Append("  DefaultDate: ").Append(this.DefaultDate).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

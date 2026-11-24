@@ -25,45 +25,24 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents a theme color.
-    ///            
     /// </summary>
     public class ThemeColor
     {
         /// <summary>
         /// Gets and sets the theme type.
-        ///  
         /// </summary>
-        public virtual string ColorType { get; set; }
+        [JsonPropertyName("ColorType")]
+        public string? ColorType { get; set; }
 
         /// <summary>
         /// Gets and sets the tint value.
-        ///  
         /// </summary>
-        public virtual double? Tint { get; set; }
+        [JsonPropertyName("Tint")]
+        public double? Tint { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ThemeColor {\n");
-            sb.Append("  ColorType: ").Append(this.ColorType).Append("\n");
-            sb.Append("  Tint: ").Append(this.Tint).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

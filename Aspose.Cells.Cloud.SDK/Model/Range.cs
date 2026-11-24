@@ -25,84 +25,66 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Range.
+    /// Model Range.
     /// </summary>
     public class Range
     {
         /// <summary>
         /// Gets or sets ColumnCount.
         /// </summary>
-        public virtual int? ColumnCount { get; set; }
+        [JsonPropertyName("ColumnCount")]
+        public int? ColumnCount { get; set; }
 
         /// <summary>
         /// Gets or sets ColumnWidth.
         /// </summary>
-        public virtual double? ColumnWidth { get; set; }
+        [JsonPropertyName("ColumnWidth")]
+        public double? ColumnWidth { get; set; }
 
         /// <summary>
         /// Gets or sets FirstColumn.
         /// </summary>
-        public virtual int? FirstColumn { get; set; }
+        [JsonPropertyName("FirstColumn")]
+        public int? FirstColumn { get; set; }
 
         /// <summary>
         /// Gets or sets FirstRow.
         /// </summary>
-        public virtual int? FirstRow { get; set; }
+        [JsonPropertyName("FirstRow")]
+        public int? FirstRow { get; set; }
 
         /// <summary>
         /// Gets or sets Name.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Gets or sets RefersTo.
         /// </summary>
-        public virtual string RefersTo { get; set; }
+        [JsonPropertyName("RefersTo")]
+        public string? RefersTo { get; set; }
 
         /// <summary>
         /// Gets or sets RowCount.
         /// </summary>
-        public virtual int? RowCount { get; set; }
+        [JsonPropertyName("RowCount")]
+        public int? RowCount { get; set; }
 
         /// <summary>
         /// Gets or sets RowHeight.
         /// </summary>
-        public virtual double? RowHeight { get; set; }
+        [JsonPropertyName("RowHeight")]
+        public double? RowHeight { get; set; }
 
         /// <summary>
         /// Gets or sets Worksheet.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Range {\n");
-            sb.Append("  ColumnCount: ").Append(this.ColumnCount).Append("\n");
-            sb.Append("  ColumnWidth: ").Append(this.ColumnWidth).Append("\n");
-            sb.Append("  FirstColumn: ").Append(this.FirstColumn).Append("\n");
-            sb.Append("  FirstRow: ").Append(this.FirstRow).Append("\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  RefersTo: ").Append(this.RefersTo).Append("\n");
-            sb.Append("  RowCount: ").Append(this.RowCount).Append("\n");
-            sb.Append("  RowHeight: ").Append(this.RowHeight).Append("\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

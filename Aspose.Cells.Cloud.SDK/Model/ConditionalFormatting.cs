@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// I'm here to help! Please provide me with the features that need to be summarized.
@@ -42,31 +36,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// A public property called "sqref" of type string with a getter and a setter is defined in the class.
         /// </summary>
-        public virtual string sqref { get; set; }
+        [JsonPropertyName("sqref")]
+        public string? Sqref { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets FormatConditions.
         /// </summary>
-        public virtual IList<FormatCondition> FormatConditions { get; set; }
+        [JsonPropertyName("FormatConditions")]
+        public List<FormatCondition>? FormatConditions { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ConditionalFormatting {\n");
-            sb.Append("  sqref: ").Append(this.sqref).Append("\n");
-            sb.Append("  FormatConditions: ").Append(this.FormatConditions).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

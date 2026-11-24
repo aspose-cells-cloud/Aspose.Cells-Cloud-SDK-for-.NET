@@ -25,122 +25,126 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.CreateSpreadsheet" /> operation.
+    /// Request for the CreateSpreadsheet operation: PUT /v4.0/cells/spreadsheet/create.
     /// </summary>
-    public class CreateSpreadsheetRequest : IRequestModel
+    public class CreateSpreadsheetRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CreateSpreadsheetRequest"/> class.
+        /// Specifies the name of the new spreadsheet. This name will be used to identify the spreadsheet in the
+        /// system.
         /// </summary>
-        public CreateSpreadsheetRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="CreateSpreadsheetRequest"/> class.
-            /// </summary>
-            /// <param name="format">Specifies the name of the new spreadsheet. This name will be used to identify the spreadsheet in the system.</param>
-            /// <param name="template">template: Optional.If provided, the new spreadsheet will be created based on the specified template.This can be useful for applying predefined layouts and styles.</param>
-            /// <param name="outPath">(Optional) The folder path where the workbook is stored. The default is null.</param>
-            /// <param name="outStorageName">Output file Storage Name.</param>
-            /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-            /// <param name="password">The password for opening spreadsheet file.</param>
-            public CreateSpreadsheetRequest(string  format = null, string  template = null, string  outPath = null, string  outStorageName = null, string  region = null, string  password = null)
-            {
-                this.format = format;
-                this.template = template;
-                this.outPath = outPath;
-                this.outStorageName = outStorageName;
-                this.region = region;
-                this.password = password;
-            }
-        
-        /// <summary>
-        /// Specifies the name of the new spreadsheet. This name will be used to identify the spreadsheet in the system.
-        /// </summary>
-        public string format { get; set; }
-
-
-        /// <summary>
-        /// template: Optional.If provided, the new spreadsheet will be created based on the specified template.This can be useful for applying predefined layouts and styles.
-        /// </summary>
-        public string template { get; set; }
-
+        public string? Format { get; set; }
 
         /// <summary>
         /// (Optional) The folder path where the workbook is stored. The default is null.
         /// </summary>
-        public string outPath { get; set; }
-
+        public string? OutPath { get; set; }
 
         /// <summary>
         /// Output file Storage Name.
         /// </summary>
-        public string outStorageName { get; set; }
-
-
-        /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
-        /// </summary>
-        public string region { get; set; }
-
+        public string? OutStorageName { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// template: Optional.If provided, the new spreadsheet will be created based on the specified
+        /// template.This can be useful for applying predefined layouts and styles.
+        /// </summary>
+        public string? Template { get; set; }
+
+        /// <summary>Creates a new <see cref="CreateSpreadsheetRequest" />; all parameters are optional.</summary>
+        public CreateSpreadsheetRequest()
         {
-            extendQueryParameterMap.Add(name,value);
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            var path = baseUri + "/cells/spreadsheet/create";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
+            this.extendQueryParameterMap[name] = value;
+        }
 
-            if (!string.IsNullOrEmpty(this.format))  path = UrlHelper.AddQueryParameterToUrl(path, "format", this.format);
-            if (!string.IsNullOrEmpty(this.template))  path = UrlHelper.AddQueryParameterToUrl(path, "template", this.template);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/spreadsheet/create";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.Format != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("format", RequestFormatter.ToStringInvariant(this.Format));
             }
+            if (this.Template != null)
+            {
+                query.Add("template", RequestFormatter.ToStringInvariant(this.Template));
+            }
+            if (this.OutPath != null)
+            {
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
+            }
+            if (this.OutStorageName != null)
+            {
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
+            }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            if (this.Password != null)
+            {
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

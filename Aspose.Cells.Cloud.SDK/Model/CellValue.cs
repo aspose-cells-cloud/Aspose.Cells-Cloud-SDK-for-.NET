@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the cell value and corresponding type.
@@ -42,49 +35,38 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// A public integer property called "rowIndex" with both getter and setter.
         /// </summary>
-        public virtual int? rowIndex { get; set; }
+        [JsonPropertyName("rowIndex")]
+        public int? RowIndex { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets columnIndex.
         /// </summary>
-        public virtual int? columnIndex { get; set; }
+        [JsonPropertyName("columnIndex")]
+        public int? ColumnIndex { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets type.
         /// </summary>
-        public virtual string type { get; set; }
+        [JsonPropertyName("type")]
+        public string? Type { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets value.
         /// </summary>
-        public virtual string value { get; set; }
+        [JsonPropertyName("value")]
+        public string? Value { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets formula.
         /// </summary>
-        public virtual string formula { get; set; }
+        [JsonPropertyName("formula")]
+        public string? Formula { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets style.
         /// </summary>
-        public virtual Style style { get; set; }
+        [JsonPropertyName("style")]
+        public Style? Style { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CellValue {\n");
-            sb.Append("  rowIndex: ").Append(this.rowIndex).Append("\n");
-            sb.Append("  columnIndex: ").Append(this.columnIndex).Append("\n");
-            sb.Append("  type: ").Append(this.type).Append("\n");
-            sb.Append("  value: ").Append(this.value).Append("\n");
-            sb.Append("  formula: ").Append(this.formula).Append("\n");
-            sb.Append("  style: ").Append(this.style).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

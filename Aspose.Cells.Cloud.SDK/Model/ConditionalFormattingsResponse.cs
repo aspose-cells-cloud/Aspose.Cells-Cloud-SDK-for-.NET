@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the ConditionalFormattings Response.
@@ -40,33 +33,11 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class ConditionalFormattingsResponse : CellsCloudResponse
     {
         /// <summary>
-        /// A property named ConditionalFormattings of type ConditionalFormattings is defined with both getter and setter methods in the class.
+        /// A property named ConditionalFormattings of type ConditionalFormattings is defined with both getter
+        /// and setter methods in the class.
         /// </summary>
-        public virtual ConditionalFormattings ConditionalFormattings { get; set; }
+        [JsonPropertyName("ConditionalFormattings")]
+        public ConditionalFormattings? ConditionalFormattings { get; set; }
 
-        /// <summary>
-        /// Gets or sets Code.
-        /// </summary>
-        public override int? Code { get; set; }
-
-        /// <summary>
-        /// Gets or sets Status.
-        /// </summary>
-        public override string Status { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ConditionalFormattingsResponse {\n");
-            sb.Append("  ConditionalFormattings: ").Append(this.ConditionalFormattings).Append("\n");
-            sb.Append("  Code: ").Append(this.Code).Append("\n");
-            sb.Append("  Status: ").Append(this.Status).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

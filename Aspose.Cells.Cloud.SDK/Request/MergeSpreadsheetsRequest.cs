@@ -25,152 +25,144 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.MergeSpreadsheets" /> operation.
+    /// Request for the MergeSpreadsheets operation: PUT /v4.0/cells/merge/spreadsheet.
     /// </summary>
-    public class MergeSpreadsheetsRequest : IRequestModel
+    public class MergeSpreadsheetsRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="MergeSpreadsheetsRequest"/> class.
-        /// </summary>
-        public MergeSpreadsheetsRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="MergeSpreadsheetsRequest"/> class.
-        /// </summary>
-        /// <param name="spreadsheet">Upload spreadsheet file.</param>
-        /// <param name="outFormat">The out file format.</param>
-        /// <param name="mergeInOneSheet">Whether to combine all data into a single worksheet.</param>
-        /// <param name="outPath">(Optional) The folder path where the workbook is stored. The default is null.</param>
-        /// <param name="outStorageName">Output file Storage Name.</param>
-        /// <param name="fontsLocation">Use Custom fonts.</param>
-        /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-        /// <param name="password">The password for opening spreadsheet file.</param>
-        public MergeSpreadsheetsRequest(IDictionary<string, System.IO.Stream>  spreadsheet, string  outFormat = null, bool?  mergeInOneSheet = null, string  outPath = null, string  outStorageName = null, string  fontsLocation = null, string  region = null, string  password = null)
-        {
-            this.Spreadsheet = spreadsheet;
-            this.outFormat = outFormat;
-            this.mergeInOneSheet = mergeInOneSheet;
-            this.outPath = outPath;
-            this.outStorageName = outStorageName;
-            this.fontsLocation = fontsLocation;
-            this.region = region;
-            this.password = password;
-        }
-        
         /// <summary>
         /// Upload spreadsheet file.
         /// </summary>
-            public IDictionary<string, System.IO.Stream> Spreadsheet { get; set; }
-
-
-        /// <summary>
-        /// The out file format.
-        /// </summary>
-        public string outFormat { get; set; }
-
-
-        /// <summary>
-        /// Whether to combine all data into a single worksheet.
-        /// </summary>
-        public bool? mergeInOneSheet { get; set; }
-
-
-        /// <summary>
-        /// (Optional) The folder path where the workbook is stored. The default is null.
-        /// </summary>
-        public string outPath { get; set; }
-
-
-        /// <summary>
-        /// Output file Storage Name.
-        /// </summary>
-        public string outStorageName { get; set; }
-
+        public FileParameter Spreadsheet { get; set; }
 
         /// <summary>
         /// Use Custom fonts.
         /// </summary>
-        public string fontsLocation { get; set; }
-
+        public string? FontsLocation { get; set; }
 
         /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
+        /// Whether to combine all data into a single worksheet.
         /// </summary>
-        public string region { get; set; }
+        public bool? MergeInOneSheet { get; set; }
 
+        /// <summary>
+        /// The out file format.
+        /// </summary>
+        public string? OutFormat { get; set; }
+
+        /// <summary>
+        /// (Optional) The folder path where the workbook is stored. The default is null.
+        /// </summary>
+        public string? OutPath { get; set; }
+
+        /// <summary>
+        /// Output file Storage Name.
+        /// </summary>
+        public string? OutStorageName { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="MergeSpreadsheetsRequest" /> with its required parameters.</summary>
+        public MergeSpreadsheetsRequest(FileParameter spreadsheet)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Spreadsheet = spreadsheet;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'spreadsheet' is set
-            if ( this.Spreadsheet == null   )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/merge/spreadsheet";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.OutFormat != null)
             {
-                throw new ApiException(400, "Missing required parameter 'spreadsheet' when calling MergeSpreadsheets");
+                query.Add("outFormat", RequestFormatter.ToStringInvariant(this.OutFormat));
             }
-
-            var path = baseUri + "/cells/merge/spreadsheet";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            if (!string.IsNullOrEmpty(this.outFormat))  path = UrlHelper.AddQueryParameterToUrl(path, "outFormat", this.outFormat);
-            if(this.mergeInOneSheet != null)  path = UrlHelper.AddQueryParameterToUrl(path, "mergeInOneSheet", this.mergeInOneSheet);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if (!string.IsNullOrEmpty(this.fontsLocation))  path = UrlHelper.AddQueryParameterToUrl(path, "fontsLocation", this.fontsLocation);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+            if (this.MergeInOneSheet.HasValue)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("mergeInOneSheet", RequestFormatter.ToStringInvariant(this.MergeInOneSheet));
             }
-
-             
-            if (Spreadsheet != null){
-                    foreach (KeyValuePair<string, System.IO.Stream> keyValueFileParam in Spreadsheet )
-                    {
-                        localVarFileParams.Add(keyValueFileParam.Key, UrlHelper.ToFileInfo(keyValueFileParam.Value, keyValueFileParam.Key));
-                    }
+            if (this.OutPath != null)
+            {
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
             }
+            if (this.OutStorageName != null)
+            {
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
+            }
+            if (this.FontsLocation != null)
+            {
+                query.Add("fontsLocation", RequestFormatter.ToStringInvariant(this.FontsLocation));
+            }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            if (this.Password != null)
+            {
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
+
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.Spreadsheet != null)
+            {
+                form.Add("@Spreadsheet", this.Spreadsheet);
+            }
+            return form;
         }
     }
 }

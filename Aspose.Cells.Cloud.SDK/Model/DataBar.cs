@@ -25,118 +25,88 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Describe the DataBar conditional formatting rule. This conditional formatting
-    ///    rule displays a gradated data bar in the range of cells.
+    /// Describe the DataBar conditional formatting rule. This conditional formatting    rule displays a
+    /// gradated data bar in the range of cells.
     /// </summary>
     public class DataBar
     {
         /// <summary>
         /// Gets the color of the axis for cells with conditional formatting as data bars.
-        ///  
         /// </summary>
-        public virtual Color AxisColor { get; set; }
+        [JsonPropertyName("AxisColor")]
+        public Color? AxisColor { get; set; }
 
         /// <summary>
         /// Gets or sets the position of the axis of the data bars specified by a conditional formatting rule.
-        ///  
         /// </summary>
-        public virtual string AxisPosition { get; set; }
+        [JsonPropertyName("AxisPosition")]
+        public string? AxisPosition { get; set; }
 
         /// <summary>
         /// Gets an object that specifies the border of a data bar.
-        ///  
         /// </summary>
-        public virtual DataBarBorder BarBorder { get; set; }
+        [JsonPropertyName("BarBorder")]
+        public DataBarBorder? BarBorder { get; set; }
 
         /// <summary>
         /// Gets or sets how a data bar is filled with color.
-        ///  
         /// </summary>
-        public virtual string BarFillType { get; set; }
+        [JsonPropertyName("BarFillType")]
+        public string? BarFillType { get; set; }
 
         /// <summary>
         /// Get or set this DataBar's Color.
-        ///  
         /// </summary>
-        public virtual Color Color { get; set; }
+        [JsonPropertyName("Color")]
+        public Color? Color { get; set; }
 
         /// <summary>
         /// Gets or sets the direction the databar is displayed.
-        ///  
         /// </summary>
-        public virtual string Direction { get; set; }
+        [JsonPropertyName("Direction")]
+        public string? Direction { get; set; }
 
         /// <summary>
-        /// Get or set this DataBar's max value object.
-        ///             Cannot set null or CFValueObject with type FormatConditionValueType.Min to it.
-        ///  
+        /// Get or set this DataBar's max value object.             Cannot set null or CFValueObject with type
+        /// FormatConditionValueType.Min to it.
         /// </summary>
-        public virtual ConditionalFormattingValue MaxCfvo { get; set; }
+        [JsonPropertyName("MaxCfvo")]
+        public ConditionalFormattingValue? MaxCfvo { get; set; }
 
         /// <summary>
         /// Represents the max length of data bar .
-        ///  
         /// </summary>
-        public virtual int? MaxLength { get; set; }
+        [JsonPropertyName("MaxLength")]
+        public int? MaxLength { get; set; }
 
         /// <summary>
-        /// Get or set this DataBar's min value object.
-        ///             Cannot set null or CFValueObject with type FormatConditionValueType.Max to it.
-        ///  
+        /// Get or set this DataBar's min value object.             Cannot set null or CFValueObject with type
+        /// FormatConditionValueType.Max to it.
         /// </summary>
-        public virtual ConditionalFormattingValue MinCfvo { get; set; }
+        [JsonPropertyName("MinCfvo")]
+        public ConditionalFormattingValue? MinCfvo { get; set; }
 
         /// <summary>
         /// Represents the min length of data bar .
-        ///  
         /// </summary>
-        public virtual int? MinLength { get; set; }
+        [JsonPropertyName("MinLength")]
+        public int? MinLength { get; set; }
 
         /// <summary>
         /// Gets the NegativeBarFormat object associated with a data bar conditional formatting rule.
-        ///  
         /// </summary>
-        public virtual NegativeBarFormat NegativeBarFormat { get; set; }
+        [JsonPropertyName("NegativeBarFormat")]
+        public NegativeBarFormat? NegativeBarFormat { get; set; }
 
         /// <summary>
-        /// Get or set the flag indicating whether to show the values of the cells on which this data bar is applied.
-        ///             Default value is true.
-        ///  
+        /// Get or set the flag indicating whether to show the values of the cells on which this data bar is
+        /// applied.             Default value is true.
         /// </summary>
-        public virtual bool? ShowValue { get; set; }
+        [JsonPropertyName("ShowValue")]
+        public bool? ShowValue { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataBar {\n");
-            sb.Append("  AxisColor: ").Append(this.AxisColor).Append("\n");
-            sb.Append("  AxisPosition: ").Append(this.AxisPosition).Append("\n");
-            sb.Append("  BarBorder: ").Append(this.BarBorder).Append("\n");
-            sb.Append("  BarFillType: ").Append(this.BarFillType).Append("\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("  Direction: ").Append(this.Direction).Append("\n");
-            sb.Append("  MaxCfvo: ").Append(this.MaxCfvo).Append("\n");
-            sb.Append("  MaxLength: ").Append(this.MaxLength).Append("\n");
-            sb.Append("  MinCfvo: ").Append(this.MinCfvo).Append("\n");
-            sb.Append("  MinLength: ").Append(this.MinLength).Append("\n");
-            sb.Append("  NegativeBarFormat: ").Append(this.NegativeBarFormat).Append("\n");
-            sb.Append("  ShowValue: ").Append(this.ShowValue).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents a single column in a worksheet.
@@ -42,49 +35,32 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Gets the group level of the column.
         /// </summary>
-        public virtual int? GroupLevel { get; set; }
+        [JsonPropertyName("GroupLevel")]
+        public int? GroupLevel { get; set; }
 
         /// <summary>
         /// Gets the index of this column.
         /// </summary>
-        public virtual int? Index { get; set; }
+        [JsonPropertyName("Index")]
+        public int? Index { get; set; }
 
         /// <summary>
         /// Indicates whether the column is hidden.
         /// </summary>
-        public virtual bool? IsHidden { get; set; }
+        [JsonPropertyName("IsHidden")]
+        public bool? IsHidden { get; set; }
 
         /// <summary>
         /// Gets and sets the column width in unit of characters.
         /// </summary>
-        public virtual double? Width { get; set; }
+        [JsonPropertyName("Width")]
+        public double? Width { get; set; }
 
         /// <summary>
         /// Gets the style of this column.
         /// </summary>
-        public virtual LinkElement Style { get; set; }
+        [JsonPropertyName("Style")]
+        public LinkElement? Style { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Column {\n");
-            sb.Append("  GroupLevel: ").Append(this.GroupLevel).Append("\n");
-            sb.Append("  Index: ").Append(this.Index).Append("\n");
-            sb.Append("  IsHidden: ").Append(this.IsHidden).Append("\n");
-            sb.Append("  Width: ").Append(this.Width).Append("\n");
-            sb.Append("  Style: ").Append(this.Style).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

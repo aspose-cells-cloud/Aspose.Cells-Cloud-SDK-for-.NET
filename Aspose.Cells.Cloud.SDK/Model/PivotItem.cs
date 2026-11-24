@@ -25,55 +25,36 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents a item in a PivotField report.
-    ///            
     /// </summary>
     public class PivotItem
     {
         /// <summary>
         /// Gets the index of the pivot item in cache field.
         /// </summary>
-        public virtual int? Index { get; set; }
+        [JsonPropertyName("Index")]
+        public int? Index { get; set; }
 
         /// <summary>
         /// Represents whether the specified item visible.
         /// </summary>
-        public virtual bool? IsHidden { get; set; }
+        [JsonPropertyName("IsHidden")]
+        public bool? IsHidden { get; set; }
 
         /// <summary>
         /// Gets the name
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Gets the value of the specified item.
         /// </summary>
-        public virtual string Value { get; set; }
+        [JsonPropertyName("Value")]
+        public string? Value { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PivotItem {\n");
-            sb.Append("  Index: ").Append(this.Index).Append("\n");
-            sb.Append("  IsHidden: ").Append(this.IsHidden).Append("\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  Value: ").Append(this.Value).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

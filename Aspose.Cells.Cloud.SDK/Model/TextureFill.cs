@@ -25,72 +25,49 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Encapsulates the object that represents texture fill format
-    ///            
     /// </summary>
     public class TextureFill
     {
         /// <summary>
         /// Gets and sets the texture type
-        ///  
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
         /// <summary>
-        /// Returns or sets the degree of transparency of the area as a value from 0.0 (opaque) through 1.0 (clear).
-        ///  
+        /// Returns or sets the degree of transparency of the area as a value from 0.0 (opaque) through 1.0
+        /// (clear).
         /// </summary>
-        public virtual double? Transparency { get; set; }
+        [JsonPropertyName("Transparency")]
+        public double? Transparency { get; set; }
 
         /// <summary>
         /// Gets and sets the picture format scale.
-        ///  
         /// </summary>
-        public virtual double? Scale { get; set; }
+        [JsonPropertyName("Scale")]
+        public double? Scale { get; set; }
 
         /// <summary>
         /// Gets or sets tile picture option.
-        ///  
         /// </summary>
-        public virtual TilePicOption TilePicOption { get; set; }
+        [JsonPropertyName("TilePicOption")]
+        public TilePicOption? TilePicOption { get; set; }
 
         /// <summary>
         /// Gets or sets picture format option.
-        ///  
         /// </summary>
-        public virtual PicFormatOption PicFormatOption { get; set; }
+        [JsonPropertyName("PicFormatOption")]
+        public PicFormatOption? PicFormatOption { get; set; }
 
         /// <summary>
         /// The class has a public property named "Image" of type LinkElement that can be accessed and set.
         /// </summary>
-        public virtual LinkElement Image { get; set; }
+        [JsonPropertyName("Image")]
+        public LinkElement? Image { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class TextureFill {\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("  Transparency: ").Append(this.Transparency).Append("\n");
-            sb.Append("  Scale: ").Append(this.Scale).Append("\n");
-            sb.Append("  TilePicOption: ").Append(this.TilePicOption).Append("\n");
-            sb.Append("  PicFormatOption: ").Append(this.PicFormatOption).Append("\n");
-            sb.Append("  Image: ").Append(this.Image).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

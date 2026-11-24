@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents a collection of all the  objects in the spreadsheet.
@@ -42,31 +36,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// This class property is tagged as an XML element named "count" and stores an integer value.
         /// </summary>
-        public virtual int? Count { get; set; }
+        [JsonPropertyName("Count")]
+        public int? Count { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets NameList.
         /// </summary>
-        public virtual IList<LinkElement> NameList { get; set; }
+        [JsonPropertyName("NameList")]
+        public List<LinkElement>? NameList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Names {\n");
-            sb.Append("  Count: ").Append(this.Count).Append("\n");
-            sb.Append("  NameList: ").Append(this.NameList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,54 +25,36 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Color.
+    /// Model Color.
     /// </summary>
     public class Color
     {
         /// <summary>
         /// Gets or sets A.
         /// </summary>
-        public virtual byte? A { get; set; }
+        [JsonPropertyName("A")]
+        public int? A { get; set; }
 
         /// <summary>
         /// Gets or sets R.
         /// </summary>
-        public virtual byte? R { get; set; }
+        [JsonPropertyName("R")]
+        public int? R { get; set; }
 
         /// <summary>
         /// Gets or sets G.
         /// </summary>
-        public virtual byte? G { get; set; }
+        [JsonPropertyName("G")]
+        public int? G { get; set; }
 
         /// <summary>
         /// Gets or sets B.
         /// </summary>
-        public virtual byte? B { get; set; }
+        [JsonPropertyName("B")]
+        public int? B { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Color {\n");
-            sb.Append("  A: ").Append(this.A).Append("\n");
-            sb.Append("  R: ").Append(this.R).Append("\n");
-            sb.Append("  G: ").Append(this.G).Append("\n");
-            sb.Append("  B: ").Append(this.B).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// I'm glad to help! Please provide me with the features you would like me to summarize.
@@ -42,37 +35,26 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Has a property named Href with the attribute ElementName set to "href".
         /// </summary>
-        public virtual string Href { get; set; }
+        [JsonPropertyName("Href")]
+        public string? Href { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Rel.
         /// </summary>
-        public virtual string Rel { get; set; }
+        [JsonPropertyName("Rel")]
+        public string? Rel { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Title.
         /// </summary>
-        public virtual string Title { get; set; }
+        [JsonPropertyName("Title")]
+        public string? Title { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Type.
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Link {\n");
-            sb.Append("  Href: ").Append(this.Href).Append("\n");
-            sb.Append("  Rel: ").Append(this.Rel).Append("\n");
-            sb.Append("  Title: ").Append(this.Title).Append("\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

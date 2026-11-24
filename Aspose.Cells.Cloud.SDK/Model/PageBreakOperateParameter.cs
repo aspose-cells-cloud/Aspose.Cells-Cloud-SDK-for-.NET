@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents page break operate parameter.
@@ -42,55 +35,38 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents page break type.
         /// </summary>
-        public virtual string PageBreakType { get; set; }
+        [JsonPropertyName("PageBreakType")]
+        public string? PageBreakType { get; set; }
 
         /// <summary>
         /// Represents page break index.
         /// </summary>
-        public virtual int? Index { get; set; }
+        [JsonPropertyName("Index")]
+        public int? Index { get; set; }
 
         /// <summary>
         /// Represents row index of page break.
         /// </summary>
-        public virtual int? Row { get; set; }
+        [JsonPropertyName("Row")]
+        public int? Row { get; set; }
 
         /// <summary>
         /// Represents column index of page break.
         /// </summary>
-        public virtual int? Column { get; set; }
+        [JsonPropertyName("Column")]
+        public int? Column { get; set; }
 
         /// <summary>
         /// Represents start row index of page break.
         /// </summary>
-        public virtual int? StartIndex { get; set; }
+        [JsonPropertyName("StartIndex")]
+        public int? StartIndex { get; set; }
 
         /// <summary>
         /// Represents end row index of page break.
         /// </summary>
-        public virtual int? EndIndex { get; set; }
+        [JsonPropertyName("EndIndex")]
+        public int? EndIndex { get; set; }
 
-        /// <summary>
-        /// Gets or sets OperateType.
-        /// </summary>
-        public override string OperateType { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PageBreakOperateParameter {\n");
-            sb.Append("  PageBreakType: ").Append(this.PageBreakType).Append("\n");
-            sb.Append("  Index: ").Append(this.Index).Append("\n");
-            sb.Append("  Row: ").Append(this.Row).Append("\n");
-            sb.Append("  Column: ").Append(this.Column).Append("\n");
-            sb.Append("  StartIndex: ").Append(this.StartIndex).Append("\n");
-            sb.Append("  EndIndex: ").Append(this.EndIndex).Append("\n");
-            sb.Append("  OperateType: ").Append(this.OperateType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

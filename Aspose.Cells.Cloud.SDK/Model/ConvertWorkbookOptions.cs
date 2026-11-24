@@ -25,72 +25,48 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// ConvertWorkbookOptions.
+    /// Model ConvertWorkbookOptions.
     /// </summary>
     public class ConvertWorkbookOptions : BaseOperateOptions
     {
         /// <summary>
-        /// The class has a public property named "Name" with a getter and setter method.
+        /// Gets or sets DataSource.
         /// </summary>
-        public override string Name { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets FileInfo.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
         /// <summary>
         /// Gets or sets PageSetup.
         /// </summary>
-        public virtual PageSetup PageSetup { get; set; }
+        [JsonPropertyName("PageSetup")]
+        public PageSetup? PageSetup { get; set; }
 
         /// <summary>
         /// Gets or sets SaveOptions.
         /// </summary>
-        public virtual SaveOptions SaveOptions { get; set; }
+        [JsonPropertyName("SaveOptions")]
+        public SaveOptions? SaveOptions { get; set; }
 
         /// <summary>
         /// Gets or sets ConvertFormat.
         /// </summary>
-        public virtual string ConvertFormat { get; set; }
+        [JsonPropertyName("ConvertFormat")]
+        public string? ConvertFormat { get; set; }
 
         /// <summary>
         /// Gets or sets CheckExcelRestriction.
         /// </summary>
-        public virtual bool? CheckExcelRestriction { get; set; }
+        [JsonPropertyName("CheckExcelRestriction")]
+        public bool? CheckExcelRestriction { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ConvertWorkbookOptions {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("  PageSetup: ").Append(this.PageSetup).Append("\n");
-            sb.Append("  SaveOptions: ").Append(this.SaveOptions).Append("\n");
-            sb.Append("  ConvertFormat: ").Append(this.ConvertFormat).Append("\n");
-            sb.Append("  CheckExcelRestriction: ").Append(this.CheckExcelRestriction).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,42 +25,24 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// SharedDriveInfo.
+    /// Model SharedDriveInfo.
     /// </summary>
     public class SharedDriveInfo
     {
         /// <summary>
         /// Gets or sets Id.
         /// </summary>
-        public virtual string Id { get; set; }
+        [JsonPropertyName("Id")]
+        public string? Id { get; set; }
 
         /// <summary>
         /// Gets or sets Name.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SharedDriveInfo {\n");
-            sb.Append("  Id: ").Append(this.Id).Append("\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

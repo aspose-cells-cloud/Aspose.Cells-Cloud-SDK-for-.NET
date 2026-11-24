@@ -25,221 +25,176 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PutWorksheetCustomFilter" /> operation.
+    /// Request for the PutWorksheetCustomFilter operation: PUT
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/autoFilter/custom.
     /// </summary>
-    public class PutWorksheetCustomFilterRequest : IRequestModel
+    public class PutWorksheetCustomFilterRequest : IRequestOption
     {
+        /// <summary>
+        /// The custom criteria.
+        /// </summary>
+        public string Criteria1 { get; set; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="PutWorksheetCustomFilterRequest"/> class.
+        /// The integer offset of the field on which you want to base the filter (from the left of the list; the
+        /// leftmost field is field 0).
         /// </summary>
-        public PutWorksheetCustomFilterRequest()
-        {
+        public int FieldIndex { get; set; }
 
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PutWorksheetCustomFilterRequest"/> class.
-            /// </summary>
-            /// <param name="name">The workbook name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="range">Represents the range to which the specified AutoFilter applies.</param>
-            /// <param name="fieldIndex">The integer offset of the field on which you want to base the filter (from the left of the list; the leftmost field is field 0).</param>
-            /// <param name="operatorType1">The filter operator type</param>
-            /// <param name="criteria1">The custom criteria.</param>
-            /// <param name="isAnd">true/false</param>
-            /// <param name="operatorType2"></param>
-            /// <param name="criteria2">The custom criteria.</param>
-            /// <param name="matchBlanks">Match all blank cell in the list.</param>
-            /// <param name="refresh">Refresh auto filters to hide or unhide the rows.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PutWorksheetCustomFilterRequest(string  name, string  sheetName, string  range, int?  fieldIndex, string  operatorType1, string  criteria1, bool?  isAnd = null, string  operatorType2 = null, string  criteria2 = null, bool?  matchBlanks = null, bool?  refresh = null, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.range = range;
-                this.fieldIndex = fieldIndex;
-                this.operatorType1 = operatorType1;
-                this.criteria1 = criteria1;
-                this.isAnd = isAnd;
-                this.operatorType2 = operatorType2;
-                this.criteria2 = criteria2;
-                this.matchBlanks = matchBlanks;
-                this.refresh = refresh;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The workbook name.
         /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// The worksheet name.
-        /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// Represents the range to which the specified AutoFilter applies.
-        /// </summary>
-        public string range { get; set; }
-
-
-        /// <summary>
-        /// The integer offset of the field on which you want to base the filter (from the left of the list; the leftmost field is field 0).
-        /// </summary>
-        public int? fieldIndex { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The filter operator type
         /// </summary>
-        public string operatorType1 { get; set; }
+        public string OperatorType1 { get; set; }
 
+        /// <summary>
+        /// Represents the range to which the specified AutoFilter applies.
+        /// </summary>
+        public string Range { get; set; }
+
+        /// <summary>
+        /// The worksheet name.
+        /// </summary>
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The custom criteria.
         /// </summary>
-        public string criteria1 { get; set; }
-
-
-        /// <summary>
-        /// true/false
-        /// </summary>
-        public bool? isAnd { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets operatorType2.
-        /// </summary>
-        public string operatorType2 { get; set; }
-
-
-        /// <summary>
-        /// The custom criteria.
-        /// </summary>
-        public string criteria2 { get; set; }
-
-
-        /// <summary>
-        /// Match all blank cell in the list.
-        /// </summary>
-        public bool? matchBlanks { get; set; }
-
-
-        /// <summary>
-        /// Refresh auto filters to hide or unhide the rows.
-        /// </summary>
-        public bool? refresh { get; set; }
-
+        public string? Criteria2 { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// true/false
+        /// </summary>
+        public bool? IsAnd { get; set; }
+
+        /// <summary>
+        /// Match all blank cell in the list.
+        /// </summary>
+        public bool? MatchBlanks { get; set; }
+
+        /// <summary>
+        /// Parameter operatorType2.
+        /// </summary>
+        public string? OperatorType2 { get; set; }
+
+        /// <summary>
+        /// Refresh auto filters to hide or unhide the rows.
+        /// </summary>
+        public bool? Refresh { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PutWorksheetCustomFilterRequest" /> with its required parameters.</summary>
+        public PutWorksheetCustomFilterRequest(string criteria1, int fieldIndex, string name, string operatorType1, string range, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Criteria1 = criteria1;
+            this.FieldIndex = fieldIndex;
+            this.Name = name;
+            this.OperatorType1 = operatorType1;
+            this.Range = range;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/autoFilter/custom";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("range", RequestFormatter.ToStringInvariant(this.Range));
+            query.Add("fieldIndex", RequestFormatter.ToStringInvariant(this.FieldIndex));
+            query.Add("operatorType1", RequestFormatter.ToStringInvariant(this.OperatorType1));
+            query.Add("criteria1", RequestFormatter.ToStringInvariant(this.Criteria1));
+            if (this.IsAnd.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PutWorksheetCustomFilter");
+                query.Add("isAnd", RequestFormatter.ToStringInvariant(this.IsAnd));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.OperatorType2 != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PutWorksheetCustomFilter");
+                query.Add("operatorType2", RequestFormatter.ToStringInvariant(this.OperatorType2));
             }
-
-            // verify the required parameter 'range' is set
-            if (string.IsNullOrEmpty (this.range ))
+            if (this.Criteria2 != null)
             {
-                throw new ApiException(400, "Missing required parameter 'range' when calling PutWorksheetCustomFilter");
+                query.Add("criteria2", RequestFormatter.ToStringInvariant(this.Criteria2));
             }
-
-            // verify the required parameter 'fieldIndex' is set
-            if ( this.fieldIndex == null)
+            if (this.MatchBlanks.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'fieldIndex' when calling PutWorksheetCustomFilter");
+                query.Add("matchBlanks", RequestFormatter.ToStringInvariant(this.MatchBlanks));
             }
-
-            // verify the required parameter 'operatorType1' is set
-            if (string.IsNullOrEmpty (this.operatorType1 ))
+            if (this.Refresh.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'operatorType1' when calling PutWorksheetCustomFilter");
+                query.Add("refresh", RequestFormatter.ToStringInvariant(this.Refresh));
             }
-
-            // verify the required parameter 'criteria1' is set
-            if (string.IsNullOrEmpty (this.criteria1 ))
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'criteria1' when calling PutWorksheetCustomFilter");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/autoFilter/custom";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "range", this.range);
-            path = UrlHelper.AddQueryParameterToUrl(path, "fieldIndex", this.fieldIndex);
-            path = UrlHelper.AddQueryParameterToUrl(path, "operatorType1", this.operatorType1);
-            path = UrlHelper.AddQueryParameterToUrl(path, "criteria1", this.criteria1);
-            if(this.isAnd != null)  path = UrlHelper.AddQueryParameterToUrl(path, "isAnd", this.isAnd);
-            if (!string.IsNullOrEmpty(this.operatorType2))  path = UrlHelper.AddQueryParameterToUrl(path, "operatorType2", this.operatorType2);
-            if (!string.IsNullOrEmpty(this.criteria2))  path = UrlHelper.AddQueryParameterToUrl(path, "criteria2", this.criteria2);
-            if(this.matchBlanks != null)  path = UrlHelper.AddQueryParameterToUrl(path, "matchBlanks", this.matchBlanks);
-            if(this.refresh != null)  path = UrlHelper.AddQueryParameterToUrl(path, "refresh", this.refresh);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+            if (this.StorageName != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

@@ -25,101 +25,94 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.GetAllStyles" /> operation.
+    /// Request for the GetAllStyles operation: GET /v3.0/cells/{name}/allstyles.
     /// </summary>
-    public class GetAllStylesRequest : IRequestModel
+    public class GetAllStylesRequest : IRequestOption
     {
+        /// <summary>
+        /// Parameter name.
+        /// </summary>
+        public string Name { get; set; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GetAllStylesRequest"/> class.
+        /// Parameter folder.
         /// </summary>
-        public GetAllStylesRequest()
-        {
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// Parameter storageName.
+        /// </summary>
+        public string? StorageName { get; set; }
+
+        /// <summary>Creates a new <see cref="GetAllStylesRequest" /> with its required parameters.</summary>
+        public GetAllStylesRequest(string name)
+        {
+            this.Name = name;
         }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="GetAllStylesRequest"/> class.
-            /// </summary>
-            /// <param name="name"></param>
-            /// <param name="folder"></param>
-            /// <param name="storageName"></param>
-            public GetAllStylesRequest(string  name, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
-        /// <summary>
-        /// Gets or sets name.
-        /// </summary>
-        public string name { get; set; }
 
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
 
-        /// <summary>
-        /// Gets or sets folder.
-        /// </summary>
-        public string folder { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets storageName.
-        /// </summary>
-        public string storageName { get; set; }
-        
-
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.extendQueryParameterMap[name] = value;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            return "GET";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/allstyles";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling GetAllStyles");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            var path = baseUri + "/cells/{name}/allstyles";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+            if (this.StorageName != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "GET", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

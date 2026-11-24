@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Excel properties
@@ -42,19 +36,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Document property list.
         /// </summary>
-        public virtual IList<CellsDocumentProperty> DocumentPropertyList { get; set; }
+        [JsonPropertyName("DocumentPropertyList")]
+        public List<CellsDocumentProperty>? DocumentPropertyList { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CellsDocumentProperties {\n");
-            sb.Append("  DocumentPropertyList: ").Append(this.DocumentPropertyList).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents workbook setting operate parameter.
@@ -42,25 +35,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents workbook setting.
         /// </summary>
-        public virtual WorkbookSettings WorkbookSettings { get; set; }
+        [JsonPropertyName("WorkbookSettings")]
+        public WorkbookSettings? WorkbookSettings { get; set; }
 
-        /// <summary>
-        /// Gets or sets OperateType.
-        /// </summary>
-        public override string OperateType { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class WorkbookSettingsOperateParameter {\n");
-            sb.Append("  WorkbookSettings: ").Append(this.WorkbookSettings).Append("\n");
-            sb.Append("  OperateType: ").Append(this.OperateType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

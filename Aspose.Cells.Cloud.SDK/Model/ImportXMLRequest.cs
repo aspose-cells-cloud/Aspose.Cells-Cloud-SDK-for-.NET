@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates import xml data request
@@ -42,31 +35,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// XML file source
         /// </summary>
-        public virtual DataSource XMLFileSource { get; set; }
+        [JsonPropertyName("XMLFileSource")]
+        public DataSource? XMLFileSource { get; set; }
 
         /// <summary>
         /// Import position description.
         /// </summary>
-        public virtual ImportPosition ImportPosition { get; set; }
+        [JsonPropertyName("ImportPosition")]
+        public ImportPosition? ImportPosition { get; set; }
 
         /// <summary>
         /// Base64String default is null
         /// </summary>
-        public virtual string XMLContent { get; set; }
+        [JsonPropertyName("XMLContent")]
+        public string? XMLContent { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ImportXMLRequest {\n");
-            sb.Append("  XMLFileSource: ").Append(this.XMLFileSource).Append("\n");
-            sb.Append("  ImportPosition: ").Append(this.ImportPosition).Append("\n");
-            sb.Append("  XMLContent: ").Append(this.XMLContent).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

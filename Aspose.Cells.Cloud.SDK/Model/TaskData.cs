@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents task data.
@@ -42,19 +36,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents task description list.
         /// </summary>
-        public virtual IList<TaskDescription> Tasks { get; set; }
+        [JsonPropertyName("Tasks")]
+        public List<TaskDescription>? Tasks { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class TaskData {\n");
-            sb.Append("  Tasks: ").Append(this.Tasks).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

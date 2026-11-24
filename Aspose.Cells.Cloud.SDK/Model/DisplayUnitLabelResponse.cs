@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the DisplayUnitLabel Response.
@@ -42,31 +35,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// This property allows access to the display unit label for the class.
         /// </summary>
-        public virtual DisplayUnitLabel DisplayUnitLabel { get; set; }
+        [JsonPropertyName("DisplayUnitLabel")]
+        public DisplayUnitLabel? DisplayUnitLabel { get; set; }
 
-        /// <summary>
-        /// Gets or sets Code.
-        /// </summary>
-        public override int? Code { get; set; }
-
-        /// <summary>
-        /// Gets or sets Status.
-        /// </summary>
-        public override string Status { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DisplayUnitLabelResponse {\n");
-            sb.Append("  DisplayUnitLabel: ").Append(this.DisplayUnitLabel).Append("\n");
-            sb.Append("  Code: ").Append(this.Code).Append("\n");
-            sb.Append("  Status: ").Append(this.Status).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,152 +25,121 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostReplace" /> operation.
+    /// Request for the PostReplace operation: POST /v3.0/cells/replace.
     /// </summary>
-    public class PostReplaceRequest : IRequestModel
+    public class PostReplaceRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostReplaceRequest"/> class.
-        /// </summary>
-        public PostReplaceRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostReplaceRequest"/> class.
-        /// </summary>
-        /// <param name="file">File to upload</param>
-        /// <param name="text">Find content</param>
-        /// <param name="newtext">Replace content</param>
-        /// <param name="password">The password needed to open an Excel file.</param>
-        /// <param name="sheetname">The worksheet name. Locate the specified text content in the worksheet.</param>
-        /// <param name="checkExcelRestriction">Whether check restriction of excel file when user modify cells related objects.</param>
-        public PostReplaceRequest(string localPath ,  string text  ,  string newtext  ,  string password   = null,  string sheetname   = null,  bool? checkExcelRestriction   = null)
-        {
-            this.LocalPath = localPath ;
-            this.text = text;
-            this.newtext = newtext;
-            this.password = password;
-            this.sheetname = sheetname;
-            this.checkExcelRestriction = checkExcelRestriction;
-        }
-        
         /// <summary>
         /// File to upload
         /// </summary>
-            public string LocalPath { get; set; }
-            public IDictionary<string, System.IO.Stream> File { get; set; }      
-
-
-        /// <summary>
-        /// Find content
-        /// </summary>
-        public string text { get; set; }
-
+        public FileParameter File { get; set; }
 
         /// <summary>
         /// Replace content
         /// </summary>
-        public string newtext { get; set; }
-
-
-        /// <summary>
-        /// The password needed to open an Excel file.
-        /// </summary>
-        public string password { get; set; }
-
+        public string Newtext { get; set; }
 
         /// <summary>
-        /// The worksheet name. Locate the specified text content in the worksheet.
+        /// Find content
         /// </summary>
-        public string sheetname { get; set; }
-
+        public string Text { get; set; }
 
         /// <summary>
         /// Whether check restriction of excel file when user modify cells related objects.
         /// </summary>
-        public bool? checkExcelRestriction { get; set; }
-        
+        public bool? CheckExcelRestriction { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// The password needed to open an Excel file.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Password { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// The worksheet name. Locate the specified text content in the worksheet.
+        /// </summary>
+        public string? Sheetname { get; set; }
+
+        /// <summary>Creates a new <see cref="PostReplaceRequest" /> with its required parameters.</summary>
+        public PostReplaceRequest(FileParameter file, string newtext, string text)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.File = file;
+            this.Newtext = newtext;
+            this.Text = text;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'file' is set
-            if (   string.IsNullOrEmpty(this.LocalPath) &&  this.File == null    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/replace";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("text", RequestFormatter.ToStringInvariant(this.Text));
+            query.Add("newtext", RequestFormatter.ToStringInvariant(this.Newtext));
+            if (this.Password != null)
             {
-                throw new ApiException(400, "Missing required parameter 'file' when calling PostReplace");
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
-
-            // verify the required parameter 'text' is set
-            if (string.IsNullOrEmpty (this.text ))
+            if (this.Sheetname != null)
             {
-                throw new ApiException(400, "Missing required parameter 'text' when calling PostReplace");
+                query.Add("sheetname", RequestFormatter.ToStringInvariant(this.Sheetname));
             }
-
-            // verify the required parameter 'newtext' is set
-            if (string.IsNullOrEmpty (this.newtext ))
+            if (this.CheckExcelRestriction.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'newtext' when calling PostReplace");
+                query.Add("checkExcelRestriction", RequestFormatter.ToStringInvariant(this.CheckExcelRestriction));
             }
-
-            var path = baseUri + "/cells/replace";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "text", this.text);
-            path = UrlHelper.AddQueryParameterToUrl(path, "newtext", this.newtext);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (!string.IsNullOrEmpty(this.sheetname))  path = UrlHelper.AddQueryParameterToUrl(path, "sheetname", this.sheetname);
-            if(this.checkExcelRestriction != null)  path = UrlHelper.AddQueryParameterToUrl(path, "checkExcelRestriction", this.checkExcelRestriction);
-            if (this.extendQueryParameterMap != null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            if (!string.IsNullOrEmpty(LocalPath ) && System.IO.File.Exists(LocalPath )) {
-                        System.IO.FileInfo fileInfo = new System.IO.FileInfo(LocalPath);
-                        localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(LocalPath), fileInfo.Name));
-               }
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
 
-            if (File != null){
-                    foreach (KeyValuePair<string, System.IO.Stream> keyValueFileParam in File )
-                    {
-                        localVarFileParams.Add(keyValueFileParam.Key, UrlHelper.ToFileInfo(keyValueFileParam.Value, keyValueFileParam.Key));
-                    }
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.File != null)
+            {
+                form.Add("@File", this.File);
             }
-
-
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+            return form;
         }
     }
 }

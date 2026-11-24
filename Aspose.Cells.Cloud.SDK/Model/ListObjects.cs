@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents a collection of  objects in the worksheet.
@@ -42,25 +36,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// A property named ListObjectList that is a list of LinkElement objects.
         /// </summary>
-        public virtual IList<LinkElement> ListObjectList { get; set; }
+        [JsonPropertyName("ListObjectList")]
+        public List<LinkElement>? ListObjectList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ListObjects {\n");
-            sb.Append("  ListObjectList: ").Append(this.ListObjectList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

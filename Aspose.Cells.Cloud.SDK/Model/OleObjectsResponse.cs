@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the OleObjects Response.
@@ -40,33 +33,11 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class OleObjectsResponse : CellsCloudResponse
     {
         /// <summary>
-        /// Property `OleObjects` of type `OleObjects` that can be accessed and modified publicly within the class.
+        /// Property `OleObjects` of type `OleObjects` that can be accessed and modified publicly within the
+        /// class.
         /// </summary>
-        public virtual OleObjects OleObjects { get; set; }
+        [JsonPropertyName("OleObjects")]
+        public OleObjects? OleObjects { get; set; }
 
-        /// <summary>
-        /// Gets or sets Code.
-        /// </summary>
-        public override int? Code { get; set; }
-
-        /// <summary>
-        /// Gets or sets Status.
-        /// </summary>
-        public override string Status { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class OleObjectsResponse {\n");
-            sb.Append("  OleObjects: ").Append(this.OleObjects).Append("\n");
-            sb.Append("  Code: ").Append(this.Code).Append("\n");
-            sb.Append("  Status: ").Append(this.Status).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

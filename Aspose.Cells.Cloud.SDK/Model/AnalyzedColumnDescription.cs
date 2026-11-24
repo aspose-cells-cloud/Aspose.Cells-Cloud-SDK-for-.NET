@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents description of analyzed column.
@@ -42,67 +35,56 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Column index.
         /// </summary>
-        public virtual int? Index { get; set; }
+        [JsonPropertyName("Index")]
+        public int? Index { get; set; }
 
         /// <summary>
         /// The true position index value of the column.
         /// </summary>
-        public virtual int? ColumnIndex { get; set; }
+        [JsonPropertyName("ColumnIndex")]
+        public int? ColumnIndex { get; set; }
 
         /// <summary>
         /// This class has a public property "Title" of type string with a default value of an empty string.
         /// </summary>
-        public virtual string Title { get; set; }
+        [JsonPropertyName("Title")]
+        public string? Title { get; set; }
 
         /// <summary>
         /// When the repetition rate is high, can it be viewed as a group display?
         /// </summary>
-        public virtual double? RepetitionRate { get; set; }
+        [JsonPropertyName("RepetitionRate")]
+        public double? RepetitionRate { get; set; }
 
         /// <summary>
         /// The column type is identified, and the attributes of the column are determined after data analysis.
         /// </summary>
-        public virtual string ColumnDataDataType { get; set; }
+        [JsonPropertyName("ColumnDataDataType")]
+        public string? ColumnDataDataType { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets NumberCategoryType.
         /// </summary>
-        public virtual string NumberCategoryType { get; set; }
+        [JsonPropertyName("NumberCategoryType")]
+        public string? NumberCategoryType { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets TextCategoryType.
         /// </summary>
-        public virtual string TextCategoryType { get; set; }
+        [JsonPropertyName("TextCategoryType")]
+        public string? TextCategoryType { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets StyleNumber.
         /// </summary>
-        public virtual int? StyleNumber { get; set; }
+        [JsonPropertyName("StyleNumber")]
+        public int? StyleNumber { get; set; }
 
         /// <summary>
         /// Column data exception description.
         /// </summary>
-        public virtual string columnDataExceptionDescription { get; set; }
+        [JsonPropertyName("columnDataExceptionDescription")]
+        public string? ColumnDataExceptionDescription { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AnalyzedColumnDescription {\n");
-            sb.Append("  Index: ").Append(this.Index).Append("\n");
-            sb.Append("  ColumnIndex: ").Append(this.ColumnIndex).Append("\n");
-            sb.Append("  Title: ").Append(this.Title).Append("\n");
-            sb.Append("  RepetitionRate: ").Append(this.RepetitionRate).Append("\n");
-            sb.Append("  ColumnDataDataType: ").Append(this.ColumnDataDataType).Append("\n");
-            sb.Append("  NumberCategoryType: ").Append(this.NumberCategoryType).Append("\n");
-            sb.Append("  TextCategoryType: ").Append(this.TextCategoryType).Append("\n");
-            sb.Append("  StyleNumber: ").Append(this.StyleNumber).Append("\n");
-            sb.Append("  columnDataExceptionDescription: ").Append(this.columnDataExceptionDescription).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

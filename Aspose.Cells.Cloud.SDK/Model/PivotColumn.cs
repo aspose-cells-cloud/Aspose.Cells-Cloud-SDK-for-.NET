@@ -25,48 +25,33 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents pivot column for data table.
     /// </summary>
     public class PivotColumn : AppliedOperate
     {
+        /// <summary>Creates a new <see cref="PivotColumn" /> and fills the
+        /// inherited AppliedOperateType discriminator with this type's own name,
+        /// which is what the service dispatches on.</summary>
+        public PivotColumn()
+        {
+            this.AppliedOperateType = "PivotColumn";
+        }
+
         /// <summary>
         /// Represents pivot column name.
         /// </summary>
-        public virtual string PivotColumnName { get; set; }
+        [JsonPropertyName("PivotColumnName")]
+        public string? PivotColumnName { get; set; }
 
         /// <summary>
         /// Represents column name that sets the column's value to the value of the pivot column.
         /// </summary>
-        public virtual IList<string> ValueColumnNames { get; set; }
+        [JsonPropertyName("ValueColumnNames")]
+        public List<string>? ValueColumnNames { get; set; }
 
-        /// <summary>
-        /// Gets or sets AppliedOperateType.
-        /// </summary>
-        public override string AppliedOperateType { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PivotColumn {\n");
-            sb.Append("  PivotColumnName: ").Append(this.PivotColumnName).Append("\n");
-            sb.Append("  ValueColumnNames: ").Append(this.ValueColumnNames).Append("\n");
-            sb.Append("  AppliedOperateType: ").Append(this.AppliedOperateType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,66 +25,42 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the globalization settings.
-    ///  
     /// </summary>
     public class GlobalizationSettings
     {
         /// <summary>
         /// Gets or sets the globalization settings for Chart.
-        ///  
         /// </summary>
-        public virtual ChartGlobalizationSettings ChartSettings { get; set; }
+        [JsonPropertyName("ChartSettings")]
+        public ChartGlobalizationSettings? ChartSettings { get; set; }
 
         /// <summary>
         /// Gets or sets the globalization settings for pivot table.
-        ///  
         /// </summary>
-        public virtual PivotGlobalizationSettings PivotSettings { get; set; }
+        [JsonPropertyName("PivotSettings")]
+        public PivotGlobalizationSettings? PivotSettings { get; set; }
 
         /// <summary>
         /// Gets the separator for list, parameters of function, ...etc.
-        ///  
         /// </summary>
-        public virtual string ListSeparator { get; set; }
+        [JsonPropertyName("ListSeparator")]
+        public string? ListSeparator { get; set; }
 
         /// <summary>
         /// Gets the separator for rows in array data in formula.
-        ///  
         /// </summary>
-        public virtual string RowSeparatorOfFormulaArray { get; set; }
+        [JsonPropertyName("RowSeparatorOfFormulaArray")]
+        public string? RowSeparatorOfFormulaArray { get; set; }
 
         /// <summary>
         /// Gets the separator for the items in array's row data in formula.
-        ///  
         /// </summary>
-        public virtual string ColumnSeparatorOfFormulaArray { get; set; }
+        [JsonPropertyName("ColumnSeparatorOfFormulaArray")]
+        public string? ColumnSeparatorOfFormulaArray { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class GlobalizationSettings {\n");
-            sb.Append("  ChartSettings: ").Append(this.ChartSettings).Append("\n");
-            sb.Append("  PivotSettings: ").Append(this.PivotSettings).Append("\n");
-            sb.Append("  ListSeparator: ").Append(this.ListSeparator).Append("\n");
-            sb.Append("  RowSeparatorOfFormulaArray: ").Append(this.RowSeparatorOfFormulaArray).Append("\n");
-            sb.Append("  ColumnSeparatorOfFormulaArray: ").Append(this.ColumnSeparatorOfFormulaArray).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

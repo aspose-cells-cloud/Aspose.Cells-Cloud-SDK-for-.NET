@@ -25,84 +25,76 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
+    using Aspose.Cells.Cloud.SDK.Model;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostTrimContent" /> operation.
+    /// Request for the PostTrimContent operation: POST /v3.0/cells/trimcontent.
     /// </summary>
-    public class PostTrimContentRequest : IRequestModel
+    public class PostTrimContentRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="PostTrimContentRequest"/> class.
+        /// Parameter trimContentOptions.
         /// </summary>
-        public PostTrimContentRequest()
-        {
+        public TrimContentOptions TrimContentOptions { get; set; }
 
+        /// <summary>Creates a new <see cref="PostTrimContentRequest" /> with its required parameters.</summary>
+        public PostTrimContentRequest(TrimContentOptions trimContentOptions)
+        {
+            this.TrimContentOptions = trimContentOptions;
         }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostTrimContentRequest"/> class.
-            /// </summary>
-            /// <param name="trimContentOptions"></param>
-            public PostTrimContentRequest(TrimContentOptions  trimContentOptions)
-            {
-                this.trimContentOptions = trimContentOptions;
-            }
-        
-        /// <summary>
-        /// Gets or sets trimContentOptions.
-        /// </summary>
-        public TrimContentOptions trimContentOptions { get; set; }
-        
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.extendQueryParameterMap[name] = value;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'trimContentOptions' is set
-            if ( this.trimContentOptions == null)
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/trimcontent";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'trimContentOptions' when calling PostTrimContent");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            var path = baseUri + "/cells/trimcontent";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            if (this.extendQueryParameterMap != null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            localVarPostBody = ( this.trimContentOptions != null ? JsonConvert.SerializeObject(this.trimContentOptions) : null);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return this.TrimContentOptions;
+        }
 
-
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

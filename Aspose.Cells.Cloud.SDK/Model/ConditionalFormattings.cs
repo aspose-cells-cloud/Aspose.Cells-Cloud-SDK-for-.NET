@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Encapsulates a collection of  objects.
@@ -42,31 +36,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// The property "Count" is decorated with [XmlElement("count")] attribute for XML serialization.
         /// </summary>
-        public virtual int? Count { get; set; }
+        [JsonPropertyName("Count")]
+        public int? Count { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets ConditionalFormattingList.
         /// </summary>
-        public virtual IList<ConditionalFormatting> ConditionalFormattingList { get; set; }
+        [JsonPropertyName("ConditionalFormattingList")]
+        public List<ConditionalFormatting>? ConditionalFormattingList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ConditionalFormattings {\n");
-            sb.Append("  Count: ").Append(this.Count).Append("\n");
-            sb.Append("  ConditionalFormattingList: ").Append(this.ConditionalFormattingList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

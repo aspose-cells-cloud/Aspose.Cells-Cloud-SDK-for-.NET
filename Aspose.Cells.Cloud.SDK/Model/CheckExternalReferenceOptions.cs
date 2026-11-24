@@ -25,60 +25,42 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// CheckExternalReferenceOptions.
+    /// Model CheckExternalReferenceOptions.
     /// </summary>
     public class CheckExternalReferenceOptions
     {
         /// <summary>
         /// Gets or sets DataSource.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// Gets or sets FileInfo.
         /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
         /// <summary>
         /// Gets or sets Worksheet.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
         /// <summary>
         /// Gets or sets Ranged_Table.
         /// </summary>
-        public virtual string Ranged_Table { get; set; }
+        [JsonPropertyName("Ranged_Table")]
+        public string? Ranged_Table { get; set; }
 
         /// <summary>
         /// Gets or sets ChartIndex.
         /// </summary>
-        public virtual int? ChartIndex { get; set; }
+        [JsonPropertyName("ChartIndex")]
+        public int? ChartIndex { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CheckExternalReferenceOptions {\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("  Ranged_Table: ").Append(this.Ranged_Table).Append("\n");
-            sb.Append("  ChartIndex: ").Append(this.ChartIndex).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

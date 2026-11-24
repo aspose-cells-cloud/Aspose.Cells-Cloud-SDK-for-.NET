@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents text format condition.
@@ -40,41 +33,12 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class TextFormatCondition : FormulaFormatCondition
     {
         /// <summary>
-        /// The text value in a "text contains" conditional formatting rule. Valid only
-        ///                 for type = containsText, notContainsText, beginsWith and endsWith.  The default
-        ///                 value is null.
+        /// The text value in a "text contains" conditional formatting rule. Valid only                 for type
+        /// = containsText, notContainsText, beginsWith and endsWith.  The default                 value is
+        /// null.
         /// </summary>
-        public virtual string Text { get; set; }
+        [JsonPropertyName("Text")]
+        public string? Text { get; set; }
 
-        /// <summary>
-        /// Gets or sets Formula1.
-        /// </summary>
-        public override string Formula1 { get; set; }
-
-        /// <summary>
-        /// Gets or sets Formula2.
-        /// </summary>
-        public override string Formula2 { get; set; }
-
-        /// <summary>
-        /// Gets or sets Operator.
-        /// </summary>
-        public override string Operator { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class TextFormatCondition {\n");
-            sb.Append("  Text: ").Append(this.Text).Append("\n");
-            sb.Append("  Formula1: ").Append(this.Formula1).Append("\n");
-            sb.Append("  Formula2: ").Append(this.Formula2).Append("\n");
-            sb.Append("  Operator: ").Append(this.Operator).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

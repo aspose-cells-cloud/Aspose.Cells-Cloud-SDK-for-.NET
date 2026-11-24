@@ -25,158 +25,136 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostAutofitWorksheetRow" /> operation.
+    /// Request for the PostAutofitWorksheetRow operation: POST
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/autofitrow.
     /// </summary>
-    public class PostAutofitWorksheetRowRequest : IRequestModel
+    public class PostAutofitWorksheetRowRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostAutofitWorksheetRowRequest"/> class.
-        /// </summary>
-        public PostAutofitWorksheetRowRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostAutofitWorksheetRowRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="rowIndex">The row index.</param>
-            /// <param name="firstColumn">The first column index.</param>
-            /// <param name="lastColumn">The last column index.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            /// <param name="rowCount"></param>
-            public PostAutofitWorksheetRowRequest(string  name, string  sheetName, int?  rowIndex, int?  firstColumn = null, int?  lastColumn = null, string  folder = null, string  storageName = null, int?  rowCount = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.rowIndex = rowIndex;
-                this.firstColumn = firstColumn;
-                this.lastColumn = lastColumn;
-                this.folder = folder;
-                this.storageName = storageName;
-                this.rowCount = rowCount;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// The worksheet name.
-        /// </summary>
-        public string sheetName { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The row index.
         /// </summary>
-        public int? rowIndex { get; set; }
+        public int RowIndex { get; set; }
 
+        /// <summary>
+        /// The worksheet name.
+        /// </summary>
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The first column index.
         /// </summary>
-        public int? firstColumn { get; set; }
-
-
-        /// <summary>
-        /// The last column index.
-        /// </summary>
-        public int? lastColumn { get; set; }
-
+        public int? FirstColumn { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// The last column index.
+        /// </summary>
+        public int? LastColumn { get; set; }
+
+        /// <summary>
+        /// Parameter rowCount.
+        /// </summary>
+        public int? RowCount { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
+        public string? StorageName { get; set; }
 
-
-        /// <summary>
-        /// Gets or sets rowCount.
-        /// </summary>
-        public int? rowCount { get; set; }
-        
-
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostAutofitWorksheetRowRequest" /> with its required parameters.</summary>
+        public PostAutofitWorksheetRowRequest(string name, int rowIndex, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.RowIndex = rowIndex;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/autofitrow";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("rowIndex", RequestFormatter.ToStringInvariant(this.RowIndex));
+            if (this.FirstColumn.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostAutofitWorksheetRow");
+                query.Add("firstColumn", RequestFormatter.ToStringInvariant(this.FirstColumn));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.LastColumn.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PostAutofitWorksheetRow");
+                query.Add("lastColumn", RequestFormatter.ToStringInvariant(this.LastColumn));
             }
-
-            // verify the required parameter 'rowIndex' is set
-            if ( this.rowIndex == null)
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'rowIndex' when calling PostAutofitWorksheetRow");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/autofitrow";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "rowIndex", this.rowIndex);
-            if(this.firstColumn != null)  path = UrlHelper.AddQueryParameterToUrl(path, "firstColumn", this.firstColumn);
-            if(this.lastColumn != null)  path = UrlHelper.AddQueryParameterToUrl(path, "lastColumn", this.lastColumn);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if(this.rowCount != null)  path = UrlHelper.AddQueryParameterToUrl(path, "rowCount", this.rowCount);
-            if (this.extendQueryParameterMap != null)
+            if (this.StorageName != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
+            if (this.RowCount.HasValue)
+            {
+                query.Add("rowCount", RequestFormatter.ToStringInvariant(this.RowCount));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

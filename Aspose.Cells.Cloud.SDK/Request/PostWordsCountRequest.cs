@@ -25,84 +25,76 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
+    using Aspose.Cells.Cloud.SDK.Model;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostWordsCount" /> operation.
+    /// Request for the PostWordsCount operation: POST /v3.0/cells/wordscount.
     /// </summary>
-    public class PostWordsCountRequest : IRequestModel
+    public class PostWordsCountRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="PostWordsCountRequest"/> class.
+        /// Parameter wordsCountOptions.
         /// </summary>
-        public PostWordsCountRequest()
-        {
+        public WordsCountOptions WordsCountOptions { get; set; }
 
+        /// <summary>Creates a new <see cref="PostWordsCountRequest" /> with its required parameters.</summary>
+        public PostWordsCountRequest(WordsCountOptions wordsCountOptions)
+        {
+            this.WordsCountOptions = wordsCountOptions;
         }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostWordsCountRequest"/> class.
-            /// </summary>
-            /// <param name="wordsCountOptions"></param>
-            public PostWordsCountRequest(WordsCountOptions  wordsCountOptions)
-            {
-                this.wordsCountOptions = wordsCountOptions;
-            }
-        
-        /// <summary>
-        /// Gets or sets wordsCountOptions.
-        /// </summary>
-        public WordsCountOptions wordsCountOptions { get; set; }
-        
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.extendQueryParameterMap[name] = value;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'wordsCountOptions' is set
-            if ( this.wordsCountOptions == null)
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/wordscount";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'wordsCountOptions' when calling PostWordsCount");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            var path = baseUri + "/cells/wordscount";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            if (this.extendQueryParameterMap != null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            localVarPostBody = ( this.wordsCountOptions != null ? JsonConvert.SerializeObject(this.wordsCountOptions) : null);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return this.WordsCountOptions;
+        }
 
-
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

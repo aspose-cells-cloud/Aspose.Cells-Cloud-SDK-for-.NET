@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Sure, could you please provide me with the features you would like me to summarize?
@@ -42,31 +36,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// An integer property labeled as "count" and marked as an XML element in the class.
         /// </summary>
-        public virtual int? Count { get; set; }
+        [JsonPropertyName("Count")]
+        public int? Count { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets MergedCellList.
         /// </summary>
-        public virtual IList<LinkElement> MergedCellList { get; set; }
+        [JsonPropertyName("MergedCellList")]
+        public List<LinkElement>? MergedCellList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class MergedCells {\n");
-            sb.Append("  Count: ").Append(this.Count).Append("\n");
-            sb.Append("  MergedCellList: ").Append(this.MergedCellList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

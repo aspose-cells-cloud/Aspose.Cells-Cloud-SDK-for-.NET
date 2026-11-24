@@ -25,342 +25,246 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// HtmlSaveOptions.
+    /// Model HtmlSaveOptions.
     /// </summary>
     public class HtmlSaveOptions : SaveOptions
     {
         /// <summary>
         /// Gets or sets ExportPageHeaders.
         /// </summary>
-        public virtual bool? ExportPageHeaders { get; set; }
+        [JsonPropertyName("ExportPageHeaders")]
+        public bool? ExportPageHeaders { get; set; }
 
         /// <summary>
         /// Gets or sets ExportPageFooters.
         /// </summary>
-        public virtual bool? ExportPageFooters { get; set; }
+        [JsonPropertyName("ExportPageFooters")]
+        public bool? ExportPageFooters { get; set; }
 
         /// <summary>
         /// Gets or sets ExportRowColumnHeadings.
         /// </summary>
-        public virtual bool? ExportRowColumnHeadings { get; set; }
+        [JsonPropertyName("ExportRowColumnHeadings")]
+        public bool? ExportRowColumnHeadings { get; set; }
 
         /// <summary>
         /// Gets or sets ShowAllSheets.
         /// </summary>
-        public virtual bool? ShowAllSheets { get; set; }
+        [JsonPropertyName("ShowAllSheets")]
+        public bool? ShowAllSheets { get; set; }
 
         /// <summary>
         /// Gets or sets ImageOptions.
         /// </summary>
-        public virtual ImageOrPrintOptions ImageOptions { get; set; }
+        [JsonPropertyName("ImageOptions")]
+        public ImageOrPrintOptions? ImageOptions { get; set; }
 
         /// <summary>
         /// Gets or sets SaveAsSingleFile.
         /// </summary>
-        public virtual bool? SaveAsSingleFile { get; set; }
+        [JsonPropertyName("SaveAsSingleFile")]
+        public bool? SaveAsSingleFile { get; set; }
 
         /// <summary>
         /// Gets or sets ExportHiddenWorksheet.
         /// </summary>
-        public virtual bool? ExportHiddenWorksheet { get; set; }
+        [JsonPropertyName("ExportHiddenWorksheet")]
+        public bool? ExportHiddenWorksheet { get; set; }
 
         /// <summary>
         /// Gets or sets ExportGridLines.
         /// </summary>
-        public virtual bool? ExportGridLines { get; set; }
+        [JsonPropertyName("ExportGridLines")]
+        public bool? ExportGridLines { get; set; }
 
         /// <summary>
         /// Gets or sets PresentationPreference.
         /// </summary>
-        public virtual bool? PresentationPreference { get; set; }
+        [JsonPropertyName("PresentationPreference")]
+        public bool? PresentationPreference { get; set; }
 
         /// <summary>
         /// Gets or sets CellCssPrefix.
         /// </summary>
-        public virtual string CellCssPrefix { get; set; }
+        [JsonPropertyName("CellCssPrefix")]
+        public string? CellCssPrefix { get; set; }
 
         /// <summary>
         /// Gets or sets TableCssId.
         /// </summary>
-        public virtual string TableCssId { get; set; }
+        [JsonPropertyName("TableCssId")]
+        public string? TableCssId { get; set; }
 
         /// <summary>
         /// Gets or sets IsFullPathLink.
         /// </summary>
-        public virtual bool? IsFullPathLink { get; set; }
+        [JsonPropertyName("IsFullPathLink")]
+        public bool? IsFullPathLink { get; set; }
 
         /// <summary>
         /// Gets or sets ExportWorksheetCSSSeparately.
         /// </summary>
-        public virtual bool? ExportWorksheetCSSSeparately { get; set; }
+        [JsonPropertyName("ExportWorksheetCSSSeparately")]
+        public bool? ExportWorksheetCSSSeparately { get; set; }
 
         /// <summary>
         /// Gets or sets ExportSimilarBorderStyle.
         /// </summary>
-        public virtual bool? ExportSimilarBorderStyle { get; set; }
+        [JsonPropertyName("ExportSimilarBorderStyle")]
+        public bool? ExportSimilarBorderStyle { get; set; }
 
         /// <summary>
         /// Gets or sets MergeEmptyTdForcely.
         /// </summary>
-        public virtual bool? MergeEmptyTdForcely { get; set; }
+        [JsonPropertyName("MergeEmptyTdForcely")]
+        public bool? MergeEmptyTdForcely { get; set; }
 
         /// <summary>
         /// Gets or sets ExportCellCoordinate.
         /// </summary>
-        public virtual bool? ExportCellCoordinate { get; set; }
+        [JsonPropertyName("ExportCellCoordinate")]
+        public bool? ExportCellCoordinate { get; set; }
 
         /// <summary>
         /// Gets or sets ExportExtraHeadings.
         /// </summary>
-        public virtual bool? ExportExtraHeadings { get; set; }
+        [JsonPropertyName("ExportExtraHeadings")]
+        public bool? ExportExtraHeadings { get; set; }
 
         /// <summary>
         /// Gets or sets ExportHeadings.
         /// </summary>
-        public virtual bool? ExportHeadings { get; set; }
+        [JsonPropertyName("ExportHeadings")]
+        public bool? ExportHeadings { get; set; }
 
         /// <summary>
         /// Gets or sets ExportFormula.
         /// </summary>
-        public virtual bool? ExportFormula { get; set; }
+        [JsonPropertyName("ExportFormula")]
+        public bool? ExportFormula { get; set; }
 
         /// <summary>
         /// Gets or sets AddTooltipText.
         /// </summary>
-        public virtual bool? AddTooltipText { get; set; }
+        [JsonPropertyName("AddTooltipText")]
+        public bool? AddTooltipText { get; set; }
 
         /// <summary>
         /// Gets or sets ExportBogusRowData.
         /// </summary>
-        public virtual bool? ExportBogusRowData { get; set; }
+        [JsonPropertyName("ExportBogusRowData")]
+        public bool? ExportBogusRowData { get; set; }
 
         /// <summary>
         /// Gets or sets ExcludeUnusedStyles.
         /// </summary>
-        public virtual bool? ExcludeUnusedStyles { get; set; }
+        [JsonPropertyName("ExcludeUnusedStyles")]
+        public bool? ExcludeUnusedStyles { get; set; }
 
         /// <summary>
         /// Gets or sets ExportDocumentProperties.
         /// </summary>
-        public virtual bool? ExportDocumentProperties { get; set; }
+        [JsonPropertyName("ExportDocumentProperties")]
+        public bool? ExportDocumentProperties { get; set; }
 
         /// <summary>
         /// Gets or sets ExportWorksheetProperties.
         /// </summary>
-        public virtual bool? ExportWorksheetProperties { get; set; }
+        [JsonPropertyName("ExportWorksheetProperties")]
+        public bool? ExportWorksheetProperties { get; set; }
 
         /// <summary>
         /// Gets or sets ExportWorkbookProperties.
         /// </summary>
-        public virtual bool? ExportWorkbookProperties { get; set; }
+        [JsonPropertyName("ExportWorkbookProperties")]
+        public bool? ExportWorkbookProperties { get; set; }
 
         /// <summary>
         /// Gets or sets ExportFrameScriptsAndProperties.
         /// </summary>
-        public virtual bool? ExportFrameScriptsAndProperties { get; set; }
+        [JsonPropertyName("ExportFrameScriptsAndProperties")]
+        public bool? ExportFrameScriptsAndProperties { get; set; }
 
         /// <summary>
         /// Gets or sets AttachedFilesDirectory.
         /// </summary>
-        public virtual string AttachedFilesDirectory { get; set; }
+        [JsonPropertyName("AttachedFilesDirectory")]
+        public string? AttachedFilesDirectory { get; set; }
 
         /// <summary>
         /// Gets or sets AttachedFilesUrlPrefix.
         /// </summary>
-        public virtual string AttachedFilesUrlPrefix { get; set; }
+        [JsonPropertyName("AttachedFilesUrlPrefix")]
+        public string? AttachedFilesUrlPrefix { get; set; }
 
         /// <summary>
         /// Gets or sets Encoding.
         /// </summary>
-        public virtual string Encoding { get; set; }
+        [JsonPropertyName("Encoding")]
+        public string? Encoding { get; set; }
 
         /// <summary>
         /// Gets or sets ExportActiveWorksheetOnly.
         /// </summary>
-        public virtual bool? ExportActiveWorksheetOnly { get; set; }
+        [JsonPropertyName("ExportActiveWorksheetOnly")]
+        public bool? ExportActiveWorksheetOnly { get; set; }
 
         /// <summary>
         /// Gets or sets ExportChartImageFormat.
         /// </summary>
-        public virtual string ExportChartImageFormat { get; set; }
+        [JsonPropertyName("ExportChartImageFormat")]
+        public string? ExportChartImageFormat { get; set; }
 
         /// <summary>
         /// Gets or sets ExportImagesAsBase64.
         /// </summary>
-        public virtual bool? ExportImagesAsBase64 { get; set; }
+        [JsonPropertyName("ExportImagesAsBase64")]
+        public bool? ExportImagesAsBase64 { get; set; }
 
         /// <summary>
         /// Gets or sets HiddenColDisplayType.
         /// </summary>
-        public virtual string HiddenColDisplayType { get; set; }
+        [JsonPropertyName("HiddenColDisplayType")]
+        public string? HiddenColDisplayType { get; set; }
 
         /// <summary>
         /// Gets or sets HiddenRowDisplayType.
         /// </summary>
-        public virtual string HiddenRowDisplayType { get; set; }
+        [JsonPropertyName("HiddenRowDisplayType")]
+        public string? HiddenRowDisplayType { get; set; }
 
         /// <summary>
         /// Gets or sets HtmlCrossStringType.
         /// </summary>
-        public virtual string HtmlCrossStringType { get; set; }
+        [JsonPropertyName("HtmlCrossStringType")]
+        public string? HtmlCrossStringType { get; set; }
 
         /// <summary>
         /// Gets or sets IsExpImageToTempDir.
         /// </summary>
-        public virtual bool? IsExpImageToTempDir { get; set; }
+        [JsonPropertyName("IsExpImageToTempDir")]
+        public bool? IsExpImageToTempDir { get; set; }
 
         /// <summary>
         /// Gets or sets PageTitle.
         /// </summary>
-        public virtual string PageTitle { get; set; }
+        [JsonPropertyName("PageTitle")]
+        public string? PageTitle { get; set; }
 
         /// <summary>
         /// Gets or sets ParseHtmlTagInCell.
         /// </summary>
-        public virtual bool? ParseHtmlTagInCell { get; set; }
+        [JsonPropertyName("ParseHtmlTagInCell")]
+        public bool? ParseHtmlTagInCell { get; set; }
 
         /// <summary>
         /// Gets or sets CellNameAttribute.
         /// </summary>
-        public virtual string CellNameAttribute { get; set; }
+        [JsonPropertyName("CellNameAttribute")]
+        public string? CellNameAttribute { get; set; }
 
-        /// <summary>
-        /// Gets or sets SaveFormat.
-        /// </summary>
-        public override string SaveFormat { get; set; }
-
-        /// <summary>
-        /// Gets or sets CachedFileFolder.
-        /// </summary>
-        public override string CachedFileFolder { get; set; }
-
-        /// <summary>
-        /// Gets or sets ClearData.
-        /// </summary>
-        public override bool? ClearData { get; set; }
-
-        /// <summary>
-        /// Gets or sets CreateDirectory.
-        /// </summary>
-        public override bool? CreateDirectory { get; set; }
-
-        /// <summary>
-        /// Gets or sets EnableHTTPCompression.
-        /// </summary>
-        public override bool? EnableHTTPCompression { get; set; }
-
-        /// <summary>
-        /// Gets or sets RefreshChartCache.
-        /// </summary>
-        public override bool? RefreshChartCache { get; set; }
-
-        /// <summary>
-        /// Gets or sets SortNames.
-        /// </summary>
-        public override bool? SortNames { get; set; }
-
-        /// <summary>
-        /// Gets or sets ValidateMergedAreas.
-        /// </summary>
-        public override bool? ValidateMergedAreas { get; set; }
-
-        /// <summary>
-        /// Gets or sets MergeAreas.
-        /// </summary>
-        public override bool? MergeAreas { get; set; }
-
-        /// <summary>
-        /// Gets or sets SortExternalNames.
-        /// </summary>
-        public override bool? SortExternalNames { get; set; }
-
-        /// <summary>
-        /// Gets or sets CheckExcelRestriction.
-        /// </summary>
-        public override bool? CheckExcelRestriction { get; set; }
-
-        /// <summary>
-        /// Gets or sets UpdateSmartArt.
-        /// </summary>
-        public override bool? UpdateSmartArt { get; set; }
-
-        /// <summary>
-        /// Gets or sets EncryptDocumentProperties.
-        /// </summary>
-        public override bool? EncryptDocumentProperties { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class HtmlSaveOptions {\n");
-            sb.Append("  ExportPageHeaders: ").Append(this.ExportPageHeaders).Append("\n");
-            sb.Append("  ExportPageFooters: ").Append(this.ExportPageFooters).Append("\n");
-            sb.Append("  ExportRowColumnHeadings: ").Append(this.ExportRowColumnHeadings).Append("\n");
-            sb.Append("  ShowAllSheets: ").Append(this.ShowAllSheets).Append("\n");
-            sb.Append("  ImageOptions: ").Append(this.ImageOptions).Append("\n");
-            sb.Append("  SaveAsSingleFile: ").Append(this.SaveAsSingleFile).Append("\n");
-            sb.Append("  ExportHiddenWorksheet: ").Append(this.ExportHiddenWorksheet).Append("\n");
-            sb.Append("  ExportGridLines: ").Append(this.ExportGridLines).Append("\n");
-            sb.Append("  PresentationPreference: ").Append(this.PresentationPreference).Append("\n");
-            sb.Append("  CellCssPrefix: ").Append(this.CellCssPrefix).Append("\n");
-            sb.Append("  TableCssId: ").Append(this.TableCssId).Append("\n");
-            sb.Append("  IsFullPathLink: ").Append(this.IsFullPathLink).Append("\n");
-            sb.Append("  ExportWorksheetCSSSeparately: ").Append(this.ExportWorksheetCSSSeparately).Append("\n");
-            sb.Append("  ExportSimilarBorderStyle: ").Append(this.ExportSimilarBorderStyle).Append("\n");
-            sb.Append("  MergeEmptyTdForcely: ").Append(this.MergeEmptyTdForcely).Append("\n");
-            sb.Append("  ExportCellCoordinate: ").Append(this.ExportCellCoordinate).Append("\n");
-            sb.Append("  ExportExtraHeadings: ").Append(this.ExportExtraHeadings).Append("\n");
-            sb.Append("  ExportHeadings: ").Append(this.ExportHeadings).Append("\n");
-            sb.Append("  ExportFormula: ").Append(this.ExportFormula).Append("\n");
-            sb.Append("  AddTooltipText: ").Append(this.AddTooltipText).Append("\n");
-            sb.Append("  ExportBogusRowData: ").Append(this.ExportBogusRowData).Append("\n");
-            sb.Append("  ExcludeUnusedStyles: ").Append(this.ExcludeUnusedStyles).Append("\n");
-            sb.Append("  ExportDocumentProperties: ").Append(this.ExportDocumentProperties).Append("\n");
-            sb.Append("  ExportWorksheetProperties: ").Append(this.ExportWorksheetProperties).Append("\n");
-            sb.Append("  ExportWorkbookProperties: ").Append(this.ExportWorkbookProperties).Append("\n");
-            sb.Append("  ExportFrameScriptsAndProperties: ").Append(this.ExportFrameScriptsAndProperties).Append("\n");
-            sb.Append("  AttachedFilesDirectory: ").Append(this.AttachedFilesDirectory).Append("\n");
-            sb.Append("  AttachedFilesUrlPrefix: ").Append(this.AttachedFilesUrlPrefix).Append("\n");
-            sb.Append("  Encoding: ").Append(this.Encoding).Append("\n");
-            sb.Append("  ExportActiveWorksheetOnly: ").Append(this.ExportActiveWorksheetOnly).Append("\n");
-            sb.Append("  ExportChartImageFormat: ").Append(this.ExportChartImageFormat).Append("\n");
-            sb.Append("  ExportImagesAsBase64: ").Append(this.ExportImagesAsBase64).Append("\n");
-            sb.Append("  HiddenColDisplayType: ").Append(this.HiddenColDisplayType).Append("\n");
-            sb.Append("  HiddenRowDisplayType: ").Append(this.HiddenRowDisplayType).Append("\n");
-            sb.Append("  HtmlCrossStringType: ").Append(this.HtmlCrossStringType).Append("\n");
-            sb.Append("  IsExpImageToTempDir: ").Append(this.IsExpImageToTempDir).Append("\n");
-            sb.Append("  PageTitle: ").Append(this.PageTitle).Append("\n");
-            sb.Append("  ParseHtmlTagInCell: ").Append(this.ParseHtmlTagInCell).Append("\n");
-            sb.Append("  CellNameAttribute: ").Append(this.CellNameAttribute).Append("\n");
-            sb.Append("  SaveFormat: ").Append(this.SaveFormat).Append("\n");
-            sb.Append("  CachedFileFolder: ").Append(this.CachedFileFolder).Append("\n");
-            sb.Append("  ClearData: ").Append(this.ClearData).Append("\n");
-            sb.Append("  CreateDirectory: ").Append(this.CreateDirectory).Append("\n");
-            sb.Append("  EnableHTTPCompression: ").Append(this.EnableHTTPCompression).Append("\n");
-            sb.Append("  RefreshChartCache: ").Append(this.RefreshChartCache).Append("\n");
-            sb.Append("  SortNames: ").Append(this.SortNames).Append("\n");
-            sb.Append("  ValidateMergedAreas: ").Append(this.ValidateMergedAreas).Append("\n");
-            sb.Append("  MergeAreas: ").Append(this.MergeAreas).Append("\n");
-            sb.Append("  SortExternalNames: ").Append(this.SortExternalNames).Append("\n");
-            sb.Append("  CheckExcelRestriction: ").Append(this.CheckExcelRestriction).Append("\n");
-            sb.Append("  UpdateSmartArt: ").Append(this.UpdateSmartArt).Append("\n");
-            sb.Append("  EncryptDocumentProperties: ").Append(this.EncryptDocumentProperties).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

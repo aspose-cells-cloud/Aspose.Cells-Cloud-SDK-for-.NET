@@ -25,52 +25,31 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Encapsulates the object that represents solid fill format
-    ///            
     /// </summary>
     public class SolidFill
     {
         /// <summary>
         /// Gets or sets the .
-        ///  
         /// </summary>
-        public virtual Color Color { get; set; }
+        [JsonPropertyName("Color")]
+        public Color? Color { get; set; }
 
         /// <summary>
         /// Gets and sets the  object.
-        ///  
         /// </summary>
-        public virtual CellsColor CellsColor { get; set; }
+        [JsonPropertyName("CellsColor")]
+        public CellsColor? CellsColor { get; set; }
 
         /// <summary>
-        /// Returns or sets the degree of transparency of the area as a value from 0.0 (opaque) through 1.0 (clear).
-        ///  
+        /// Returns or sets the degree of transparency of the area as a value from 0.0 (opaque) through 1.0
+        /// (clear).
         /// </summary>
-        public virtual double? Transparency { get; set; }
+        [JsonPropertyName("Transparency")]
+        public double? Transparency { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SolidFill {\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("  CellsColor: ").Append(this.CellsColor).Append("\n");
-            sb.Append("  Transparency: ").Append(this.Transparency).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

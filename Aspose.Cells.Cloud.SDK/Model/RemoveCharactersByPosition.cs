@@ -25,54 +25,36 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// RemoveCharactersByPosition.
+    /// Model RemoveCharactersByPosition.
     /// </summary>
     public class RemoveCharactersByPosition
     {
         /// <summary>
         /// Gets or sets TheFirstNCharacters.
         /// </summary>
-        public virtual int? TheFirstNCharacters { get; set; }
+        [JsonPropertyName("TheFirstNCharacters")]
+        public int? TheFirstNCharacters { get; set; }
 
         /// <summary>
         /// Gets or sets TheLastNCharacters.
         /// </summary>
-        public virtual int? TheLastNCharacters { get; set; }
+        [JsonPropertyName("TheLastNCharacters")]
+        public int? TheLastNCharacters { get; set; }
 
         /// <summary>
         /// Gets or sets AllCharactersBeforeText.
         /// </summary>
-        public virtual string AllCharactersBeforeText { get; set; }
+        [JsonPropertyName("AllCharactersBeforeText")]
+        public string? AllCharactersBeforeText { get; set; }
 
         /// <summary>
         /// Gets or sets AllCharactersAfterText.
         /// </summary>
-        public virtual string AllCharactersAfterText { get; set; }
+        [JsonPropertyName("AllCharactersAfterText")]
+        public string? AllCharactersAfterText { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class RemoveCharactersByPosition {\n");
-            sb.Append("  TheFirstNCharacters: ").Append(this.TheFirstNCharacters).Append("\n");
-            sb.Append("  TheLastNCharacters: ").Append(this.TheLastNCharacters).Append("\n");
-            sb.Append("  AllCharactersBeforeText: ").Append(this.AllCharactersBeforeText).Append("\n");
-            sb.Append("  AllCharactersAfterText: ").Append(this.AllCharactersAfterText).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

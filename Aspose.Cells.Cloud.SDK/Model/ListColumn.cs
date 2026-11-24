@@ -25,66 +25,42 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents a column in a Table.
-    ///            
     /// </summary>
     public class ListColumn
     {
         /// <summary>
         /// Gets and sets the name of the column.
-        ///  
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Gets the range of this list column.
-        ///  
         /// </summary>
-        public virtual Range Range { get; set; }
+        [JsonPropertyName("Range")]
+        public Range? Range { get; set; }
 
         /// <summary>
         /// Gets and sets the type of calculation in the Totals row of the list column.
-        ///  
         /// </summary>
-        public virtual string TotalsCalculation { get; set; }
+        [JsonPropertyName("TotalsCalculation")]
+        public string? TotalsCalculation { get; set; }
 
         /// <summary>
         /// Gets and sets the formula of the list column.
-        ///  
         /// </summary>
-        public virtual string Formula { get; set; }
+        [JsonPropertyName("Formula")]
+        public string? Formula { get; set; }
 
         /// <summary>
         /// Gets and sets the display labels of total row.
-        ///  
         /// </summary>
-        public virtual string TotalsRowLabel { get; set; }
+        [JsonPropertyName("TotalsRowLabel")]
+        public string? TotalsRowLabel { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ListColumn {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  Range: ").Append(this.Range).Append("\n");
-            sb.Append("  TotalsCalculation: ").Append(this.TotalsCalculation).Append("\n");
-            sb.Append("  Formula: ").Append(this.Formula).Append("\n");
-            sb.Append("  TotalsRowLabel: ").Append(this.TotalsRowLabel).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

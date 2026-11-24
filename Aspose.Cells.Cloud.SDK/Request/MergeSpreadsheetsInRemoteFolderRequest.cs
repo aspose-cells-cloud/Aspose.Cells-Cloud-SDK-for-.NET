@@ -25,164 +25,159 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.MergeSpreadsheetsInRemoteFolder" /> operation.
+    /// Request for the MergeSpreadsheetsInRemoteFolder operation: PUT
+    /// /v4.0/cells/merge/remote-spreadsheets.
     /// </summary>
-    public class MergeSpreadsheetsInRemoteFolderRequest : IRequestModel
+    public class MergeSpreadsheetsInRemoteFolderRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="MergeSpreadsheetsInRemoteFolderRequest"/> class.
-        /// </summary>
-        public MergeSpreadsheetsInRemoteFolderRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="MergeSpreadsheetsInRemoteFolderRequest"/> class.
-            /// </summary>
-            /// <param name="folder">The folder used to store the merged files.</param>
-            /// <param name="fileMatchExpression"></param>
-            /// <param name="outFormat">The out file format.</param>
-            /// <param name="mergeInOneSheet">Whether to combine all data into a single worksheet.</param>
-            /// <param name="storageName">(Optional) The name of the storage if using custom cloud storage. Use default storage if omitted.</param>
-            /// <param name="outPath">(Optional) The folder path where the workbook is stored. The default is null.</param>
-            /// <param name="outStorageName">Output file Storage Name.</param>
-            /// <param name="fontsLocation">Use Custom fonts.</param>
-            /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-            /// <param name="password">The password for opening spreadsheet file.</param>
-            public MergeSpreadsheetsInRemoteFolderRequest(string  folder, string  fileMatchExpression = null, string  outFormat = null, bool?  mergeInOneSheet = null, string  storageName = null, string  outPath = null, string  outStorageName = null, string  fontsLocation = null, string  region = null, string  password = null)
-            {
-                this.folder = folder;
-                this.fileMatchExpression = fileMatchExpression;
-                this.outFormat = outFormat;
-                this.mergeInOneSheet = mergeInOneSheet;
-                this.storageName = storageName;
-                this.outPath = outPath;
-                this.outStorageName = outStorageName;
-                this.fontsLocation = fontsLocation;
-                this.region = region;
-                this.password = password;
-            }
-        
         /// <summary>
         /// The folder used to store the merged files.
         /// </summary>
-        public string folder { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets fileMatchExpression.
-        /// </summary>
-        public string fileMatchExpression { get; set; }
-
+        public string Folder { get; set; }
 
         /// <summary>
-        /// The out file format.
+        /// Parameter fileMatchExpression.
         /// </summary>
-        public string outFormat { get; set; }
-
-
-        /// <summary>
-        /// Whether to combine all data into a single worksheet.
-        /// </summary>
-        public bool? mergeInOneSheet { get; set; }
-
-
-        /// <summary>
-        /// (Optional) The name of the storage if using custom cloud storage. Use default storage if omitted.
-        /// </summary>
-        public string storageName { get; set; }
-
-
-        /// <summary>
-        /// (Optional) The folder path where the workbook is stored. The default is null.
-        /// </summary>
-        public string outPath { get; set; }
-
-
-        /// <summary>
-        /// Output file Storage Name.
-        /// </summary>
-        public string outStorageName { get; set; }
-
+        public string? FileMatchExpression { get; set; }
 
         /// <summary>
         /// Use Custom fonts.
         /// </summary>
-        public string fontsLocation { get; set; }
-
+        public string? FontsLocation { get; set; }
 
         /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
+        /// Whether to combine all data into a single worksheet.
         /// </summary>
-        public string region { get; set; }
+        public bool? MergeInOneSheet { get; set; }
 
+        /// <summary>
+        /// The out file format.
+        /// </summary>
+        public string? OutFormat { get; set; }
+
+        /// <summary>
+        /// (Optional) The folder path where the workbook is stored. The default is null.
+        /// </summary>
+        public string? OutPath { get; set; }
+
+        /// <summary>
+        /// Output file Storage Name.
+        /// </summary>
+        public string? OutStorageName { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// (Optional) The name of the storage if using custom cloud storage. Use default storage if omitted.
+        /// </summary>
+        public string? StorageName { get; set; }
+
+        /// <summary>Creates a new <see cref="MergeSpreadsheetsInRemoteFolderRequest" /> with its required parameters.</summary>
+        public MergeSpreadsheetsInRemoteFolderRequest(string folder)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Folder = folder;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'folder' is set
-            if (string.IsNullOrEmpty (this.folder ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/merge/remote-spreadsheets";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
+            if (this.FileMatchExpression != null)
             {
-                throw new ApiException(400, "Missing required parameter 'folder' when calling MergeSpreadsheetsInRemoteFolder");
+                query.Add("fileMatchExpression", RequestFormatter.ToStringInvariant(this.FileMatchExpression));
             }
-
-            var path = baseUri + "/cells/merge/remote-spreadsheets";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.fileMatchExpression))  path = UrlHelper.AddQueryParameterToUrl(path, "fileMatchExpression", this.fileMatchExpression);
-            if (!string.IsNullOrEmpty(this.outFormat))  path = UrlHelper.AddQueryParameterToUrl(path, "outFormat", this.outFormat);
-            if(this.mergeInOneSheet != null)  path = UrlHelper.AddQueryParameterToUrl(path, "mergeInOneSheet", this.mergeInOneSheet);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if (!string.IsNullOrEmpty(this.fontsLocation))  path = UrlHelper.AddQueryParameterToUrl(path, "fontsLocation", this.fontsLocation);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+            if (this.OutFormat != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("outFormat", RequestFormatter.ToStringInvariant(this.OutFormat));
             }
+            if (this.MergeInOneSheet.HasValue)
+            {
+                query.Add("mergeInOneSheet", RequestFormatter.ToStringInvariant(this.MergeInOneSheet));
+            }
+            if (this.StorageName != null)
+            {
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
+            }
+            if (this.OutPath != null)
+            {
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
+            }
+            if (this.OutStorageName != null)
+            {
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
+            }
+            if (this.FontsLocation != null)
+            {
+                query.Add("fontsLocation", RequestFormatter.ToStringInvariant(this.FontsLocation));
+            }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            if (this.Password != null)
+            {
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

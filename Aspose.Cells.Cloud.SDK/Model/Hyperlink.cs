@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Encapsulates the object that represents a hyperlink.
@@ -42,49 +35,33 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents the address of a hyperlink.
         /// </summary>
-        public virtual string Address { get; set; }
+        [JsonPropertyName("Address")]
+        public string? Address { get; set; }
 
         /// <summary>
         /// Gets the range of hyperlink.
         /// </summary>
-        public virtual CellArea Area { get; set; }
+        [JsonPropertyName("Area")]
+        public CellArea? Area { get; set; }
 
         /// <summary>
         /// Returns or sets the ScreenTip text for the specified hyperlink.
         /// </summary>
-        public virtual string ScreenTip { get; set; }
+        [JsonPropertyName("ScreenTip")]
+        public string? ScreenTip { get; set; }
 
         /// <summary>
-        /// Represents the text to be displayed for the specified hyperlink. The default value is the address of the hyperlink.
+        /// Represents the text to be displayed for the specified hyperlink. The default value is the address of
+        /// the hyperlink.
         /// </summary>
-        public virtual string TextToDisplay { get; set; }
+        [JsonPropertyName("TextToDisplay")]
+        public string? TextToDisplay { get; set; }
 
         /// <summary>
         /// Gets the link type.
         /// </summary>
-        public virtual string LinkType { get; set; }
+        [JsonPropertyName("LinkType")]
+        public string? LinkType { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Hyperlink {\n");
-            sb.Append("  Address: ").Append(this.Address).Append("\n");
-            sb.Append("  Area: ").Append(this.Area).Append("\n");
-            sb.Append("  ScreenTip: ").Append(this.ScreenTip).Append("\n");
-            sb.Append("  TextToDisplay: ").Append(this.TextToDisplay).Append("\n");
-            sb.Append("  LinkType: ").Append(this.LinkType).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

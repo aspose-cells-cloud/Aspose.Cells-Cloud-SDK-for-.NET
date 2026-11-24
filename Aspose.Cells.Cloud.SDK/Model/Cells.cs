@@ -25,73 +25,52 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Encapsulates a collection of cell relevant objects, such as Aspose.Cells.Cell, Aspose.Cells.Row, ...etc.
+    /// Encapsulates a collection of cell relevant objects, such as Aspose.Cells.Cell, Aspose.Cells.Row,
+    /// ...etc.
     /// </summary>
     public class Cells : LinkElement
     {
         /// <summary>
         /// Maximum row index of cell which contains data or style.
         /// </summary>
-        public virtual int? MaxRow { get; set; }
+        [JsonPropertyName("MaxRow")]
+        public int? MaxRow { get; set; }
 
         /// <summary>
-        /// Maximum column index of those cells that have been instantiated in the collection(does not include the column
-        ///                         where style is defined for the whole column but no cell has been instantiated in it).
+        /// Maximum column index of those cells that have been instantiated in the collection(does not include
+        /// the column                         where style is defined for the whole column but no cell has been
+        /// instantiated in it).
         /// </summary>
-        public virtual int? MaxColumn { get; set; }
+        [JsonPropertyName("MaxColumn")]
+        public int? MaxColumn { get; set; }
 
         /// <summary>
         /// The class has a public property "CellCount" of type integer that can be read and modified.
         /// </summary>
-        public virtual int? CellCount { get; set; }
+        [JsonPropertyName("CellCount")]
+        public int? CellCount { get; set; }
 
         /// <summary>
         /// Gets the collection of  objects that represents the individual rows in this worksheet.
         /// </summary>
-        public virtual LinkElement Rows { get; set; }
+        [JsonPropertyName("Rows")]
+        public LinkElement? Rows { get; set; }
 
         /// <summary>
         /// Gets the collection of  objects that represents the individual columns in this worksheet.
         /// </summary>
-        public virtual LinkElement Columns { get; set; }
+        [JsonPropertyName("Columns")]
+        public LinkElement? Columns { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets CellList.
         /// </summary>
-        public virtual IList<LinkElement> CellList { get; set; }
+        [JsonPropertyName("CellList")]
+        public List<LinkElement>? CellList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Cells {\n");
-            sb.Append("  MaxRow: ").Append(this.MaxRow).Append("\n");
-            sb.Append("  MaxColumn: ").Append(this.MaxColumn).Append("\n");
-            sb.Append("  CellCount: ").Append(this.CellCount).Append("\n");
-            sb.Append("  Rows: ").Append(this.Rows).Append("\n");
-            sb.Append("  Columns: ").Append(this.Columns).Append("\n");
-            sb.Append("  CellList: ").Append(this.CellList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

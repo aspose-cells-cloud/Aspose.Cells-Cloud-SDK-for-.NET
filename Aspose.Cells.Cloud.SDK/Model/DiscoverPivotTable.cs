@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents a pivot table, which is a pivot table created based on data analysis of a table.
@@ -42,55 +36,44 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents pivot table name.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Represents pivot table title.
         /// </summary>
-        public virtual string Title { get; set; }
+        [JsonPropertyName("Title")]
+        public string? Title { get; set; }
 
         /// <summary>
         /// Represents pivot table data range.
         /// </summary>
-        public virtual string DataRange { get; set; }
+        [JsonPropertyName("DataRange")]
+        public string? DataRange { get; set; }
 
         /// <summary>
         /// Represents row fields in a PivotTable report.
         /// </summary>
-        public virtual List<int?> PivotFieldRows { get; set; }
+        [JsonPropertyName("PivotFieldRows")]
+        public List<int>? PivotFieldRows { get; set; }
 
         /// <summary>
         /// Represents column fields in a PivotTable report.
         /// </summary>
-        public virtual List<int?> PivotFieldColumns { get; set; }
+        [JsonPropertyName("PivotFieldColumns")]
+        public List<int>? PivotFieldColumns { get; set; }
 
         /// <summary>
         /// Represents data fields in a PivotTable report.
         /// </summary>
-        public virtual List<int?> PivotFieldData { get; set; }
+        [JsonPropertyName("PivotFieldData")]
+        public List<int>? PivotFieldData { get; set; }
 
         /// <summary>
         /// Represents pivot table thumbnail. Base64String
         /// </summary>
-        public virtual string Thumbnail { get; set; }
+        [JsonPropertyName("Thumbnail")]
+        public string? Thumbnail { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DiscoverPivotTable {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  Title: ").Append(this.Title).Append("\n");
-            sb.Append("  DataRange: ").Append(this.DataRange).Append("\n");
-            sb.Append("  PivotFieldRows: ").Append(this.PivotFieldRows).Append("\n");
-            sb.Append("  PivotFieldColumns: ").Append(this.PivotFieldColumns).Append("\n");
-            sb.Append("  PivotFieldData: ").Append(this.PivotFieldData).Append("\n");
-            sb.Append("  Thumbnail: ").Append(this.Thumbnail).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

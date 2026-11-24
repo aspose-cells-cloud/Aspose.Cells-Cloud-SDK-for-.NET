@@ -25,155 +25,125 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostUnhideWorksheetRows" /> operation.
+    /// Request for the PostUnhideWorksheetRows operation: POST
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/cells/rows/unhide.
     /// </summary>
-    public class PostUnhideWorksheetRowsRequest : IRequestModel
+    public class PostUnhideWorksheetRowsRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostUnhideWorksheetRowsRequest"/> class.
-        /// </summary>
-        public PostUnhideWorksheetRowsRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostUnhideWorksheetRowsRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="startrow">The begin row index to be operated.</param>
-            /// <param name="totalRows">Number of rows to be operated.</param>
-            /// <param name="height">The new row height.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PostUnhideWorksheetRowsRequest(string  name, string  sheetName, int?  startrow, int?  totalRows, double?  height = null, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.startrow = startrow;
-                this.totalRows = totalRows;
-                this.height = height;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The worksheet name.
         /// </summary>
-        public string sheetName { get; set; }
-
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The begin row index to be operated.
         /// </summary>
-        public int? startrow { get; set; }
-
+        public int Startrow { get; set; }
 
         /// <summary>
         /// Number of rows to be operated.
         /// </summary>
-        public int? totalRows { get; set; }
-
-
-        /// <summary>
-        /// The new row height.
-        /// </summary>
-        public double? height { get; set; }
-
+        public int TotalRows { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// The new row height.
+        /// </summary>
+        public double? Height { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostUnhideWorksheetRowsRequest" /> with its required parameters.</summary>
+        public PostUnhideWorksheetRowsRequest(string name, string sheetName, int startrow, int totalRows)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.SheetName = sheetName;
+            this.Startrow = startrow;
+            this.TotalRows = totalRows;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/cells/rows/unhide";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("startrow", RequestFormatter.ToStringInvariant(this.Startrow));
+            query.Add("totalRows", RequestFormatter.ToStringInvariant(this.TotalRows));
+            if (this.Height.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostUnhideWorksheetRows");
+                query.Add("height", RequestFormatter.ToStringInvariant(this.Height));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PostUnhideWorksheetRows");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'startrow' is set
-            if ( this.startrow == null)
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'startrow' when calling PostUnhideWorksheetRows");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'totalRows' is set
-            if ( this.totalRows == null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'totalRows' when calling PostUnhideWorksheetRows");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/cells/rows/unhide";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "startrow", this.startrow);
-            path = UrlHelper.AddQueryParameterToUrl(path, "totalRows", this.totalRows);
-            if(this.height != null)  path = UrlHelper.AddQueryParameterToUrl(path, "height", this.height);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

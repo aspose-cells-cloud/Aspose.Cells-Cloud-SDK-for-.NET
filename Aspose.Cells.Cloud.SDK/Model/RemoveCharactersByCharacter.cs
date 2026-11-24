@@ -25,49 +25,32 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class summary: The features include fast and reliable performance, high-quality camera with portrait mode, long-lasting battery life, and a durable water-resistant design.
-    ///             
+    /// Class summary: The features include fast and reliable performance, high-quality camera with portrait
+    /// mode, long-lasting battery life, and a durable water-resistant design.
     /// </summary>
     public class RemoveCharactersByCharacter
     {
         /// <summary>
         /// Property: "RemoveTextMethod" is serialized using a string representation of the enum value.
         /// </summary>
-        public virtual string RemoveTextMethod { get; set; }
+        [JsonPropertyName("RemoveTextMethod")]
+        public string? RemoveTextMethod { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets RemoveCharacters.
         /// </summary>
-        public virtual IList<string> RemoveCharacters { get; set; }
+        [JsonPropertyName("RemoveCharacters")]
+        public List<string>? RemoveCharacters { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets RemoveCharacterSetsType.
         /// </summary>
-        public virtual string RemoveCharacterSetsType { get; set; }
+        [JsonPropertyName("RemoveCharacterSetsType")]
+        public string? RemoveCharacterSetsType { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class RemoveCharactersByCharacter {\n");
-            sb.Append("  RemoveTextMethod: ").Append(this.RemoveTextMethod).Append("\n");
-            sb.Append("  RemoveCharacters: ").Append(this.RemoveCharacters).Append("\n");
-            sb.Append("  RemoveCharacterSetsType: ").Append(this.RemoveCharacterSetsType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

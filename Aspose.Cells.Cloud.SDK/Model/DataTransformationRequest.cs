@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Data Transformation Request
@@ -42,49 +36,38 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Indicates the source of the mount data.
         /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
         /// <summary>
         /// Indicates the source of the mount data.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// Indicates load data.
         /// </summary>
-        public virtual LoadData LoadData { get; set; }
+        [JsonPropertyName("LoadData")]
+        public LoadData? LoadData { get; set; }
 
         /// <summary>
-        /// Indicates applied step list. 
+        /// Indicates applied step list.
         /// </summary>
-        public virtual IList<AppliedStep> AppliedSteps { get; set; }
+        [JsonPropertyName("AppliedSteps")]
+        public List<AppliedStep>? AppliedSteps { get; set; }
 
         /// <summary>
         /// This class has a property named "Region" of type string with both a getter and a setter.
         /// </summary>
-        public virtual string Region { get; set; }
+        [JsonPropertyName("Region")]
+        public string? Region { get; set; }
 
         /// <summary>
-        /// Indicates output format 
+        /// Indicates output format
         /// </summary>
-        public virtual string OutFormat { get; set; }
+        [JsonPropertyName("OutFormat")]
+        public string? OutFormat { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataTransformationRequest {\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  LoadData: ").Append(this.LoadData).Append("\n");
-            sb.Append("  AppliedSteps: ").Append(this.AppliedSteps).Append("\n");
-            sb.Append("  Region: ").Append(this.Region).Append("\n");
-            sb.Append("  OutFormat: ").Append(this.OutFormat).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

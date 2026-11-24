@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents data cleansing.
@@ -40,33 +34,23 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class DataCleansing
     {
         /// <summary>
-        /// A property named "Ranges" of type IList Range with a default value of an empty List of Range objects.
+        /// A property named "Ranges" of type IList Range with a default value of an empty List of Range
+        /// objects.
         /// </summary>
-        public virtual IList<Range> Ranges { get; set; }
+        [JsonPropertyName("Ranges")]
+        public List<Range>? Ranges { get; set; }
 
         /// <summary>
         /// Represents whether the data needs to be populated.
         /// </summary>
-        public virtual bool? NeedFillData { get; set; }
+        [JsonPropertyName("NeedFillData")]
+        public bool? NeedFillData { get; set; }
 
         /// <summary>
         /// Represents data fill.
         /// </summary>
-        public virtual DataFill DataFill { get; set; }
+        [JsonPropertyName("DataFill")]
+        public DataFill? DataFill { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataCleansing {\n");
-            sb.Append("  Ranges: ").Append(this.Ranges).Append("\n");
-            sb.Append("  NeedFillData: ").Append(this.NeedFillData).Append("\n");
-            sb.Append("  DataFill: ").Append(this.DataFill).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

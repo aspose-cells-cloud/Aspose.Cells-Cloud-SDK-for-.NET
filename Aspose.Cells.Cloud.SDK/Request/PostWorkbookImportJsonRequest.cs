@@ -25,162 +25,147 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
+    using Aspose.Cells.Cloud.SDK.Model;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostWorkbookImportJson" /> operation.
+    /// Request for the PostWorkbookImportJson operation: POST /v3.0/cells/{name}/importjson.
     /// </summary>
-    public class PostWorkbookImportJsonRequest : IRequestModel
+    public class PostWorkbookImportJsonRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostWorkbookImportJsonRequest"/> class.
-        /// </summary>
-        public PostWorkbookImportJsonRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostWorkbookImportJsonRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="importJsonRequest">Import Json request.</param>
-            /// <param name="password">The password needed to open an Excel file.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            /// <param name="outPath">Path to save the result. If it's a single file, the `outPath` should encompass both the filename and extension. In the case of multiple files, the `outPath` should only include the folder.</param>
-            /// <param name="outStorageName">The storage name where the output file is situated.</param>
-            /// <param name="checkExcelRestriction">Whether check restriction of excel file when user modify cells related objects.</param>
-            /// <param name="region">The regional settings for workbook.</param>
-            public PostWorkbookImportJsonRequest(string  name, ImportJsonRequest  importJsonRequest, string  password = null, string  folder = null, string  storageName = null, string  outPath = null, string  outStorageName = null, bool?  checkExcelRestriction = null, string  region = null)
-            {
-                this.name = name;
-                this.importJsonRequest = importJsonRequest;
-                this.password = password;
-                this.folder = folder;
-                this.storageName = storageName;
-                this.outPath = outPath;
-                this.outStorageName = outStorageName;
-                this.checkExcelRestriction = checkExcelRestriction;
-                this.region = region;
-            }
-        
-        /// <summary>
-        /// The file name.
-        /// </summary>
-        public string name { get; set; }
-
-
         /// <summary>
         /// Import Json request.
         /// </summary>
-        public ImportJsonRequest importJsonRequest { get; set; }
-
-
-        /// <summary>
-        /// The password needed to open an Excel file.
-        /// </summary>
-        public string password { get; set; }
-
+        public ImportJsonRequest ImportJsonRequest { get; set; }
 
         /// <summary>
-        /// The folder where the file is situated.
+        /// The file name.
         /// </summary>
-        public string folder { get; set; }
-
-
-        /// <summary>
-        /// The storage name where the file is situated.
-        /// </summary>
-        public string storageName { get; set; }
-
-
-        /// <summary>
-        /// Path to save the result. If it's a single file, the `outPath` should encompass both the filename and extension. In the case of multiple files, the `outPath` should only include the folder.
-        /// </summary>
-        public string outPath { get; set; }
-
-
-        /// <summary>
-        /// The storage name where the output file is situated.
-        /// </summary>
-        public string outStorageName { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// Whether check restriction of excel file when user modify cells related objects.
         /// </summary>
-        public bool? checkExcelRestriction { get; set; }
+        public bool? CheckExcelRestriction { get; set; }
 
+        /// <summary>
+        /// The folder where the file is situated.
+        /// </summary>
+        public string? Folder { get; set; }
+
+        /// <summary>
+        /// Path to save the result. If it's a single file, the `outPath` should encompass both the filename and
+        /// extension. In the case of multiple files, the `outPath` should only include the folder.
+        /// </summary>
+        public string? OutPath { get; set; }
+
+        /// <summary>
+        /// The storage name where the output file is situated.
+        /// </summary>
+        public string? OutStorageName { get; set; }
+
+        /// <summary>
+        /// The password needed to open an Excel file.
+        /// </summary>
+        public string? Password { get; set; }
 
         /// <summary>
         /// The regional settings for workbook.
         /// </summary>
-        public string region { get; set; }
-        
+        public string? Region { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// The storage name where the file is situated.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? StorageName { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostWorkbookImportJsonRequest" /> with its required parameters.</summary>
+        public PostWorkbookImportJsonRequest(ImportJsonRequest importJsonRequest, string name)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.ImportJsonRequest = importJsonRequest;
+            this.Name = name;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/importjson";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.Password != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostWorkbookImportJson");
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
-
-            // verify the required parameter 'importJsonRequest' is set
-            if ( this.importJsonRequest == null)
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'importJsonRequest' when calling PostWorkbookImportJson");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            var path = baseUri + "/cells/{name}/importjson";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if(this.checkExcelRestriction != null)  path = UrlHelper.AddQueryParameterToUrl(path, "checkExcelRestriction", this.checkExcelRestriction);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (this.extendQueryParameterMap != null)
+            if (this.StorageName != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
+            if (this.OutPath != null)
+            {
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
+            }
+            if (this.OutStorageName != null)
+            {
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
+            }
+            if (this.CheckExcelRestriction.HasValue)
+            {
+                query.Add("checkExcelRestriction", RequestFormatter.ToStringInvariant(this.CheckExcelRestriction));
+            }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
-            localVarPostBody = ( this.importJsonRequest != null ? JsonConvert.SerializeObject(this.importJsonRequest) : null);
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return this.ImportJsonRequest;
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

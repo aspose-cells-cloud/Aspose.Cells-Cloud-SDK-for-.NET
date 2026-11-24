@@ -25,52 +25,30 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents the dynamic filter.
-    ///            
     /// </summary>
     public class DynamicFilter
     {
         /// <summary>
         /// Gets and sets the dynamic filter type.
-        ///  
         /// </summary>
-        public virtual string DynamicFilterType { get; set; }
+        [JsonPropertyName("DynamicFilterType")]
+        public string? DynamicFilterType { get; set; }
 
         /// <summary>
         /// Gets and sets the dynamic filter max value.
-        ///  
         /// </summary>
-        public virtual Object MaxValue { get; set; }
+        [JsonPropertyName("MaxValue")]
+        public object? MaxValue { get; set; }
 
         /// <summary>
         /// Gets and sets the dynamic filter value.
-        ///  
         /// </summary>
-        public virtual Object Value { get; set; }
+        [JsonPropertyName("Value")]
+        public object? Value { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DynamicFilter {\n");
-            sb.Append("  DynamicFilterType: ").Append(this.DynamicFilterType).Append("\n");
-            sb.Append("  MaxValue: ").Append(this.MaxValue).Append("\n");
-            sb.Append("  Value: ").Append(this.Value).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

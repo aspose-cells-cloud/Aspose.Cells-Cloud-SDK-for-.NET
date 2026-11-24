@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents that the data column is populated with the specified value.
@@ -42,25 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents specified column index.
         /// </summary>
-        public virtual int? ColumnIndex { get; set; }
+        [JsonPropertyName("ColumnIndex")]
+        public int? ColumnIndex { get; set; }
 
         /// <summary>
         /// Represents specified data fill value.
         /// </summary>
-        public virtual DataFillValue DataFillValue { get; set; }
+        [JsonPropertyName("DataFillValue")]
+        public DataFillValue? DataFillValue { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataColumnFillValue {\n");
-            sb.Append("  ColumnIndex: ").Append(this.ColumnIndex).Append("\n");
-            sb.Append("  DataFillValue: ").Append(this.DataFillValue).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

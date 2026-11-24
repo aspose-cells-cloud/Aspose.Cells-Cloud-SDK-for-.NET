@@ -25,146 +25,116 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostWorksheetTextReplace" /> operation.
+    /// Request for the PostWorksheetTextReplace operation: POST
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/replaceText.
     /// </summary>
-    public class PostWorksheetTextReplaceRequest : IRequestModel
+    public class PostWorksheetTextReplaceRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostWorksheetTextReplaceRequest"/> class.
-        /// </summary>
-        public PostWorksheetTextReplaceRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostWorksheetTextReplaceRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">Worksheet name.</param>
-            /// <param name="oldValue">The old text to replace.</param>
-            /// <param name="newValue">The new text to replace by.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PostWorksheetTextReplaceRequest(string  name, string  sheetName, string  oldValue, string  newValue, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.oldValue = oldValue;
-                this.newValue = newValue;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// Worksheet name.
-        /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// The old text to replace.
-        /// </summary>
-        public string oldValue { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The new text to replace by.
         /// </summary>
-        public string newValue { get; set; }
+        public string NewValue { get; set; }
 
+        /// <summary>
+        /// The old text to replace.
+        /// </summary>
+        public string OldValue { get; set; }
+
+        /// <summary>
+        /// Worksheet name.
+        /// </summary>
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostWorksheetTextReplaceRequest" /> with its required parameters.</summary>
+        public PostWorksheetTextReplaceRequest(string name, string newValue, string oldValue, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.NewValue = newValue;
+            this.OldValue = oldValue;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/replaceText";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("oldValue", RequestFormatter.ToStringInvariant(this.OldValue));
+            query.Add("newValue", RequestFormatter.ToStringInvariant(this.NewValue));
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostWorksheetTextReplace");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PostWorksheetTextReplace");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'oldValue' is set
-            if (string.IsNullOrEmpty (this.oldValue ))
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'oldValue' when calling PostWorksheetTextReplace");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            // verify the required parameter 'newValue' is set
-            if (string.IsNullOrEmpty (this.newValue ))
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                throw new ApiException(400, "Missing required parameter 'newValue' when calling PostWorksheetTextReplace");
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/replaceText";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "oldValue", this.oldValue);
-            path = UrlHelper.AddQueryParameterToUrl(path, "newValue", this.newValue);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
-            {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
-
-
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

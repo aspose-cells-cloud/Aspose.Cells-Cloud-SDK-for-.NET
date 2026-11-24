@@ -25,60 +25,42 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// RenderingFont.
+    /// Model RenderingFont.
     /// </summary>
     public class RenderingFont
     {
         /// <summary>
         /// Gets or sets Name.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Gets or sets Size.
         /// </summary>
-        public virtual double? Size { get; set; }
+        [JsonPropertyName("Size")]
+        public double? Size { get; set; }
 
         /// <summary>
         /// Gets or sets Bold.
         /// </summary>
-        public virtual bool? Bold { get; set; }
+        [JsonPropertyName("Bold")]
+        public bool? Bold { get; set; }
 
         /// <summary>
         /// Gets or sets Italic.
         /// </summary>
-        public virtual bool? Italic { get; set; }
+        [JsonPropertyName("Italic")]
+        public bool? Italic { get; set; }
 
         /// <summary>
         /// Gets or sets Color.
         /// </summary>
-        public virtual Color Color { get; set; }
+        [JsonPropertyName("Color")]
+        public Color? Color { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class RenderingFont {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  Size: ").Append(this.Size).Append("\n");
-            sb.Append("  Bold: ").Append(this.Bold).Append("\n");
-            sb.Append("  Italic: ").Append(this.Italic).Append("\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

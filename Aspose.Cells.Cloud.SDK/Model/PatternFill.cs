@@ -25,80 +25,54 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Encapsulates the object that represents pattern fill format
-    ///            
     /// </summary>
     public class PatternFill
     {
         /// <summary>
         /// Gets or sets the fill pattern type
-        ///  
         /// </summary>
-        public virtual string Pattern { get; set; }
+        [JsonPropertyName("Pattern")]
+        public string? Pattern { get; set; }
 
         /// <summary>
         /// Gets and sets the foreground  object.
-        ///  
         /// </summary>
-        public virtual CellsColor BackgroundCellsColor { get; set; }
+        [JsonPropertyName("BackgroundCellsColor")]
+        public CellsColor? BackgroundCellsColor { get; set; }
 
         /// <summary>
         /// Gets and sets the foreground  object.
-        ///  
         /// </summary>
-        public virtual CellsColor ForegroundCellsColor { get; set; }
+        [JsonPropertyName("ForegroundCellsColor")]
+        public CellsColor? ForegroundCellsColor { get; set; }
 
         /// <summary>
         /// Gets or sets the foreground .
-        ///  
         /// </summary>
-        public virtual Color ForegroundColor { get; set; }
+        [JsonPropertyName("ForegroundColor")]
+        public Color? ForegroundColor { get; set; }
 
         /// <summary>
         /// Gets or sets the background  of the .
-        ///  
         /// </summary>
-        public virtual Color BackgroundColor { get; set; }
+        [JsonPropertyName("BackgroundColor")]
+        public Color? BackgroundColor { get; set; }
 
         /// <summary>
         /// Gets or sets the transparency of background color.
-        ///  
         /// </summary>
-        public virtual double? BackTransparency { get; set; }
+        [JsonPropertyName("BackTransparency")]
+        public double? BackTransparency { get; set; }
 
         /// <summary>
         /// Gets or sets the transparency of foreground color.
-        ///  
         /// </summary>
-        public virtual double? ForeTransparency { get; set; }
+        [JsonPropertyName("ForeTransparency")]
+        public double? ForeTransparency { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PatternFill {\n");
-            sb.Append("  Pattern: ").Append(this.Pattern).Append("\n");
-            sb.Append("  BackgroundCellsColor: ").Append(this.BackgroundCellsColor).Append("\n");
-            sb.Append("  ForegroundCellsColor: ").Append(this.ForegroundCellsColor).Append("\n");
-            sb.Append("  ForegroundColor: ").Append(this.ForegroundColor).Append("\n");
-            sb.Append("  BackgroundColor: ").Append(this.BackgroundColor).Append("\n");
-            sb.Append("  BackTransparency: ").Append(this.BackTransparency).Append("\n");
-            sb.Append("  ForeTransparency: ").Append(this.ForeTransparency).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

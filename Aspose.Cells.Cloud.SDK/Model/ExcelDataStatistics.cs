@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents Excel data statistics.
@@ -42,19 +36,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents worksheet data statistics list.
         /// </summary>
-        public virtual IList<WorksheetDataStatistics> WorksheetDataStatistics { get; set; }
+        [JsonPropertyName("WorksheetDataStatistics")]
+        public List<WorksheetDataStatistics>? WorksheetDataStatistics { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ExcelDataStatistics {\n");
-            sb.Append("  WorksheetDataStatistics: ").Append(this.WorksheetDataStatistics).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

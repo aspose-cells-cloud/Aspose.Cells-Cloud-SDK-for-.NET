@@ -25,161 +25,123 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostWorksheetListObjectInsertSlicer" /> operation.
+    /// Request for the PostWorksheetListObjectInsertSlicer operation: POST
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/listobjects/{listObjectIndex}/InsertSlicer.
     /// </summary>
-    public class PostWorksheetListObjectInsertSlicerRequest : IRequestModel
+    public class PostWorksheetListObjectInsertSlicerRequest : IRequestOption
     {
+        /// <summary>
+        /// The index of ListColumn in ListObject.ListColumns
+        /// </summary>
+        public int ColumnIndex { get; set; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="PostWorksheetListObjectInsertSlicerRequest"/> class.
+        /// The cell in the upper-left corner of the Slicer range.
         /// </summary>
-        public PostWorksheetListObjectInsertSlicerRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostWorksheetListObjectInsertSlicerRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="listObjectIndex">List object index.</param>
-            /// <param name="columnIndex">The index of ListColumn in ListObject.ListColumns </param>
-            /// <param name="destCellName">The cell in the upper-left corner of the Slicer range. </param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PostWorksheetListObjectInsertSlicerRequest(string  name, string  sheetName, int?  listObjectIndex, int?  columnIndex, string  destCellName, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.listObjectIndex = listObjectIndex;
-                this.columnIndex = columnIndex;
-                this.destCellName = destCellName;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
-        /// <summary>
-        /// The file name.
-        /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// The worksheet name.
-        /// </summary>
-        public string sheetName { get; set; }
-
+        public string DestCellName { get; set; }
 
         /// <summary>
         /// List object index.
         /// </summary>
-        public int? listObjectIndex { get; set; }
-
-
-        /// <summary>
-        /// The index of ListColumn in ListObject.ListColumns 
-        /// </summary>
-        public int? columnIndex { get; set; }
-
+        public int ListObjectIndex { get; set; }
 
         /// <summary>
-        /// The cell in the upper-left corner of the Slicer range. 
+        /// The file name.
         /// </summary>
-        public string destCellName { get; set; }
+        public string Name { get; set; }
 
+        /// <summary>
+        /// The worksheet name.
+        /// </summary>
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostWorksheetListObjectInsertSlicerRequest" /> with its required parameters.</summary>
+        public PostWorksheetListObjectInsertSlicerRequest(int columnIndex, string destCellName, int listObjectIndex, string name, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.ColumnIndex = columnIndex;
+            this.DestCellName = destCellName;
+            this.ListObjectIndex = listObjectIndex;
+            this.Name = name;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/listobjects/{listObjectIndex}/InsertSlicer";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            path = path.Replace("{listObjectIndex}", RequestFormatter.ToPathSegment(this.ListObjectIndex));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("columnIndex", RequestFormatter.ToStringInvariant(this.ColumnIndex));
+            query.Add("destCellName", RequestFormatter.ToStringInvariant(this.DestCellName));
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostWorksheetListObjectInsertSlicer");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PostWorksheetListObjectInsertSlicer");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'listObjectIndex' is set
-            if ( this.listObjectIndex == null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'listObjectIndex' when calling PostWorksheetListObjectInsertSlicer");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            // verify the required parameter 'columnIndex' is set
-            if ( this.columnIndex == null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                throw new ApiException(400, "Missing required parameter 'columnIndex' when calling PostWorksheetListObjectInsertSlicer");
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            // verify the required parameter 'destCellName' is set
-            if (string.IsNullOrEmpty (this.destCellName ))
-            {
-                throw new ApiException(400, "Missing required parameter 'destCellName' when calling PostWorksheetListObjectInsertSlicer");
-            }
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/listobjects/{listObjectIndex}/InsertSlicer";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddPathParameter(path, "listObjectIndex", this.listObjectIndex);
-            path = UrlHelper.AddQueryParameterToUrl(path, "columnIndex", this.columnIndex);
-            path = UrlHelper.AddQueryParameterToUrl(path, "destCellName", this.destCellName);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
-            {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
-
-
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

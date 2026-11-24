@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates text water marker request.
@@ -42,49 +35,38 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// A property named Text of type string that can be accessed and modified.
         /// </summary>
-        public virtual string Text { get; set; }
+        [JsonPropertyName("Text")]
+        public string? Text { get; set; }
 
         /// <summary>
         /// Indicates font name.
         /// </summary>
-        public virtual string FontName { get; set; }
+        [JsonPropertyName("FontName")]
+        public string? FontName { get; set; }
 
         /// <summary>
         /// Indicates font size.
         /// </summary>
-        public virtual int? FontSize { get; set; }
+        [JsonPropertyName("FontSize")]
+        public int? FontSize { get; set; }
 
         /// <summary>
         /// Indicates image height.
         /// </summary>
-        public virtual int? Height { get; set; }
+        [JsonPropertyName("Height")]
+        public int? Height { get; set; }
 
         /// <summary>
         /// Indicates image width.
         /// </summary>
-        public virtual int? Width { get; set; }
+        [JsonPropertyName("Width")]
+        public int? Width { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets ImageAdaptOption.
         /// </summary>
-        public virtual string ImageAdaptOption { get; set; }
+        [JsonPropertyName("ImageAdaptOption")]
+        public string? ImageAdaptOption { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class TextWaterMarkerRequest {\n");
-            sb.Append("  Text: ").Append(this.Text).Append("\n");
-            sb.Append("  FontName: ").Append(this.FontName).Append("\n");
-            sb.Append("  FontSize: ").Append(this.FontSize).Append("\n");
-            sb.Append("  Height: ").Append(this.Height).Append("\n");
-            sb.Append("  Width: ").Append(this.Width).Append("\n");
-            sb.Append("  ImageAdaptOption: ").Append(this.ImageAdaptOption).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

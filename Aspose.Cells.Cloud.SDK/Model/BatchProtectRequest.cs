@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates batch protect file request
@@ -41,57 +34,44 @@ namespace Aspose.Cells.Cloud.SDK.Model
     {
         /// <summary>
         /// The directory stores files that need to format conversion.
-        ///             
         /// </summary>
-        public virtual string SourceFolder { get; set; }
+        [JsonPropertyName("SourceFolder")]
+        public string? SourceFolder { get; set; }
 
         /// <summary>
         /// Aspose Cloud storage name
         /// </summary>
-        public virtual string SourceStorage { get; set; }
+        [JsonPropertyName("SourceStorage")]
+        public string? SourceStorage { get; set; }
 
         /// <summary>
         /// Indicates the match condition that needs to be processed for the file name.
         /// </summary>
-        public virtual MatchConditionRequest MatchCondition { get; set; }
+        [JsonPropertyName("MatchCondition")]
+        public MatchConditionRequest? MatchCondition { get; set; }
 
         /// <summary>
         /// This property defines the protection type of an object.
         /// </summary>
-        public virtual string ProtectionType { get; set; }
+        [JsonPropertyName("ProtectionType")]
+        public string? ProtectionType { get; set; }
 
         /// <summary>
-        ///             
         /// </summary>
-        public virtual string Password { get; set; }
+        [JsonPropertyName("Password")]
+        public string? Password { get; set; }
 
         /// <summary>
         /// The directory that stores files whose format conversion was successful.
         /// </summary>
-        public virtual string OutFolder { get; set; }
+        [JsonPropertyName("OutFolder")]
+        public string? OutFolder { get; set; }
 
         /// <summary>
         /// Aspose Cloud storage name.
         /// </summary>
-        public virtual string OutStorage { get; set; }
+        [JsonPropertyName("OutStorage")]
+        public string? OutStorage { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class BatchProtectRequest {\n");
-            sb.Append("  SourceFolder: ").Append(this.SourceFolder).Append("\n");
-            sb.Append("  SourceStorage: ").Append(this.SourceStorage).Append("\n");
-            sb.Append("  MatchCondition: ").Append(this.MatchCondition).Append("\n");
-            sb.Append("  ProtectionType: ").Append(this.ProtectionType).Append("\n");
-            sb.Append("  Password: ").Append(this.Password).Append("\n");
-            sb.Append("  OutFolder: ").Append(this.OutFolder).Append("\n");
-            sb.Append("  OutStorage: ").Append(this.OutStorage).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

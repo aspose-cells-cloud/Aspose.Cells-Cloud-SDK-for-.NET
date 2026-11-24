@@ -25,58 +25,37 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Represents user's custom calculation engine to extend the default calculation engine of Aspose.Cells.
-    ///  
+    /// Represents user's custom calculation engine to extend the default calculation engine of
+    /// Aspose.Cells.
     /// </summary>
     public class AbstractCalculationEngine
     {
         /// <summary>
-        /// Indicates whether this engine needs the literal text of parameter while doing calculation. Default value is false.
-        ///  
+        /// Indicates whether this engine needs the literal text of parameter while doing calculation. Default
+        /// value is false.
         /// </summary>
-        public virtual bool? IsParamLiteralRequired { get; set; }
+        [JsonPropertyName("IsParamLiteralRequired")]
+        public bool? IsParamLiteralRequired { get; set; }
 
         /// <summary>
-        /// Indicates whether this engine needs the parameter to be calculated in array mode. Default value is false.
-        ///             If  is required when calculating custom
-        ///             functions, this property needs to be set as true.
-        ///  
+        /// Indicates whether this engine needs the parameter to be calculated in array mode. Default value is
+        /// false.             If  is required when calculating custom             functions, this property
+        /// needs to be set as true.
         /// </summary>
-        public virtual bool? IsParamArrayModeRequired { get; set; }
+        [JsonPropertyName("IsParamArrayModeRequired")]
+        public bool? IsParamArrayModeRequired { get; set; }
 
         /// <summary>
-        /// Whether built-in functions that have been supported by the built-in engine
-        ///             should be checked and processed by this implementation.
-        ///             Default is false.
-        ///             If user needs to change the calculation logic of some built-in functions, this property should be set as true.
-        ///             Otherwise please leave this property as false for performance consideration.
-        ///  
+        /// Whether built-in functions that have been supported by the built-in engine             should be
+        /// checked and processed by this implementation.             Default is false.             If user
+        /// needs to change the calculation logic of some built-in functions, this property should be set as
+        /// true.             Otherwise please leave this property as false for performance consideration.
         /// </summary>
-        public virtual bool? ProcessBuiltInFunctions { get; set; }
+        [JsonPropertyName("ProcessBuiltInFunctions")]
+        public bool? ProcessBuiltInFunctions { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AbstractCalculationEngine {\n");
-            sb.Append("  IsParamLiteralRequired: ").Append(this.IsParamLiteralRequired).Append("\n");
-            sb.Append("  IsParamArrayModeRequired: ").Append(this.IsParamArrayModeRequired).Append("\n");
-            sb.Append("  ProcessBuiltInFunctions: ").Append(this.ProcessBuiltInFunctions).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

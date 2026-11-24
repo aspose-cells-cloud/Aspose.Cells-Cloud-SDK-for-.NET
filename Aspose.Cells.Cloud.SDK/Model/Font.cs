@@ -25,101 +25,72 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Encapsulates the font object used in a spreadsheet.
-    ///            
     /// </summary>
     public class Font
     {
         /// <summary>
         /// Gets or sets the  of the font.
-        ///  
         /// </summary>
-        public virtual Color Color { get; set; }
+        [JsonPropertyName("Color")]
+        public Color? Color { get; set; }
 
         /// <summary>
         /// Gets and sets the double size of the font.
-        ///  
         /// </summary>
-        public virtual double? DoubleSize { get; set; }
+        [JsonPropertyName("DoubleSize")]
+        public double? DoubleSize { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the font is bold.
-        ///  
         /// </summary>
-        public virtual bool? IsBold { get; set; }
+        [JsonPropertyName("IsBold")]
+        public bool? IsBold { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the font is italic.
-        ///  
         /// </summary>
-        public virtual bool? IsItalic { get; set; }
+        [JsonPropertyName("IsItalic")]
+        public bool? IsItalic { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the font is single strikeout.
-        ///  
         /// </summary>
-        public virtual bool? IsStrikeout { get; set; }
+        [JsonPropertyName("IsStrikeout")]
+        public bool? IsStrikeout { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the font is subscript.
-        ///  
         /// </summary>
-        public virtual bool? IsSubscript { get; set; }
+        [JsonPropertyName("IsSubscript")]
+        public bool? IsSubscript { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the font is super script.
-        ///  
         /// </summary>
-        public virtual bool? IsSuperscript { get; set; }
+        [JsonPropertyName("IsSuperscript")]
+        public bool? IsSuperscript { get; set; }
 
         /// <summary>
         /// Gets  or sets the name of the .
-        ///  
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Gets or sets the size of the font.
-        ///  
         /// </summary>
-        public virtual int? Size { get; set; }
+        [JsonPropertyName("Size")]
+        public int? Size { get; set; }
 
         /// <summary>
         /// Gets or sets the font underline type.
-        ///  
         /// </summary>
-        public virtual string Underline { get; set; }
+        [JsonPropertyName("Underline")]
+        public string? Underline { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Font {\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("  DoubleSize: ").Append(this.DoubleSize).Append("\n");
-            sb.Append("  IsBold: ").Append(this.IsBold).Append("\n");
-            sb.Append("  IsItalic: ").Append(this.IsItalic).Append("\n");
-            sb.Append("  IsStrikeout: ").Append(this.IsStrikeout).Append("\n");
-            sb.Append("  IsSubscript: ").Append(this.IsSubscript).Append("\n");
-            sb.Append("  IsSuperscript: ").Append(this.IsSuperscript).Append("\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  Size: ").Append(this.Size).Append("\n");
-            sb.Append("  Underline: ").Append(this.Underline).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

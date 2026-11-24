@@ -25,194 +25,149 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PutWorksheetIconFilter" /> operation.
+    /// Request for the PutWorksheetIconFilter operation: PUT
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/autoFilter/iconFilter.
     /// </summary>
-    public class PutWorksheetIconFilterRequest : IRequestModel
+    public class PutWorksheetIconFilterRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="PutWorksheetIconFilterRequest"/> class.
+        /// The integer offset of the field on which you want to base the filter (from the left of the list; the
+        /// leftmost field is field 0).
         /// </summary>
-        public PutWorksheetIconFilterRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PutWorksheetIconFilterRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="range">Represents the range to which the specified AutoFilter applies.</param>
-            /// <param name="fieldIndex">The integer offset of the field on which you want to base the filter (from the left of the list; the leftmost field is field 0).</param>
-            /// <param name="iconSetType">The icon set type.</param>
-            /// <param name="iconId">The icon id.</param>
-            /// <param name="matchBlanks">Match all blank cell in the list.</param>
-            /// <param name="refresh">Refresh auto filters to hide or unhide the rows.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PutWorksheetIconFilterRequest(string  name, string  sheetName, string  range, int?  fieldIndex, string  iconSetType, int?  iconId, bool?  matchBlanks = null, bool?  refresh = null, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.range = range;
-                this.fieldIndex = fieldIndex;
-                this.iconSetType = iconSetType;
-                this.iconId = iconId;
-                this.matchBlanks = matchBlanks;
-                this.refresh = refresh;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
-        /// <summary>
-        /// The file name.
-        /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// The worksheet name.
-        /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// Represents the range to which the specified AutoFilter applies.
-        /// </summary>
-        public string range { get; set; }
-
-
-        /// <summary>
-        /// The integer offset of the field on which you want to base the filter (from the left of the list; the leftmost field is field 0).
-        /// </summary>
-        public int? fieldIndex { get; set; }
-
-
-        /// <summary>
-        /// The icon set type.
-        /// </summary>
-        public string iconSetType { get; set; }
-
+        public int FieldIndex { get; set; }
 
         /// <summary>
         /// The icon id.
         /// </summary>
-        public int? iconId { get; set; }
-
-
-        /// <summary>
-        /// Match all blank cell in the list.
-        /// </summary>
-        public bool? matchBlanks { get; set; }
-
+        public int IconId { get; set; }
 
         /// <summary>
-        /// Refresh auto filters to hide or unhide the rows.
+        /// The icon set type.
         /// </summary>
-        public bool? refresh { get; set; }
+        public string IconSetType { get; set; }
 
+        /// <summary>
+        /// The file name.
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Represents the range to which the specified AutoFilter applies.
+        /// </summary>
+        public string Range { get; set; }
+
+        /// <summary>
+        /// The worksheet name.
+        /// </summary>
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// Match all blank cell in the list.
+        /// </summary>
+        public bool? MatchBlanks { get; set; }
+
+        /// <summary>
+        /// Refresh auto filters to hide or unhide the rows.
+        /// </summary>
+        public bool? Refresh { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PutWorksheetIconFilterRequest" /> with its required parameters.</summary>
+        public PutWorksheetIconFilterRequest(int fieldIndex, int iconId, string iconSetType, string name, string range, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.FieldIndex = fieldIndex;
+            this.IconId = iconId;
+            this.IconSetType = iconSetType;
+            this.Name = name;
+            this.Range = range;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/autoFilter/iconFilter";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("range", RequestFormatter.ToStringInvariant(this.Range));
+            query.Add("fieldIndex", RequestFormatter.ToStringInvariant(this.FieldIndex));
+            query.Add("iconSetType", RequestFormatter.ToStringInvariant(this.IconSetType));
+            query.Add("iconId", RequestFormatter.ToStringInvariant(this.IconId));
+            if (this.MatchBlanks.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PutWorksheetIconFilter");
+                query.Add("matchBlanks", RequestFormatter.ToStringInvariant(this.MatchBlanks));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.Refresh.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PutWorksheetIconFilter");
+                query.Add("refresh", RequestFormatter.ToStringInvariant(this.Refresh));
             }
-
-            // verify the required parameter 'range' is set
-            if (string.IsNullOrEmpty (this.range ))
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'range' when calling PutWorksheetIconFilter");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'fieldIndex' is set
-            if ( this.fieldIndex == null)
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'fieldIndex' when calling PutWorksheetIconFilter");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'iconSetType' is set
-            if (string.IsNullOrEmpty (this.iconSetType ))
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'iconSetType' when calling PutWorksheetIconFilter");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            // verify the required parameter 'iconId' is set
-            if ( this.iconId == null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                throw new ApiException(400, "Missing required parameter 'iconId' when calling PutWorksheetIconFilter");
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/autoFilter/iconFilter";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "range", this.range);
-            path = UrlHelper.AddQueryParameterToUrl(path, "fieldIndex", this.fieldIndex);
-            path = UrlHelper.AddQueryParameterToUrl(path, "iconSetType", this.iconSetType);
-            path = UrlHelper.AddQueryParameterToUrl(path, "iconId", this.iconId);
-            if(this.matchBlanks != null)  path = UrlHelper.AddQueryParameterToUrl(path, "matchBlanks", this.matchBlanks);
-            if(this.refresh != null)  path = UrlHelper.AddQueryParameterToUrl(path, "refresh", this.refresh);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
-            {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
-
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

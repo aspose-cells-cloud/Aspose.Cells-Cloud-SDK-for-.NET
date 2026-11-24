@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents a defined name for a range of cells.
@@ -40,64 +33,47 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class Name : LinkElement
     {
         /// <summary>
-        /// Gets and sets the comment of the name.
-        ///                         Only applies for Excel 2007.
+        /// Gets and sets the comment of the name.                         Only applies for Excel 2007.
         /// </summary>
-        public virtual string Comment { get; set; }
+        [JsonPropertyName("Comment")]
+        public string? Comment { get; set; }
 
         /// <summary>
-        /// Property Summary: WorksheetIndex is an optional integer property marked with the XmlElement attribute "worksheetindex".
+        /// Property Summary: WorksheetIndex is an optional integer property marked with the XmlElement
+        /// attribute "worksheetindex".
         /// </summary>
-        public virtual int? WorksheetIndex { get; set; }
+        [JsonPropertyName("WorksheetIndex")]
+        public int? WorksheetIndex { get; set; }
 
         /// <summary>
         /// Indicates whether this name is referred by other formulas.
         /// </summary>
-        public virtual bool? IsReferred { get; set; }
+        [JsonPropertyName("IsReferred")]
+        public bool? IsReferred { get; set; }
 
         /// <summary>
         /// Indicates whether the name is visible.
         /// </summary>
-        public virtual bool? IsVisible { get; set; }
+        [JsonPropertyName("IsVisible")]
+        public bool? IsVisible { get; set; }
 
         /// <summary>
         /// Gets or sets a R1C1 reference of the .
         /// </summary>
-        public virtual string R1C1RefersTo { get; set; }
+        [JsonPropertyName("R1C1RefersTo")]
+        public string? R1C1RefersTo { get; set; }
 
         /// <summary>
         /// Returns or sets the formula that the name is defined to refer to, beginning with an equal sign.
         /// </summary>
-        public virtual string RefersTo { get; set; }
+        [JsonPropertyName("RefersTo")]
+        public string? RefersTo { get; set; }
 
         /// <summary>
         /// Gets the name text of the object.
         /// </summary>
-        public virtual string Text { get; set; }
+        [JsonPropertyName("Text")]
+        public string? Text { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Name {\n");
-            sb.Append("  Comment: ").Append(this.Comment).Append("\n");
-            sb.Append("  WorksheetIndex: ").Append(this.WorksheetIndex).Append("\n");
-            sb.Append("  IsReferred: ").Append(this.IsReferred).Append("\n");
-            sb.Append("  IsVisible: ").Append(this.IsVisible).Append("\n");
-            sb.Append("  R1C1RefersTo: ").Append(this.R1C1RefersTo).Append("\n");
-            sb.Append("  RefersTo: ").Append(this.RefersTo).Append("\n");
-            sb.Append("  Text: ").Append(this.Text).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

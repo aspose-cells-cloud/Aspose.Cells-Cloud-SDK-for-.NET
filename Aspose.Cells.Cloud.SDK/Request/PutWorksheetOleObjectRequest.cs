@@ -25,170 +25,156 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PutWorksheetOleObject" /> operation.
+    /// Request for the PutWorksheetOleObject operation: PUT
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/oleobjects.
     /// </summary>
-    public class PutWorksheetOleObjectRequest : IRequestModel
+    public class PutWorksheetOleObjectRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PutWorksheetOleObjectRequest"/> class.
-        /// </summary>
-        public PutWorksheetOleObjectRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PutWorksheetOleObjectRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worsheet name.</param>
-            /// <param name="upperLeftRow">Upper left row index</param>
-            /// <param name="upperLeftColumn">Upper left column index</param>
-            /// <param name="height">Height of oleObject, in unit of pixel</param>
-            /// <param name="width">Width of oleObject, in unit of pixel</param>
-            /// <param name="oleFile">OLE filename path(full file name).</param>
-            /// <param name="imageFile">Image filename path(full file name).</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PutWorksheetOleObjectRequest(string  name, string  sheetName, int?  upperLeftRow = null, int?  upperLeftColumn = null, int?  height = null, int?  width = null, string  oleFile = null, string  imageFile = null, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.upperLeftRow = upperLeftRow;
-                this.upperLeftColumn = upperLeftColumn;
-                this.height = height;
-                this.width = width;
-                this.oleFile = oleFile;
-                this.imageFile = imageFile;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The worsheet name.
         /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// Upper left row index
-        /// </summary>
-        public int? upperLeftRow { get; set; }
-
-
-        /// <summary>
-        /// Upper left column index
-        /// </summary>
-        public int? upperLeftColumn { get; set; }
-
-
-        /// <summary>
-        /// Height of oleObject, in unit of pixel
-        /// </summary>
-        public int? height { get; set; }
-
-
-        /// <summary>
-        /// Width of oleObject, in unit of pixel
-        /// </summary>
-        public int? width { get; set; }
-
-
-        /// <summary>
-        /// OLE filename path(full file name).
-        /// </summary>
-        public string oleFile { get; set; }
-
-
-        /// <summary>
-        /// Image filename path(full file name).
-        /// </summary>
-        public string imageFile { get; set; }
-
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// Height of oleObject, in unit of pixel
+        /// </summary>
+        public int? Height { get; set; }
+
+        /// <summary>
+        /// Image filename path(full file name).
+        /// </summary>
+        public string? ImageFile { get; set; }
+
+        /// <summary>
+        /// OLE filename path(full file name).
+        /// </summary>
+        public string? OleFile { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Upper left column index
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public int? UpperLeftColumn { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// Upper left row index
+        /// </summary>
+        public int? UpperLeftRow { get; set; }
+
+        /// <summary>
+        /// Width of oleObject, in unit of pixel
+        /// </summary>
+        public int? Width { get; set; }
+
+        /// <summary>Creates a new <see cref="PutWorksheetOleObjectRequest" /> with its required parameters.</summary>
+        public PutWorksheetOleObjectRequest(string name, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/oleobjects";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.UpperLeftRow.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PutWorksheetOleObject");
+                query.Add("upperLeftRow", RequestFormatter.ToStringInvariant(this.UpperLeftRow));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.UpperLeftColumn.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PutWorksheetOleObject");
+                query.Add("upperLeftColumn", RequestFormatter.ToStringInvariant(this.UpperLeftColumn));
             }
-
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/oleobjects";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            if(this.upperLeftRow != null)  path = UrlHelper.AddQueryParameterToUrl(path, "upperLeftRow", this.upperLeftRow);
-            if(this.upperLeftColumn != null)  path = UrlHelper.AddQueryParameterToUrl(path, "upperLeftColumn", this.upperLeftColumn);
-            if(this.height != null)  path = UrlHelper.AddQueryParameterToUrl(path, "height", this.height);
-            if(this.width != null)  path = UrlHelper.AddQueryParameterToUrl(path, "width", this.width);
-            if (!string.IsNullOrEmpty(this.oleFile))  path = UrlHelper.AddQueryParameterToUrl(path, "oleFile", this.oleFile);
-            if (!string.IsNullOrEmpty(this.imageFile))  path = UrlHelper.AddQueryParameterToUrl(path, "imageFile", this.imageFile);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+            if (this.Height.HasValue)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("height", RequestFormatter.ToStringInvariant(this.Height));
             }
+            if (this.Width.HasValue)
+            {
+                query.Add("width", RequestFormatter.ToStringInvariant(this.Width));
+            }
+            if (this.OleFile != null)
+            {
+                query.Add("oleFile", RequestFormatter.ToStringInvariant(this.OleFile));
+            }
+            if (this.ImageFile != null)
+            {
+                query.Add("imageFile", RequestFormatter.ToStringInvariant(this.ImageFile));
+            }
+            if (this.Folder != null)
+            {
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
+            }
+            if (this.StorageName != null)
+            {
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

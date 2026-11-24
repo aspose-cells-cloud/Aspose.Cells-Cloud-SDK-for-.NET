@@ -25,45 +25,24 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents the border of the data bars specified by a conditional formatting rule.
-    ///            
     /// </summary>
     public class DataBarBorder
     {
         /// <summary>
         /// Gets or sets the border's color of data bars specified by a conditional formatting rule.
-        ///  
         /// </summary>
-        public virtual Color Color { get; set; }
+        [JsonPropertyName("Color")]
+        public Color? Color { get; set; }
 
         /// <summary>
         /// Gets or sets the border's type of data bars specified by a conditional formatting rule.
-        ///  
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataBarBorder {\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

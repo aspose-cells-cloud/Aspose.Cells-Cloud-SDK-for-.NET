@@ -25,59 +25,36 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Specifies write protection settings for a workbook.
-    ///  
     /// </summary>
     public class WriteProtection
     {
         /// <summary>
         /// Gets and sets the author.
-        ///  
         /// </summary>
-        public virtual string Author { get; set; }
+        [JsonPropertyName("Author")]
+        public string? Author { get; set; }
 
         /// <summary>
         /// Indicates if the Read Only Recommended option is selected.
-        ///  
         /// </summary>
-        public virtual bool? RecommendReadOnly { get; set; }
+        [JsonPropertyName("RecommendReadOnly")]
+        public bool? RecommendReadOnly { get; set; }
 
         /// <summary>
         /// Indicates whether this workbook is write protected.
-        ///  
         /// </summary>
-        public virtual bool? IsWriteProtected { get; set; }
+        [JsonPropertyName("IsWriteProtected")]
+        public bool? IsWriteProtected { get; set; }
 
         /// <summary>
         /// Sets the protected password to modify the file.
-        ///  
         /// </summary>
-        public virtual string Password { get; set; }
+        [JsonPropertyName("Password")]
+        public string? Password { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class WriteProtection {\n");
-            sb.Append("  Author: ").Append(this.Author).Append("\n");
-            sb.Append("  RecommendReadOnly: ").Append(this.RecommendReadOnly).Append("\n");
-            sb.Append("  IsWriteProtected: ").Append(this.IsWriteProtected).Append("\n");
-            sb.Append("  Password: ").Append(this.Password).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

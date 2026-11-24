@@ -25,42 +25,20 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Sure, please provide me with the features you would like me to summarize in one sentence for the class summary.
+    /// Sure, please provide me with the features you would like me to summarize in one sentence for the
+    /// class summary.
     /// </summary>
     public class LegendEntries : LinkElement
     {
         /// <summary>
         /// Property: Utilizes XML element "LengendEntry" to represent a list of LinkElement items in the class.
         /// </summary>
-        public virtual IList<LinkElement> legendEntryList { get; set; }
+        [JsonPropertyName("legendEntryList")]
+        public List<LinkElement>? LegendEntryList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class LegendEntries {\n");
-            sb.Append("  legendEntryList: ").Append(this.legendEntryList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

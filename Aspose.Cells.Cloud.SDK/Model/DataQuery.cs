@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Data query.
@@ -42,43 +35,32 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Define a name for data query. Unique identification.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// The specific data object type. When the value is File, DataItem is invalid.
         /// </summary>
-        public virtual string DataSourceDataType { get; set; }
+        [JsonPropertyName("DataSourceDataType")]
+        public string? DataSourceDataType { get; set; }
 
         /// <summary>
         /// Indicates the source of the mount data.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// When data souce is request files, FileInfo store the contents of the file.
         /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
         /// <summary>
         /// The specific data object type and name.
         /// </summary>
-        public virtual DataItem DataItem { get; set; }
+        [JsonPropertyName("DataItem")]
+        public DataItem? DataItem { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataQuery {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  DataSourceDataType: ").Append(this.DataSourceDataType).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("  DataItem: ").Append(this.DataItem).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,173 +25,166 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostWorkbookSplit" /> operation.
+    /// Request for the PostWorkbookSplit operation: POST /v3.0/cells/{name}/split.
     /// </summary>
-    public class PostWorkbookSplitRequest : IRequestModel
+    public class PostWorkbookSplitRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostWorkbookSplitRequest"/> class.
-        /// </summary>
-        public PostWorkbookSplitRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostWorkbookSplitRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="format">Split format.</param>
-            /// <param name="outFolder"></param>
-            /// <param name="from">Start worksheet index.</param>
-            /// <param name="to">End worksheet index.</param>
-            /// <param name="horizontalResolution">Image horizontal resolution.</param>
-            /// <param name="verticalResolution">Image vertical resolution.</param>
-            /// <param name="splitNameRule">rule name : sheetname  newguid </param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            /// <param name="outStorageName"></param>
-            public PostWorkbookSplitRequest(string  name, string  format = null, string  outFolder = null, int?  from = null, int?  to = null, int?  horizontalResolution = null, int?  verticalResolution = null, string  splitNameRule = null, string  folder = null, string  storageName = null, string  outStorageName = null)
-            {
-                this.name = name;
-                this.format = format;
-                this.outFolder = outFolder;
-                this.from = from;
-                this.to = to;
-                this.horizontalResolution = horizontalResolution;
-                this.verticalResolution = verticalResolution;
-                this.splitNameRule = splitNameRule;
-                this.folder = folder;
-                this.storageName = storageName;
-                this.outStorageName = outStorageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// Split format.
-        /// </summary>
-        public string format { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets outFolder.
-        /// </summary>
-        public string outFolder { get; set; }
-
-
-        /// <summary>
-        /// Start worksheet index.
-        /// </summary>
-        public int? from { get; set; }
-
-
-        /// <summary>
-        /// End worksheet index.
-        /// </summary>
-        public int? to { get; set; }
-
-
-        /// <summary>
-        /// Image horizontal resolution.
-        /// </summary>
-        public int? horizontalResolution { get; set; }
-
-
-        /// <summary>
-        /// Image vertical resolution.
-        /// </summary>
-        public int? verticalResolution { get; set; }
-
-
-        /// <summary>
-        /// rule name : sheetname  newguid 
-        /// </summary>
-        public string splitNameRule { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// Split format.
+        /// </summary>
+        public string? Format { get; set; }
+
+        /// <summary>
+        /// Start worksheet index.
+        /// </summary>
+        public int? From { get; set; }
+
+        /// <summary>
+        /// Image horizontal resolution.
+        /// </summary>
+        public int? HorizontalResolution { get; set; }
+
+        /// <summary>
+        /// Parameter outFolder.
+        /// </summary>
+        public string? OutFolder { get; set; }
+
+        /// <summary>
+        /// Parameter outStorageName.
+        /// </summary>
+        public string? OutStorageName { get; set; }
+
+        /// <summary>
+        /// rule name : sheetname  newguid
+        /// </summary>
+        public string? SplitNameRule { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets outStorageName.
-        /// </summary>
-        public string outStorageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// End worksheet index.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public int? To { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// Image vertical resolution.
+        /// </summary>
+        public int? VerticalResolution { get; set; }
+
+        /// <summary>Creates a new <see cref="PostWorkbookSplitRequest" /> with its required parameters.</summary>
+        public PostWorkbookSplitRequest(string name)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/split";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.Format != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostWorkbookSplit");
+                query.Add("format", RequestFormatter.ToStringInvariant(this.Format));
             }
-
-            var path = baseUri + "/cells/{name}/split";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            if (!string.IsNullOrEmpty(this.format))  path = UrlHelper.AddQueryParameterToUrl(path, "format", this.format);
-            if (!string.IsNullOrEmpty(this.outFolder))  path = UrlHelper.AddQueryParameterToUrl(path, "outFolder", this.outFolder);
-            if(this.from != null)  path = UrlHelper.AddQueryParameterToUrl(path, "from", this.from);
-            if(this.to != null)  path = UrlHelper.AddQueryParameterToUrl(path, "to", this.to);
-            if(this.horizontalResolution != null)  path = UrlHelper.AddQueryParameterToUrl(path, "horizontalResolution", this.horizontalResolution);
-            if(this.verticalResolution != null)  path = UrlHelper.AddQueryParameterToUrl(path, "verticalResolution", this.verticalResolution);
-            if (!string.IsNullOrEmpty(this.splitNameRule))  path = UrlHelper.AddQueryParameterToUrl(path, "splitNameRule", this.splitNameRule);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if (this.extendQueryParameterMap != null)
+            if (this.OutFolder != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("outFolder", RequestFormatter.ToStringInvariant(this.OutFolder));
             }
+            if (this.From.HasValue)
+            {
+                query.Add("from", RequestFormatter.ToStringInvariant(this.From));
+            }
+            if (this.To.HasValue)
+            {
+                query.Add("to", RequestFormatter.ToStringInvariant(this.To));
+            }
+            if (this.HorizontalResolution.HasValue)
+            {
+                query.Add("horizontalResolution", RequestFormatter.ToStringInvariant(this.HorizontalResolution));
+            }
+            if (this.VerticalResolution.HasValue)
+            {
+                query.Add("verticalResolution", RequestFormatter.ToStringInvariant(this.VerticalResolution));
+            }
+            if (this.SplitNameRule != null)
+            {
+                query.Add("splitNameRule", RequestFormatter.ToStringInvariant(this.SplitNameRule));
+            }
+            if (this.Folder != null)
+            {
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
+            }
+            if (this.StorageName != null)
+            {
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
+            }
+            if (this.OutStorageName != null)
+            {
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

@@ -25,38 +25,19 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Encapsulates a collection of Aspose.Cells.Charts.SparklineGroup objects.
-    ///             
     /// </summary>
     public class SparklineGroups
     {
         /// <summary>
         /// Encapsulates a collection of Aspose.Cells.Charts.SparklineGroup objects.
-        ///             
         /// </summary>
-        public virtual IList<SparklineGroup> SparklineGroupList { get; set; }
+        [JsonPropertyName("SparklineGroupList")]
+        public List<SparklineGroup>? SparklineGroupList { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SparklineGroups {\n");
-            sb.Append("  SparklineGroupList: ").Append(this.SparklineGroupList).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,73 +25,48 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the key of the data sorter.
-    ///  
     /// </summary>
     public class DataSorterKey
     {
         /// <summary>
         /// Indicates the order of sorting.
-        ///  
         /// </summary>
-        public virtual string Order { get; set; }
+        [JsonPropertyName("Order")]
+        public string? Order { get; set; }
 
         /// <summary>
         /// Gets the sorted column index(absolute position, column A is 0, B is 1, ...).
-        ///  
         /// </summary>
-        public virtual int? Index { get; set; }
+        [JsonPropertyName("Index")]
+        public int? Index { get; set; }
 
         /// <summary>
         /// Represents the type of sorting.
-        ///  
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
         /// <summary>
         /// Represents the icon set type.
-        ///  
         /// </summary>
-        public virtual string IconSetType { get; set; }
+        [JsonPropertyName("IconSetType")]
+        public string? IconSetType { get; set; }
 
         /// <summary>
         /// Represents the id of the icon set type.
-        ///  
         /// </summary>
-        public virtual int? IconId { get; set; }
+        [JsonPropertyName("IconId")]
+        public int? IconId { get; set; }
 
         /// <summary>
         /// Gets the sorted color.
-        ///  
         /// </summary>
-        public virtual Color Color { get; set; }
+        [JsonPropertyName("Color")]
+        public Color? Color { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataSorterKey {\n");
-            sb.Append("  Order: ").Append(this.Order).Append("\n");
-            sb.Append("  Index: ").Append(this.Index).Append("\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("  IconSetType: ").Append(this.IconSetType).Append("\n");
-            sb.Append("  IconId: ").Append(this.IconId).Append("\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

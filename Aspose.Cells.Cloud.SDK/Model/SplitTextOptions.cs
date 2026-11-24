@@ -25,90 +25,68 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Appliance features: 1. Automatic defrost system 2. Energy-efficient LED lighting 3. Adjustable glass shelves 4. Ice and water dispenser with filtration system
+    /// Appliance features: 1. Automatic defrost system 2. Energy-efficient LED lighting 3. Adjustable glass
+    /// shelves 4. Ice and water dispenser with filtration system
     /// </summary>
     public class SplitTextOptions : BaseOperateOptions
     {
         /// <summary>
-        /// The property "Name" is a publicly accessible and overridable property of type string in the class.
+        /// Represents data source.  There are three types of data, they are CloudFileSystem, RequestFiles,
+        /// HttpUri.
         /// </summary>
-        public override string Name { get; set; }
-
-        /// <summary>
-        /// Represents data source.  There are three types of data, they are CloudFileSystem, RequestFiles, HttpUri.
-        /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// Represents file information. Include of filename, filesize, and file content(base64String).
         /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Worksheet.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Range.
         /// </summary>
-        public virtual string Range { get; set; }
+        [JsonPropertyName("Range")]
+        public string? Range { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets SplitDelimitersType.
         /// </summary>
-        public virtual string SplitDelimitersType { get; set; }
+        [JsonPropertyName("SplitDelimitersType")]
+        public string? SplitDelimitersType { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets CustomDelimiter.
         /// </summary>
-        public virtual string CustomDelimiter { get; set; }
+        [JsonPropertyName("CustomDelimiter")]
+        public string? CustomDelimiter { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets KeepDelimitersInResultingCells.
         /// </summary>
-        public virtual bool? KeepDelimitersInResultingCells { get; set; }
+        [JsonPropertyName("KeepDelimitersInResultingCells")]
+        public bool? KeepDelimitersInResultingCells { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets KeepDelimitersPosition.
         /// </summary>
-        public virtual string KeepDelimitersPosition { get; set; }
+        [JsonPropertyName("KeepDelimitersPosition")]
+        public string? KeepDelimitersPosition { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets HowToSplit.
         /// </summary>
-        public virtual string HowToSplit { get; set; }
+        [JsonPropertyName("HowToSplit")]
+        public string? HowToSplit { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SplitTextOptions {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("  Range: ").Append(this.Range).Append("\n");
-            sb.Append("  SplitDelimitersType: ").Append(this.SplitDelimitersType).Append("\n");
-            sb.Append("  CustomDelimiter: ").Append(this.CustomDelimiter).Append("\n");
-            sb.Append("  KeepDelimitersInResultingCells: ").Append(this.KeepDelimitersInResultingCells).Append("\n");
-            sb.Append("  KeepDelimitersPosition: ").Append(this.KeepDelimitersPosition).Append("\n");
-            sb.Append("  HowToSplit: ").Append(this.HowToSplit).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

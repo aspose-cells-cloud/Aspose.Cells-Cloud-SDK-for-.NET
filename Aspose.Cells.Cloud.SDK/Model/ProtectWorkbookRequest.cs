@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates protect workbook request
@@ -42,57 +35,45 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Indicates aways open read-only.
         /// </summary>
-        public virtual bool? AwaysOpenReadOnly { get; set; }
+        [JsonPropertyName("AwaysOpenReadOnly")]
+        public bool? AwaysOpenReadOnly { get; set; }
 
         /// <summary>
         /// Indicates encrypt with password.
         /// </summary>
-        public virtual string EncryptWithPassword { get; set; }
+        [JsonPropertyName("EncryptWithPassword")]
+        public string? EncryptWithPassword { get; set; }
 
         /// <summary>
         /// Represents the various types of protection options available for a worksheet.
-        ///             
         /// </summary>
-        public virtual Protection ProtectCurrentSheet { get; set; }
+        [JsonPropertyName("ProtectCurrentSheet")]
+        public Protection? ProtectCurrentSheet { get; set; }
 
         /// <summary>
         /// Represents the various types of protection options available for all worksheets.
-        ///             
         /// </summary>
-        public virtual Protection ProtectAllSheets { get; set; }
+        [JsonPropertyName("ProtectAllSheets")]
+        public Protection? ProtectAllSheets { get; set; }
 
         /// <summary>
-        /// Indicates protect workbook structure. All, Contents, Objects, Scenarios, Structure, Windows, and None.
+        /// Indicates protect workbook structure. All, Contents, Objects, Scenarios, Structure, Windows, and
+        /// None.
         /// </summary>
-        public virtual string ProtectWorkbookStructure { get; set; }
+        [JsonPropertyName("ProtectWorkbookStructure")]
+        public string? ProtectWorkbookStructure { get; set; }
 
         /// <summary>
         /// Indicates signature in file.
         /// </summary>
-        public virtual DigitalSignature DigitalSignature { get; set; }
+        [JsonPropertyName("DigitalSignature")]
+        public DigitalSignature? DigitalSignature { get; set; }
 
         /// <summary>
         /// Indicates mark as final.
         /// </summary>
-        public virtual bool? MarkAsFinal { get; set; }
+        [JsonPropertyName("MarkAsFinal")]
+        public bool? MarkAsFinal { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ProtectWorkbookRequest {\n");
-            sb.Append("  AwaysOpenReadOnly: ").Append(this.AwaysOpenReadOnly).Append("\n");
-            sb.Append("  EncryptWithPassword: ").Append(this.EncryptWithPassword).Append("\n");
-            sb.Append("  ProtectCurrentSheet: ").Append(this.ProtectCurrentSheet).Append("\n");
-            sb.Append("  ProtectAllSheets: ").Append(this.ProtectAllSheets).Append("\n");
-            sb.Append("  ProtectWorkbookStructure: ").Append(this.ProtectWorkbookStructure).Append("\n");
-            sb.Append("  DigitalSignature: ").Append(this.DigitalSignature).Append("\n");
-            sb.Append("  MarkAsFinal: ").Append(this.MarkAsFinal).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

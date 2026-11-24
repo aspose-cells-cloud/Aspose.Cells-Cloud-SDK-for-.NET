@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates pivot table field request
@@ -42,19 +36,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Intdex array.
         /// </summary>
-        public virtual List<int?> Data { get; set; }
+        [JsonPropertyName("Data")]
+        public List<int>? Data { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PivotTableFieldRequest {\n");
-            sb.Append("  Data: ").Append(this.Data).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,60 +25,30 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// FormulaCalculateResultResponse.
+    /// Model FormulaCalculateResultResponse.
     /// </summary>
     public class FormulaCalculateResultResponse : CellsCloudResponse
     {
         /// <summary>
         /// Gets or sets Worksheet.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
         /// <summary>
         /// Gets or sets Formula.
         /// </summary>
-        public virtual string Formula { get; set; }
+        [JsonPropertyName("Formula")]
+        public string? Formula { get; set; }
 
         /// <summary>
         /// Gets or sets Result.
         /// </summary>
-        public virtual Object Result { get; set; }
+        [JsonPropertyName("Result")]
+        public object? Result { get; set; }
 
-        /// <summary>
-        /// Gets or sets Code.
-        /// </summary>
-        public override int? Code { get; set; }
-
-        /// <summary>
-        /// Gets or sets Status.
-        /// </summary>
-        public override string Status { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class FormulaCalculateResultResponse {\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("  Formula: ").Append(this.Formula).Append("\n");
-            sb.Append("  Result: ").Append(this.Result).Append("\n");
-            sb.Append("  Code: ").Append(this.Code).Append("\n");
-            sb.Append("  Status: ").Append(this.Status).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

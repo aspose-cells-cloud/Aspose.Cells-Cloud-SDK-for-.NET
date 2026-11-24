@@ -25,52 +25,30 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Encapsulates the object that represents a horizontal page break.
-    ///            
     /// </summary>
     public class HorizontalPageBreak
     {
         /// <summary>
         /// Gets the zero based row index.
-        ///  
         /// </summary>
-        public virtual int? Row { get; set; }
+        [JsonPropertyName("Row")]
+        public int? Row { get; set; }
 
         /// <summary>
         /// Gets the end column index of this horizontal page break.
-        ///  
         /// </summary>
-        public virtual int? EndColumn { get; set; }
+        [JsonPropertyName("EndColumn")]
+        public int? EndColumn { get; set; }
 
         /// <summary>
         /// Gets the start column index of this horizontal page break.
-        ///  
         /// </summary>
-        public virtual int? StartColumn { get; set; }
+        [JsonPropertyName("StartColumn")]
+        public int? StartColumn { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class HorizontalPageBreak {\n");
-            sb.Append("  Row: ").Append(this.Row).Append("\n");
-            sb.Append("  EndColumn: ").Append(this.EndColumn).Append("\n");
-            sb.Append("  StartColumn: ").Append(this.StartColumn).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

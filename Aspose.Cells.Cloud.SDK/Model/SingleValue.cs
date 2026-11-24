@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents single value.
@@ -42,25 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents value.
         /// </summary>
-        public virtual string Value { get; set; }
+        [JsonPropertyName("Value")]
+        public string? Value { get; set; }
 
         /// <summary>
         /// Represents value type.
         /// </summary>
-        public virtual ValueType ValueType { get; set; }
+        [JsonPropertyName("ValueType")]
+        public string? ValueType { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SingleValue {\n");
-            sb.Append("  Value: ").Append(this.Value).Append("\n");
-            sb.Append("  ValueType: ").Append(this.ValueType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

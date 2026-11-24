@@ -25,145 +25,122 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.UnprotectSpreadsheet" /> operation.
+    /// Request for the UnprotectSpreadsheet operation: PUT /v4.0/cells/unprotection/spreadsheet.
     /// </summary>
-    public class UnprotectSpreadsheetRequest : IRequestModel
+    public class UnprotectSpreadsheetRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="UnprotectSpreadsheetRequest"/> class.
+        /// Sets the protected password to modify the file.
         /// </summary>
-        public UnprotectSpreadsheetRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="UnprotectSpreadsheetRequest"/> class.
-        /// </summary>
-        /// <param name="spreadsheet">Upload spreadsheet file.</param>
-        /// <param name="password">Spreadsheet file encryption password.</param>
-        /// <param name="modifyPassword">Sets the protected password to modify the file.</param>
-        /// <param name="outPath">(Optional) The folder path where the workbook is stored. The default is null.</param>
-        /// <param name="outStorageName">Output file Storage Name.</param>
-        /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-        public UnprotectSpreadsheetRequest(string  spreadsheet, string  password, string  modifyPassword, string  outPath = null, string  outStorageName = null, string  region = null)
-        {
-            this.Spreadsheet = spreadsheet;
-            this.password = password;
-            this.modifyPassword = modifyPassword;
-            this.outPath = outPath;
-            this.outStorageName = outStorageName;
-            this.region = region;
-        }
-        
-        /// <summary>
-        /// Upload spreadsheet file.
-        /// </summary>
-            public string Spreadsheet { get; set; }
-
+        public string ModifyPassword { get; set; }
 
         /// <summary>
         /// Spreadsheet file encryption password.
         /// </summary>
-        public string password { get; set; }
-
+        public string Password { get; set; }
 
         /// <summary>
-        /// Sets the protected password to modify the file.
+        /// Upload spreadsheet file.
         /// </summary>
-        public string modifyPassword { get; set; }
-
+        public FileParameter Spreadsheet { get; set; }
 
         /// <summary>
         /// (Optional) The folder path where the workbook is stored. The default is null.
         /// </summary>
-        public string outPath { get; set; }
-
+        public string? OutPath { get; set; }
 
         /// <summary>
         /// Output file Storage Name.
         /// </summary>
-        public string outStorageName { get; set; }
-
-
-        /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
-        /// </summary>
-        public string region { get; set; }
-        
+        public string? OutStorageName { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="UnprotectSpreadsheetRequest" /> with its required parameters.</summary>
+        public UnprotectSpreadsheetRequest(string modifyPassword, string password, FileParameter spreadsheet)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.ModifyPassword = modifyPassword;
+            this.Password = password;
+            this.Spreadsheet = spreadsheet;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'spreadsheet' is set
-            if (    string.IsNullOrEmpty(this.Spreadsheet)    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/unprotection/spreadsheet";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
+            query.Add("modifyPassword", RequestFormatter.ToStringInvariant(this.ModifyPassword));
+            if (this.OutPath != null)
             {
-                throw new ApiException(400, "Missing required parameter 'spreadsheet' when calling UnprotectSpreadsheet");
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
             }
-
-            // verify the required parameter 'password' is set
-            if (string.IsNullOrEmpty (this.password ))
+            if (this.OutStorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'password' when calling UnprotectSpreadsheet");
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
             }
-
-            // verify the required parameter 'modifyPassword' is set
-            if (string.IsNullOrEmpty (this.modifyPassword ))
+            if (this.Region != null)
             {
-                throw new ApiException(400, "Missing required parameter 'modifyPassword' when calling UnprotectSpreadsheet");
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
             }
-
-            var path = baseUri + "/cells/unprotection/spreadsheet";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            path = UrlHelper.AddQueryParameterToUrl(path, "modifyPassword", this.modifyPassword);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (this.extendQueryParameterMap != null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-             if (!string.IsNullOrEmpty(Spreadsheet ) && System.IO.File.Exists(Spreadsheet )) {
-                 System.IO.FileInfo fileInfo = new System.IO.FileInfo(Spreadsheet);
-                 localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(Spreadsheet), fileInfo.Name));
-             } 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.Spreadsheet != null)
+            {
+                form.Add("@Spreadsheet", this.Spreadsheet);
+            }
+            return form;
         }
     }
 }

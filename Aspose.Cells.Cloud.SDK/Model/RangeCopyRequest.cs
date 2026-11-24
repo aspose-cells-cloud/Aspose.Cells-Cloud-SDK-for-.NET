@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates range copy request
@@ -42,44 +35,32 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// copydata, copystyle, copyto, copyvalue.
         /// </summary>
-        public virtual string Operate { get; set; }
+        [JsonPropertyName("Operate")]
+        public string? Operate { get; set; }
 
         /// <summary>
-        /// Source range. 
+        /// Source range.
         /// </summary>
-        public virtual Range Source { get; set; }
+        [JsonPropertyName("Source")]
+        public Range? Source { get; set; }
 
         /// <summary>
         /// Target range.
         /// </summary>
-        public virtual Range Target { get; set; }
+        [JsonPropertyName("Target")]
+        public Range? Target { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets TargetWorkbook.
         /// </summary>
-        public virtual string TargetWorkbook { get; set; }
+        [JsonPropertyName("TargetWorkbook")]
+        public string? TargetWorkbook { get; set; }
 
         /// <summary>
         /// Represents the paste special options.
-        ///             
         /// </summary>
-        public virtual PasteOptions PasteOptions { get; set; }
+        [JsonPropertyName("PasteOptions")]
+        public PasteOptions? PasteOptions { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class RangeCopyRequest {\n");
-            sb.Append("  Operate: ").Append(this.Operate).Append("\n");
-            sb.Append("  Source: ").Append(this.Source).Append("\n");
-            sb.Append("  Target: ").Append(this.Target).Append("\n");
-            sb.Append("  TargetWorkbook: ").Append(this.TargetWorkbook).Append("\n");
-            sb.Append("  PasteOptions: ").Append(this.PasteOptions).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

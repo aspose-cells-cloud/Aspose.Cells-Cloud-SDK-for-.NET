@@ -25,122 +25,118 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.GetWorksheetColumns" /> operation.
+    /// Request for the GetWorksheetColumns operation: GET
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/cells/columns/.
     /// </summary>
-    public class GetWorksheetColumnsRequest : IRequestModel
+    public class GetWorksheetColumnsRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="GetWorksheetColumnsRequest"/> class.
+        /// Parameter count.
         /// </summary>
-        public GetWorksheetColumnsRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="GetWorksheetColumnsRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="offset">The workdook folder.</param>
-            /// <param name="count"></param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public GetWorksheetColumnsRequest(string  name = null, string  sheetName = null, int?  offset = null, int?  count = null, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.offset = offset;
-                this.count = count;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
-        /// <summary>
-        /// The file name.
-        /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// The worksheet name.
-        /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// The workdook folder.
-        /// </summary>
-        public int? offset { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets count.
-        /// </summary>
-        public int? count { get; set; }
-
+        public int? Count { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// The file name.
+        /// </summary>
+        public string? Name { get; set; }
+
+        /// <summary>
+        /// The workdook folder.
+        /// </summary>
+        public int? Offset { get; set; }
+
+        /// <summary>
+        /// The worksheet name.
+        /// </summary>
+        public string? SheetName { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="GetWorksheetColumnsRequest" />; all parameters are optional.</summary>
+        public GetWorksheetColumnsRequest()
         {
-            extendQueryParameterMap.Add(name,value);
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/cells/columns/";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
+            this.extendQueryParameterMap[name] = value;
+        }
 
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            if(this.offset != null)  path = UrlHelper.AddQueryParameterToUrl(path, "offset", this.offset);
-            if(this.count != null)  path = UrlHelper.AddQueryParameterToUrl(path, "count", this.count);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "GET";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/cells/columns/";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.Offset.HasValue)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("offset", RequestFormatter.ToStringInvariant(this.Offset));
             }
+            if (this.Count.HasValue)
+            {
+                query.Add("count", RequestFormatter.ToStringInvariant(this.Count));
+            }
+            if (this.Folder != null)
+            {
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
+            }
+            if (this.StorageName != null)
+            {
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "GET", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

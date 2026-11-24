@@ -25,238 +25,177 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.SplitTable" /> operation.
+    /// Request for the SplitTable operation: PUT /v4.0/cells/split/table.
     /// </summary>
-    public class SplitTableRequest : IRequestModel
+    public class SplitTableRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SplitTableRequest"/> class.
+        /// Whether to keep the data in the split column.
         /// </summary>
-        public SplitTableRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="SplitTableRequest"/> class.
-        /// </summary>
-        /// <param name="spreadsheet">Upload spreadsheet file.</param>
-        /// <param name="worksheet">Worksheet containing the table.</param>
-        /// <param name="tableName">Data table that needs to be split.</param>
-        /// <param name="splitColumnName">Column name to split by.</param>
-        /// <param name="saveSplitColumn">Whether to keep the data in the split column.</param>
-        /// <param name="splitRowNumber"></param>
-        /// <param name="toNewWorkbook">Export destination control: true - Creates new workbook files containing the split data; false - Adds a new worksheet to the current workbook.</param>
-        /// <param name="toMultipleFiles">true - Exports table data as **multiple separate files** (returned as ZIP archive);false - Stores all data in a **single file** with multiple sheets. Default: false.</param>
-        /// <param name="outPath">(Optional) The folder path where the workbook is stored. The default is null.</param>
-        /// <param name="outStorageName">Output file Storage Name.</param>
-        /// <param name="fontsLocation">Use Custom fonts.</param>
-        /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-        /// <param name="password">The password for opening spreadsheet file.</param>
-        public SplitTableRequest(string  spreadsheet, string  worksheet, string  tableName, string  splitColumnName, bool?  saveSplitColumn, int?  splitRowNumber, bool?  toNewWorkbook, bool?  toMultipleFiles, string  outPath = null, string  outStorageName = null, string  fontsLocation = null, string  region = null, string  password = null)
-        {
-            this.Spreadsheet = spreadsheet;
-            this.worksheet = worksheet;
-            this.tableName = tableName;
-            this.splitColumnName = splitColumnName;
-            this.saveSplitColumn = saveSplitColumn;
-            this.splitRowNumber = splitRowNumber;
-            this.toNewWorkbook = toNewWorkbook;
-            this.toMultipleFiles = toMultipleFiles;
-            this.outPath = outPath;
-            this.outStorageName = outStorageName;
-            this.fontsLocation = fontsLocation;
-            this.region = region;
-            this.password = password;
-        }
-        
-        /// <summary>
-        /// Upload spreadsheet file.
-        /// </summary>
-            public string Spreadsheet { get; set; }
-
-
-        /// <summary>
-        /// Worksheet containing the table.
-        /// </summary>
-        public string worksheet { get; set; }
-
-
-        /// <summary>
-        /// Data table that needs to be split.
-        /// </summary>
-        public string tableName { get; set; }
-
+        public bool SaveSplitColumn { get; set; }
 
         /// <summary>
         /// Column name to split by.
         /// </summary>
-        public string splitColumnName { get; set; }
-
-
-        /// <summary>
-        /// Whether to keep the data in the split column.
-        /// </summary>
-        public bool? saveSplitColumn { get; set; }
-
+        public string SplitColumnName { get; set; }
 
         /// <summary>
-        /// Gets or sets splitRowNumber.
+        /// Parameter splitRowNumber.
         /// </summary>
-        public int? splitRowNumber { get; set; }
-
+        public int SplitRowNumber { get; set; }
 
         /// <summary>
-        /// Export destination control: true - Creates new workbook files containing the split data; false - Adds a new worksheet to the current workbook.
+        /// Upload spreadsheet file.
         /// </summary>
-        public bool? toNewWorkbook { get; set; }
-
+        public FileParameter Spreadsheet { get; set; }
 
         /// <summary>
-        /// true - Exports table data as **multiple separate files** (returned as ZIP archive);false - Stores all data in a **single file** with multiple sheets. Default: false.
+        /// Data table that needs to be split.
         /// </summary>
-        public bool? toMultipleFiles { get; set; }
-
+        public string TableName { get; set; }
 
         /// <summary>
-        /// (Optional) The folder path where the workbook is stored. The default is null.
+        /// true - Exports table data as **multiple separate files** (returned as ZIP archive);false - Stores
+        /// all data in a **single file** with multiple sheets. Default: false.
         /// </summary>
-        public string outPath { get; set; }
-
+        public bool ToMultipleFiles { get; set; }
 
         /// <summary>
-        /// Output file Storage Name.
+        /// Export destination control: true - Creates new workbook files containing the split data; false -
+        /// Adds a new worksheet to the current workbook.
         /// </summary>
-        public string outStorageName { get; set; }
+        public bool ToNewWorkbook { get; set; }
 
+        /// <summary>
+        /// Worksheet containing the table.
+        /// </summary>
+        public string Worksheet { get; set; }
 
         /// <summary>
         /// Use Custom fonts.
         /// </summary>
-        public string fontsLocation { get; set; }
-
+        public string? FontsLocation { get; set; }
 
         /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
+        /// (Optional) The folder path where the workbook is stored. The default is null.
         /// </summary>
-        public string region { get; set; }
+        public string? OutPath { get; set; }
 
+        /// <summary>
+        /// Output file Storage Name.
+        /// </summary>
+        public string? OutStorageName { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="SplitTableRequest" /> with its required parameters.</summary>
+        public SplitTableRequest(bool saveSplitColumn, string splitColumnName, int splitRowNumber, FileParameter spreadsheet, string tableName, bool toMultipleFiles, bool toNewWorkbook, string worksheet)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.SaveSplitColumn = saveSplitColumn;
+            this.SplitColumnName = splitColumnName;
+            this.SplitRowNumber = splitRowNumber;
+            this.Spreadsheet = spreadsheet;
+            this.TableName = tableName;
+            this.ToMultipleFiles = toMultipleFiles;
+            this.ToNewWorkbook = toNewWorkbook;
+            this.Worksheet = worksheet;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'spreadsheet' is set
-            if (    string.IsNullOrEmpty(this.Spreadsheet)    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/split/table";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("worksheet", RequestFormatter.ToStringInvariant(this.Worksheet));
+            query.Add("tableName", RequestFormatter.ToStringInvariant(this.TableName));
+            query.Add("splitColumnName", RequestFormatter.ToStringInvariant(this.SplitColumnName));
+            query.Add("saveSplitColumn", RequestFormatter.ToStringInvariant(this.SaveSplitColumn));
+            query.Add("splitRowNumber", RequestFormatter.ToStringInvariant(this.SplitRowNumber));
+            query.Add("toNewWorkbook", RequestFormatter.ToStringInvariant(this.ToNewWorkbook));
+            query.Add("toMultipleFiles", RequestFormatter.ToStringInvariant(this.ToMultipleFiles));
+            if (this.OutPath != null)
             {
-                throw new ApiException(400, "Missing required parameter 'spreadsheet' when calling SplitTable");
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
             }
-
-            // verify the required parameter 'worksheet' is set
-            if (string.IsNullOrEmpty (this.worksheet ))
+            if (this.OutStorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'worksheet' when calling SplitTable");
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
             }
-
-            // verify the required parameter 'tableName' is set
-            if (string.IsNullOrEmpty (this.tableName ))
+            if (this.FontsLocation != null)
             {
-                throw new ApiException(400, "Missing required parameter 'tableName' when calling SplitTable");
+                query.Add("fontsLocation", RequestFormatter.ToStringInvariant(this.FontsLocation));
             }
-
-            // verify the required parameter 'splitColumnName' is set
-            if (string.IsNullOrEmpty (this.splitColumnName ))
+            if (this.Region != null)
             {
-                throw new ApiException(400, "Missing required parameter 'splitColumnName' when calling SplitTable");
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
             }
-
-            // verify the required parameter 'saveSplitColumn' is set
-            if ( this.saveSplitColumn == null)
+            if (this.Password != null)
             {
-                throw new ApiException(400, "Missing required parameter 'saveSplitColumn' when calling SplitTable");
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
-
-            // verify the required parameter 'splitRowNumber' is set
-            if ( this.splitRowNumber == null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'splitRowNumber' when calling SplitTable");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            // verify the required parameter 'toNewWorkbook' is set
-            if ( this.toNewWorkbook == null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                throw new ApiException(400, "Missing required parameter 'toNewWorkbook' when calling SplitTable");
-            }
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
 
-            // verify the required parameter 'toMultipleFiles' is set
-            if ( this.toMultipleFiles == null)
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.Spreadsheet != null)
             {
-                throw new ApiException(400, "Missing required parameter 'toMultipleFiles' when calling SplitTable");
+                form.Add("@Spreadsheet", this.Spreadsheet);
             }
-
-            var path = baseUri + "/cells/split/table";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "worksheet", this.worksheet);
-            path = UrlHelper.AddQueryParameterToUrl(path, "tableName", this.tableName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "splitColumnName", this.splitColumnName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "saveSplitColumn", this.saveSplitColumn);
-            path = UrlHelper.AddQueryParameterToUrl(path, "splitRowNumber", this.splitRowNumber);
-            path = UrlHelper.AddQueryParameterToUrl(path, "toNewWorkbook", this.toNewWorkbook);
-            path = UrlHelper.AddQueryParameterToUrl(path, "toMultipleFiles", this.toMultipleFiles);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if (!string.IsNullOrEmpty(this.fontsLocation))  path = UrlHelper.AddQueryParameterToUrl(path, "fontsLocation", this.fontsLocation);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
-            {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
-
-             if (!string.IsNullOrEmpty(Spreadsheet ) && System.IO.File.Exists(Spreadsheet )) {
-                 System.IO.FileInfo fileInfo = new System.IO.FileInfo(Spreadsheet);
-                 localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(Spreadsheet), fileInfo.Name));
-             } 
-
-
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+            return form;
         }
     }
 }

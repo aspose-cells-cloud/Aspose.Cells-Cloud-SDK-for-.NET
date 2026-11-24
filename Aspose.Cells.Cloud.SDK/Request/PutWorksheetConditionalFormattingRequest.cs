@@ -25,147 +25,116 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
+    using Aspose.Cells.Cloud.SDK.Model;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PutWorksheetConditionalFormatting" /> operation.
+    /// Request for the PutWorksheetConditionalFormatting operation: PUT
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/conditionalFormattings.
     /// </summary>
-    public class PutWorksheetConditionalFormattingRequest : IRequestModel
+    public class PutWorksheetConditionalFormattingRequest : IRequestOption
     {
+        /// <summary>
+        /// Adds a conditional formatted cell range.
+        /// </summary>
+        public string CellArea { get; set; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="PutWorksheetConditionalFormattingRequest"/> class.
+        /// Parameter formatcondition.
         /// </summary>
-        public PutWorksheetConditionalFormattingRequest()
-        {
+        public FormatCondition Formatcondition { get; set; }
 
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PutWorksheetConditionalFormattingRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="formatcondition"></param>
-            /// <param name="cellArea">Adds a conditional formatted cell range.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PutWorksheetConditionalFormattingRequest(string  name, string  sheetName, FormatCondition  formatcondition, string  cellArea, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.formatcondition = formatcondition;
-                this.cellArea = cellArea;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The worksheet name.
         /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets formatcondition.
-        /// </summary>
-        public FormatCondition formatcondition { get; set; }
-
-
-        /// <summary>
-        /// Adds a conditional formatted cell range.
-        /// </summary>
-        public string cellArea { get; set; }
-
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PutWorksheetConditionalFormattingRequest" /> with its required parameters.</summary>
+        public PutWorksheetConditionalFormattingRequest(string cellArea, FormatCondition formatcondition, string name, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.CellArea = cellArea;
+            this.Formatcondition = formatcondition;
+            this.Name = name;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/conditionalFormattings";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("cellArea", RequestFormatter.ToStringInvariant(this.CellArea));
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PutWorksheetConditionalFormatting");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PutWorksheetConditionalFormatting");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'formatcondition' is set
-            if ( this.formatcondition == null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'formatcondition' when calling PutWorksheetConditionalFormatting");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            // verify the required parameter 'cellArea' is set
-            if (string.IsNullOrEmpty (this.cellArea ))
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                throw new ApiException(400, "Missing required parameter 'cellArea' when calling PutWorksheetConditionalFormatting");
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/conditionalFormattings";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return this.Formatcondition;
+        }
 
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "cellArea", this.cellArea);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
-            {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
-
-            localVarPostBody = ( this.formatcondition != null ? JsonConvert.SerializeObject(this.formatcondition) : null);
-
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

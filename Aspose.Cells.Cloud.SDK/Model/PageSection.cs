@@ -25,61 +25,43 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class summary: Includes interactive discussions, group projects, guest speakers, and practical applications of course material.
+    /// Class summary: Includes interactive discussions, group projects, guest speakers, and practical
+    /// applications of course material.
     /// </summary>
     public class PageSection
     {
         /// <summary>
         /// 0,1,2  left , middle ,right
         /// </summary>
-        public virtual int? Section { get; set; }
+        [JsonPropertyName("Section")]
+        public int? Section { get; set; }
 
         /// <summary>
         /// page context script
-        ///             
         /// </summary>
-        public virtual string Context { get; set; }
+        [JsonPropertyName("Context")]
+        public string? Context { get; set; }
 
         /// <summary>
         /// A property named "Picture" with both getter and setter methods of type string is defined.
         /// </summary>
-        public virtual string Picture { get; set; }
+        [JsonPropertyName("Picture")]
+        public string? Picture { get; set; }
 
         /// <summary>
         /// fisrt page context script
         /// </summary>
-        public virtual string FisrtPageContext { get; set; }
+        [JsonPropertyName("FisrtPageContext")]
+        public string? FisrtPageContext { get; set; }
 
         /// <summary>
         /// Even page context script
         /// </summary>
-        public virtual string EvenPageContext { get; set; }
+        [JsonPropertyName("EvenPageContext")]
+        public string? EvenPageContext { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PageSection {\n");
-            sb.Append("  Section: ").Append(this.Section).Append("\n");
-            sb.Append("  Context: ").Append(this.Context).Append("\n");
-            sb.Append("  Picture: ").Append(this.Picture).Append("\n");
-            sb.Append("  FisrtPageContext: ").Append(this.FisrtPageContext).Append("\n");
-            sb.Append("  EvenPageContext: ").Append(this.EvenPageContext).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

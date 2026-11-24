@@ -25,40 +25,24 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// 1. Collaboration: Students will have the opportunity to work together on group projects and assignments.
-    ///             2. Critical Thinking: Students will be encouraged to analyze, evaluate, and interpret information in a meaningful way.
-    ///             3. Hands-on Learning: Students will participate in experiential activities to apply theoretical knowledge in practical settings.
-    ///             4. Technology Integration: Students will utilize various digital tools and platforms to enhance their learning experience.
-    ///             5. Communication Skills: Students will develop effective verbal and written communication skills through presentations and written assignments.
+    /// 1. Collaboration: Students will have the opportunity to work together on group projects and
+    /// assignments.             2. Critical Thinking: Students will be encouraged to analyze, evaluate, and
+    /// interpret information in a meaningful way.             3. Hands-on Learning: Students will
+    /// participate in experiential activities to apply theoretical knowledge in practical settings.
+    /// 4. Technology Integration: Students will utilize various digital tools and platforms to enhance
+    /// their learning experience.             5. Communication Skills: Students will develop effective
+    /// verbal and written communication skills through presentations and written assignments.
     /// </summary>
     public class CriteriaMultipleFilter : MultipleFilter
     {
         /// <summary>
         /// A property named "Criteria" of type string, allowing both getting and setting its value.
         /// </summary>
-        public virtual string Criteria { get; set; }
+        [JsonPropertyName("Criteria")]
+        public string? Criteria { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CriteriaMultipleFilter {\n");
-            sb.Append("  Criteria: ").Append(this.Criteria).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the collection of all the PivotTable objects on the specified worksheet.
@@ -40,27 +34,11 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class PivotTables : LinkElement
     {
         /// <summary>
-        /// Xml property "PivotTableList" of the class contains a list of "LinkElement" objects with the element name "PivotTable".
+        /// Xml property "PivotTableList" of the class contains a list of "LinkElement" objects with the element
+        /// name "PivotTable".
         /// </summary>
-        public virtual IList<LinkElement> PivotTableList { get; set; }
+        [JsonPropertyName("PivotTableList")]
+        public List<LinkElement>? PivotTableList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PivotTables {\n");
-            sb.Append("  PivotTableList: ").Append(this.PivotTableList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

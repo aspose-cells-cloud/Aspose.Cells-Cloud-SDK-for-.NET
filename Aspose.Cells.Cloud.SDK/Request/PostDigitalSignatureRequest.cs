@@ -25,131 +25,109 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostDigitalSignature" /> operation.
+    /// Request for the PostDigitalSignature operation: POST /v3.0/cells/{name}/digitalsignature.
     /// </summary>
-    public class PostDigitalSignatureRequest : IRequestModel
+    public class PostDigitalSignatureRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="PostDigitalSignatureRequest"/> class.
+        /// The digital signature file path should include both the folder and the file name, along with the
+        /// extension.
         /// </summary>
-        public PostDigitalSignatureRequest()
-        {
+        public string Digitalsignaturefile { get; set; }
 
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostDigitalSignatureRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="digitalsignaturefile">The digital signature file path should include both the folder and the file name, along with the extension.</param>
-            /// <param name="password">The password needed to open an Excel file.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PostDigitalSignatureRequest(string  name, string  digitalsignaturefile, string  password, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.digitalsignaturefile = digitalsignaturefile;
-                this.password = password;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// The digital signature file path should include both the folder and the file name, along with the extension.
-        /// </summary>
-        public string digitalsignaturefile { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The password needed to open an Excel file.
         /// </summary>
-        public string password { get; set; }
-
+        public string Password { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostDigitalSignatureRequest" /> with its required parameters.</summary>
+        public PostDigitalSignatureRequest(string digitalsignaturefile, string name, string password)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Digitalsignaturefile = digitalsignaturefile;
+            this.Name = name;
+            this.Password = password;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/digitalsignature";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("digitalsignaturefile", RequestFormatter.ToStringInvariant(this.Digitalsignaturefile));
+            query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostDigitalSignature");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'digitalsignaturefile' is set
-            if (string.IsNullOrEmpty (this.digitalsignaturefile ))
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'digitalsignaturefile' when calling PostDigitalSignature");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'password' is set
-            if (string.IsNullOrEmpty (this.password ))
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'password' when calling PostDigitalSignature");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            var path = baseUri + "/cells/{name}/digitalsignature";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddQueryParameterToUrl(path, "digitalsignaturefile", this.digitalsignaturefile);
-            path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

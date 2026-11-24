@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents data validation collection.
@@ -40,33 +34,17 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class Validations : LinkElement
     {
         /// <summary>
-        /// Property summary: The property "Count" with an XML element name "count" returns the number of items in the "ValidationList".
+        /// Property summary: The property "Count" with an XML element name "count" returns the number of items
+        /// in the "ValidationList".
         /// </summary>
-        public virtual int? Count { get; set; }
+        [JsonPropertyName("Count")]
+        public int? Count { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets ValidationList.
         /// </summary>
-        public virtual IList<LinkElement> ValidationList { get; set; }
+        [JsonPropertyName("ValidationList")]
+        public List<LinkElement>? ValidationList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Validations {\n");
-            sb.Append("  Count: ").Append(this.Count).Append("\n");
-            sb.Append("  ValidationList: ").Append(this.ValidationList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

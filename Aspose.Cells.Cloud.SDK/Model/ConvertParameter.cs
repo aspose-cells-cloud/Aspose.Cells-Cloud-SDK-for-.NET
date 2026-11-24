@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates convert parameter
@@ -42,25 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// A property "Name" of type string with a getter and setter is declared in the class.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Value.
         /// </summary>
-        public virtual string Value { get; set; }
+        [JsonPropertyName("Value")]
+        public string? Value { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ConvertParameter {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  Value: ").Append(this.Value).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

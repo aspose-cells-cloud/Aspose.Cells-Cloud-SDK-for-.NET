@@ -25,197 +25,161 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.AddTextInRemoteSpreadsheet" /> operation.
+    /// Request for the AddTextInRemoteSpreadsheet operation: PUT
+    /// /v4.0/cells/{name}/worksheets/{worksheet}/range/{range}/content/add/text.
     /// </summary>
-    public class AddTextInRemoteSpreadsheetRequest : IRequestModel
+    public class AddTextInRemoteSpreadsheetRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="AddTextInRemoteSpreadsheetRequest"/> class.
-        /// </summary>
-        public AddTextInRemoteSpreadsheetRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="AddTextInRemoteSpreadsheetRequest"/> class.
-            /// </summary>
-            /// <param name="name">(Required) The name of the workbook file to be retrieved.</param>
-            /// <param name="worksheet">Specify the worksheet of spreadsheet.</param>
-            /// <param name="range">Specify the worksheet range of spreadsheet.</param>
-            /// <param name="text">Specify the added text content.</param>
-            /// <param name="position">Indicates the specific location for adding text content.None, AtTheBeginning, AtTheEnd, BeforeText, AfterText.</param>
-            /// <param name="selectText">Indicates selecting the specific position to add text based on the content of the text.</param>
-            /// <param name="skipEmptyCells">Indicates skip empty cells.</param>
-            /// <param name="folder">(Optional) The folder path where the workbook is stored. The default is null.</param>
-            /// <param name="storageName">(Optional) The name of the storage if using custom cloud storage. Use default storage if omitted.</param>
-            /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-            /// <param name="password">The password for opening spreadsheet file.</param>
-            public AddTextInRemoteSpreadsheetRequest(string  name, string  worksheet, string  range, string  text, string  position, string  selectText = null, bool?  skipEmptyCells = null, string  folder = null, string  storageName = null, string  region = null, string  password = null)
-            {
-                this.name = name;
-                this.worksheet = worksheet;
-                this.range = range;
-                this.text = text;
-                this.position = position;
-                this.selectText = selectText;
-                this.skipEmptyCells = skipEmptyCells;
-                this.folder = folder;
-                this.storageName = storageName;
-                this.region = region;
-                this.password = password;
-            }
-        
         /// <summary>
         /// (Required) The name of the workbook file to be retrieved.
         /// </summary>
-        public string name { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
-        /// Specify the worksheet of spreadsheet.
+        /// Indicates the specific location for adding text content.None, AtTheBeginning, AtTheEnd, BeforeText,
+        /// AfterText.
         /// </summary>
-        public string worksheet { get; set; }
-
+        public string Position { get; set; }
 
         /// <summary>
         /// Specify the worksheet range of spreadsheet.
         /// </summary>
-        public string range { get; set; }
-
+        public string Range { get; set; }
 
         /// <summary>
         /// Specify the added text content.
         /// </summary>
-        public string text { get; set; }
-
-
-        /// <summary>
-        /// Indicates the specific location for adding text content.None, AtTheBeginning, AtTheEnd, BeforeText, AfterText.
-        /// </summary>
-        public string position { get; set; }
-
+        public string Text { get; set; }
 
         /// <summary>
-        /// Indicates selecting the specific position to add text based on the content of the text.
+        /// Specify the worksheet of spreadsheet.
         /// </summary>
-        public string selectText { get; set; }
-
-
-        /// <summary>
-        /// Indicates skip empty cells.
-        /// </summary>
-        public bool? skipEmptyCells { get; set; }
-
+        public string Worksheet { get; set; }
 
         /// <summary>
         /// (Optional) The folder path where the workbook is stored. The default is null.
         /// </summary>
-        public string folder { get; set; }
-
-
-        /// <summary>
-        /// (Optional) The name of the storage if using custom cloud storage. Use default storage if omitted.
-        /// </summary>
-        public string storageName { get; set; }
-
-
-        /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
-        /// </summary>
-        public string region { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// Indicates selecting the specific position to add text based on the content of the text.
+        /// </summary>
+        public string? SelectText { get; set; }
+
+        /// <summary>
+        /// Indicates skip empty cells.
+        /// </summary>
+        public bool? SkipEmptyCells { get; set; }
+
+        /// <summary>
+        /// (Optional) The name of the storage if using custom cloud storage. Use default storage if omitted.
+        /// </summary>
+        public string? StorageName { get; set; }
+
+        /// <summary>Creates a new <see cref="AddTextInRemoteSpreadsheetRequest" /> with its required parameters.</summary>
+        public AddTextInRemoteSpreadsheetRequest(string name, string position, string range, string text, string worksheet)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.Position = position;
+            this.Range = range;
+            this.Text = text;
+            this.Worksheet = worksheet;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/{name}/worksheets/{worksheet}/range/{range}/content/add/text";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{worksheet}", RequestFormatter.ToPathSegment(this.Worksheet));
+            path = path.Replace("{range}", RequestFormatter.ToPathSegment(this.Range));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("text", RequestFormatter.ToStringInvariant(this.Text));
+            query.Add("position", RequestFormatter.ToStringInvariant(this.Position));
+            if (this.SelectText != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling AddTextInRemoteSpreadsheet");
+                query.Add("selectText", RequestFormatter.ToStringInvariant(this.SelectText));
             }
-
-            // verify the required parameter 'worksheet' is set
-            if (string.IsNullOrEmpty (this.worksheet ))
+            if (this.SkipEmptyCells.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'worksheet' when calling AddTextInRemoteSpreadsheet");
+                query.Add("skipEmptyCells", RequestFormatter.ToStringInvariant(this.SkipEmptyCells));
             }
-
-            // verify the required parameter 'range' is set
-            if (string.IsNullOrEmpty (this.range ))
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'range' when calling AddTextInRemoteSpreadsheet");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'text' is set
-            if (string.IsNullOrEmpty (this.text ))
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'text' when calling AddTextInRemoteSpreadsheet");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'position' is set
-            if (string.IsNullOrEmpty (this.position ))
+            if (this.Region != null)
             {
-                throw new ApiException(400, "Missing required parameter 'position' when calling AddTextInRemoteSpreadsheet");
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
             }
-
-            var path = baseUri + "/cells/{name}/worksheets/{worksheet}/range/{range}/content/add/text";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "worksheet", this.worksheet);
-            path = UrlHelper.AddPathParameter(path, "range", this.range);
-            path = UrlHelper.AddQueryParameterToUrl(path, "text", this.text);
-            path = UrlHelper.AddQueryParameterToUrl(path, "position", this.position);
-            if (!string.IsNullOrEmpty(this.selectText))  path = UrlHelper.AddQueryParameterToUrl(path, "selectText", this.selectText);
-            if(this.skipEmptyCells != null)  path = UrlHelper.AddQueryParameterToUrl(path, "skipEmptyCells", this.skipEmptyCells);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+            if (this.Password != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

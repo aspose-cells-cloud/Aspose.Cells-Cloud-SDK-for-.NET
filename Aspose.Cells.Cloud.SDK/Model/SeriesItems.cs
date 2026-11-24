@@ -25,61 +25,38 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class Summary: 
-    ///             - Features: Active class participation, group projects, quizzes, and final exam.
+    /// Class Summary:              - Features: Active class participation, group projects, quizzes, and
+    /// final exam.
     /// </summary>
     public class SeriesItems : LinkElement
     {
         /// <summary>
         /// This property allows setting and getting data for the category.
         /// </summary>
-        public virtual string CategoryData { get; set; }
+        [JsonPropertyName("CategoryData")]
+        public string? CategoryData { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets IsColorVaried.
         /// </summary>
-        public virtual bool? IsColorVaried { get; set; }
+        [JsonPropertyName("IsColorVaried")]
+        public bool? IsColorVaried { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets SecondCatergoryData.
         /// </summary>
-        public virtual string SecondCatergoryData { get; set; }
+        [JsonPropertyName("SecondCatergoryData")]
+        public string? SecondCatergoryData { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets SeriesList.
         /// </summary>
-        public virtual IList<Series> SeriesList { get; set; }
+        [JsonPropertyName("SeriesList")]
+        public List<Series>? SeriesList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SeriesItems {\n");
-            sb.Append("  CategoryData: ").Append(this.CategoryData).Append("\n");
-            sb.Append("  IsColorVaried: ").Append(this.IsColorVaried).Append("\n");
-            sb.Append("  SecondCatergoryData: ").Append(this.SecondCatergoryData).Append("\n");
-            sb.Append("  SeriesList: ").Append(this.SeriesList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

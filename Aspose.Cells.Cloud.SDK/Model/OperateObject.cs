@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents operate object.
@@ -42,25 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents operate object type.
         /// </summary>
-        public virtual string OperateObjectType { get; set; }
+        [JsonPropertyName("OperateObjectType")]
+        public string? OperateObjectType { get; set; }
 
         /// <summary>
         /// Represents position of operate object.
         /// </summary>
-        public virtual OperateObjectPosition Position { get; set; }
+        [JsonPropertyName("Position")]
+        public OperateObjectPosition? Position { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class OperateObject {\n");
-            sb.Append("  OperateObjectType: ").Append(this.OperateObjectType).Append("\n");
-            sb.Append("  Position: ").Append(this.Position).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

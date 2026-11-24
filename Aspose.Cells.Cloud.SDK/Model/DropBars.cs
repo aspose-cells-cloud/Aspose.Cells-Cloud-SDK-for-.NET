@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the up/down bars in a chart.
@@ -42,31 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Gets the .
         /// </summary>
-        public virtual Area Area { get; set; }
+        [JsonPropertyName("Area")]
+        public Area? Area { get; set; }
 
         /// <summary>
         /// Gets the border .
         /// </summary>
-        public virtual Line Border { get; set; }
+        [JsonPropertyName("Border")]
+        public Line? Border { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DropBars {\n");
-            sb.Append("  Area: ").Append(this.Area).Append("\n");
-            sb.Append("  Border: ").Append(this.Border).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// I'm happy to help! Please provide me with the features you would like me to summarize for the class.
@@ -42,33 +35,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Point Column
         /// </summary>
-        public virtual int? ColumnIndex { get; set; }
+        [JsonPropertyName("ColumnIndex")]
+        public int? ColumnIndex { get; set; }
 
         /// <summary>
-        /// data parser method. 
-        ///             ToDateTime
-        ///             ToString
+        /// data parser method.              ToDateTime             ToString
         /// </summary>
-        public virtual string ParseMethod { get; set; }
+        [JsonPropertyName("ParseMethod")]
+        public string? ParseMethod { get; set; }
 
         /// <summary>
         /// A property that allows storing and retrieving custom styling information for an object.
         /// </summary>
-        public virtual string CustomStyle { get; set; }
+        [JsonPropertyName("CustomStyle")]
+        public string? CustomStyle { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CustomParserConfig {\n");
-            sb.Append("  ColumnIndex: ").Append(this.ColumnIndex).Append("\n");
-            sb.Append("  ParseMethod: ").Append(this.ParseMethod).Append("\n");
-            sb.Append("  CustomStyle: ").Append(this.CustomStyle).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

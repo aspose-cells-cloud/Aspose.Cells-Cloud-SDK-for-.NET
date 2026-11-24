@@ -1,29 +1,23 @@
-namespace Aspose.Cells.Cloud.SDK.Api.ExampleQuickstart
+using Aspose.Cells.Cloud;
+using Aspose.Cells.Cloud.SDK.Request;
+
+namespace Aspose.Cells.Cloud.SDK.Examples
 {
-    using Aspose.Cells.Cloud.SDK.Api;
-    using Aspose.Cells.Cloud.SDK.Request;
-
-    public class Example_Repair
+    /// <summary>Protects and then unprotects a local workbook.</summary>
+    public static class Example_Protect
     {
-        public static void Run()
+        public static void Run(AsposeCellsCloudClient client)
         {
-            RepairExcel();
-            UnprotectSpreadsheet();
-        }
-        public static void RepairExcel()
-        {
-            CellsApi cellsApi = new CellsApi(Environment.GetEnvironmentVariable("ProductClientId"), Environment.GetEnvironmentVariable("ProductClientSecret"));
-            Model.FilesResult result = cellsApi.PostRepair(new PostRepairRequest {  File = new Dictionary<string, Stream> { { "NeedRepairedExcel.xlsx", System.IO.File.OpenRead("NeedRepairedExcel.xlsx")} } });
-            foreach (var file in result.Files)
-            {
-                File.WriteAllBytes(file.Filename, Convert.FromBase64String(file.FileContent));
-            }
-        }
+            const string password = "123456";
+            const string modifyPassword = "654321";
 
-        public static void UnprotectSpreadsheet()
-        {
-            CellsApi cellsApi = new CellsApi(Environment.GetEnvironmentVariable("ProductClientId"), Environment.GetEnvironmentVariable("ProductClientSecret"));
-            cellsApi.UnprotectSpreadsheet(new UnprotectSpreadsheetRequest { Spreadsheet = "ProtectedBook1.xlsx", password = "123456", modifyPassword = "654321" }, "UnprotectedBook1.xlsx");
+            var protectedWorkbook = client.Do(new ProtectSpreadsheetRequest(
+                modifyPassword, password, FileParameter.FromPath("EmployeeSalesSummary.xlsx")));
+            ExampleSupport.Save(protectedWorkbook.Body, "EmployeeSalesSummary_Locked.xlsx");
+
+            var unlockedWorkbook = client.Do(new UnprotectSpreadsheetRequest(
+                modifyPassword, password, FileParameter.FromPath("EmployeeSalesSummary_Locked.xlsx")));
+            ExampleSupport.Save(unlockedWorkbook.Body, "EmployeeSalesSummary_Unlocked.xlsx");
         }
     }
 }

@@ -25,81 +25,54 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            This class specifies the shadow effect of the chart element or shape.
-    ///            
     /// </summary>
     public class ShadowEffect
     {
         /// <summary>
         /// Gets and sets the lighting angle. Range from 0 to 359.9 degrees.
-        ///  
         /// </summary>
-        public virtual double? Angle { get; set; }
+        [JsonPropertyName("Angle")]
+        public double? Angle { get; set; }
 
         /// <summary>
         /// Gets and sets the blur of the shadow. Range from 0 to 100 points.
-        ///  
         /// </summary>
-        public virtual double? Blur { get; set; }
+        [JsonPropertyName("Blur")]
+        public double? Blur { get; set; }
 
         /// <summary>
         /// Gets and sets the color of the shadow.
-        ///  
         /// </summary>
-        public virtual CellsColor Color { get; set; }
+        [JsonPropertyName("Color")]
+        public CellsColor? Color { get; set; }
 
         /// <summary>
         /// Gets and sets the distance of the shadow. Range from 0 to 200 points.
-        ///  
         /// </summary>
-        public virtual double? Distance { get; set; }
+        [JsonPropertyName("Distance")]
+        public double? Distance { get; set; }
 
         /// <summary>
         /// Gets and sets the preset shadow type of the shadow.
-        ///  
         /// </summary>
-        public virtual string PresetType { get; set; }
+        [JsonPropertyName("PresetType")]
+        public string? PresetType { get; set; }
 
         /// <summary>
-        /// Gets and sets the size of the shadow. Range from 0 to 2.0. 
-        ///             Meaningless in inner shadow.
-        ///  
+        /// Gets and sets the size of the shadow. Range from 0 to 2.0.              Meaningless in inner shadow.
         /// </summary>
-        public virtual double? Size { get; set; }
+        [JsonPropertyName("Size")]
+        public double? Size { get; set; }
 
         /// <summary>
         /// Gets and sets the degree of transparency of the shadow. Range from 0.0 (opaque) to 1.0 (clear).
-        ///  
         /// </summary>
-        public virtual double? Transparency { get; set; }
+        [JsonPropertyName("Transparency")]
+        public double? Transparency { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ShadowEffect {\n");
-            sb.Append("  Angle: ").Append(this.Angle).Append("\n");
-            sb.Append("  Blur: ").Append(this.Blur).Append("\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("  Distance: ").Append(this.Distance).Append("\n");
-            sb.Append("  PresetType: ").Append(this.PresetType).Append("\n");
-            sb.Append("  Size: ").Append(this.Size).Append("\n");
-            sb.Append("  Transparency: ").Append(this.Transparency).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

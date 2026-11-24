@@ -1,15 +1,19 @@
-namespace Aspose.Cells.Cloud.SDK.Api.ExampleQuickstart
-{
-    using System;
-    using Aspose.Cells.Cloud.SDK.Api;
-    using Aspose.Cells.Cloud.SDK.Request;
+using Aspose.Cells.Cloud;
+using Aspose.Cells.Cloud.SDK.Converter;
+using Aspose.Cells.Cloud.SDK.DataSources;
 
-    public class CellsApiExample
-    {        
-        public void ExampleQuickstart()
+namespace Aspose.Cells.Cloud.SDK.Examples
+{
+    /// <summary>Converts a local workbook to PDF with the high-level converter facade.</summary>
+    public static class Example_QuickStart
+    {
+        public static void Run(AsposeCellsCloudClient client)
         {
-            CellsApi cellsApi = new CellsApi(Environment.GetEnvironmentVariable("ProductClientId"), Environment.GetEnvironmentVariable("ProductClientSecret"));
-            cellsApi.ConvertSpreadsheet(new ConvertSpreadsheetRequest { Spreadsheet = "EmployeeSalesSummary.xlsx", format = "pdf" }, "EmployeeSalesSummary.pdf");            
+            Conversion.Convert(
+                client,
+                new FilePathSource("EmployeeSalesSummary.xlsx"),
+                new FilePathSink("EmployeeSalesSummary.pdf"),
+                Formats.Pdf);
         }
     }
 }

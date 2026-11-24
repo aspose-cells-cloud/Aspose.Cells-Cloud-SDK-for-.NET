@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents autofiltering for the specified worksheet.
@@ -42,43 +36,26 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Gets the collection of the filter columns.
         /// </summary>
-        public virtual IList<FilterColumn> FilterColumns { get; set; }
+        [JsonPropertyName("FilterColumns")]
+        public List<FilterColumn>? FilterColumns { get; set; }
 
         /// <summary>
         /// Represents the range to which the specified AutoFilter applies.
         /// </summary>
-        public virtual string Range { get; set; }
+        [JsonPropertyName("Range")]
+        public string? Range { get; set; }
 
         /// <summary>
         /// Gets the data sorter.
         /// </summary>
-        public virtual DataSorter Sorter { get; set; }
+        [JsonPropertyName("Sorter")]
+        public DataSorter? Sorter { get; set; }
 
         /// <summary>
         /// Indicates whether the AutoFilter button for this column is visible.
         /// </summary>
-        public virtual bool? ShowFilterButton { get; set; }
+        [JsonPropertyName("ShowFilterButton")]
+        public bool? ShowFilterButton { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AutoFilter {\n");
-            sb.Append("  FilterColumns: ").Append(this.FilterColumns).Append("\n");
-            sb.Append("  Range: ").Append(this.Range).Append("\n");
-            sb.Append("  Sorter: ").Append(this.Sorter).Append("\n");
-            sb.Append("  ShowFilterButton: ").Append(this.ShowFilterButton).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

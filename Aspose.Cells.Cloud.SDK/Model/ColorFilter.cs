@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Color filter.
@@ -41,45 +34,33 @@ namespace Aspose.Cells.Cloud.SDK.Model
     {
         /// <summary>
         /// Whether filter by the cell's fill color.
-        ///             
         /// </summary>
-        public virtual bool? FilterByFillColor { get; set; }
+        [JsonPropertyName("FilterByFillColor")]
+        public bool? FilterByFillColor { get; set; }
 
         /// <summary>
         /// A property "Pattern" of type string with a getter and setter is defined.
         /// </summary>
-        public virtual string Pattern { get; set; }
+        [JsonPropertyName("Pattern")]
+        public string? Pattern { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Color.
         /// </summary>
-        public virtual CellsColor Color { get; set; }
+        [JsonPropertyName("Color")]
+        public CellsColor? Color { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets ForegroundColorColor.
         /// </summary>
-        public virtual CellsColor ForegroundColorColor { get; set; }
+        [JsonPropertyName("ForegroundColorColor")]
+        public CellsColor? ForegroundColorColor { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets BackgroundColor.
         /// </summary>
-        public virtual CellsColor BackgroundColor { get; set; }
+        [JsonPropertyName("BackgroundColor")]
+        public CellsColor? BackgroundColor { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ColorFilter {\n");
-            sb.Append("  FilterByFillColor: ").Append(this.FilterByFillColor).Append("\n");
-            sb.Append("  Pattern: ").Append(this.Pattern).Append("\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("  ForegroundColorColor: ").Append(this.ForegroundColorColor).Append("\n");
-            sb.Append("  BackgroundColor: ").Append(this.BackgroundColor).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

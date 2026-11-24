@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Class for disc space information.
@@ -42,25 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Application used disc space.
         /// </summary>
-        public virtual long? UsedSize { get; set; }
+        [JsonPropertyName("UsedSize")]
+        public long? UsedSize { get; set; }
 
         /// <summary>
         /// Total disc space.
         /// </summary>
-        public virtual long? TotalSize { get; set; }
+        [JsonPropertyName("TotalSize")]
+        public long? TotalSize { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DiscUsage {\n");
-            sb.Append("  UsedSize: ").Append(this.UsedSize).Append("\n");
-            sb.Append("  TotalSize: ").Append(this.TotalSize).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

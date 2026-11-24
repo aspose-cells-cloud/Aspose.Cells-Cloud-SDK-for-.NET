@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents save result task parameter.
@@ -42,25 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents result data source.
         /// </summary>
-        public virtual string ResultSource { get; set; }
+        [JsonPropertyName("ResultSource")]
+        public string? ResultSource { get; set; }
 
         /// <summary>
         /// Represents result destination data.
         /// </summary>
-        public virtual ResultDestination ResultDestination { get; set; }
+        [JsonPropertyName("ResultDestination")]
+        public ResultDestination? ResultDestination { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SaveResultTaskParameter {\n");
-            sb.Append("  ResultSource: ").Append(this.ResultSource).Append("\n");
-            sb.Append("  ResultDestination: ").Append(this.ResultDestination).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

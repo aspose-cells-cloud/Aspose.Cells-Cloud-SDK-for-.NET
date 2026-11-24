@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Summary description for DataSorter.
@@ -41,58 +35,40 @@ namespace Aspose.Cells.Cloud.SDK.Model
     {
         /// <summary>
         /// Gets and sets whether case sensitive when comparing string.
-        ///  
         /// </summary>
-        public virtual bool? CaseSensitive { get; set; }
+        [JsonPropertyName("CaseSensitive")]
+        public bool? CaseSensitive { get; set; }
 
         /// <summary>
         /// Represents whether the range has headers.
-        ///  
         /// </summary>
-        public virtual bool? HasHeaders { get; set; }
+        [JsonPropertyName("HasHeaders")]
+        public bool? HasHeaders { get; set; }
 
         /// <summary>
         /// Gets the key list of data sorter.
-        ///             
         /// </summary>
-        public virtual IList<SortKey> KeyList { get; set; }
+        [JsonPropertyName("KeyList")]
+        public List<SortKey>? KeyList { get; set; }
 
         /// <summary>
-        /// True means that sorting orientation is from left to right.
-        ///             False means that sorting orientation is from top to bottom.
-        ///             The default value is false.
-        ///  
+        /// True means that sorting orientation is from left to right.             False means that sorting
+        /// orientation is from top to bottom.             The default value is false.
         /// </summary>
-        public virtual bool? SortLeftToRight { get; set; }
+        [JsonPropertyName("SortLeftToRight")]
+        public bool? SortLeftToRight { get; set; }
 
         /// <summary>
         /// Indicates whether sorting anything that looks like a number.
-        ///  
         /// </summary>
-        public virtual bool? SortAsNumber { get; set; }
+        [JsonPropertyName("SortAsNumber")]
+        public bool? SortAsNumber { get; set; }
 
         /// <summary>
         /// Gets the key list of data sorter.
-        ///  
         /// </summary>
-        public virtual IList<DataSorterKey> Keys { get; set; }
+        [JsonPropertyName("Keys")]
+        public List<DataSorterKey>? Keys { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataSorter {\n");
-            sb.Append("  CaseSensitive: ").Append(this.CaseSensitive).Append("\n");
-            sb.Append("  HasHeaders: ").Append(this.HasHeaders).Append("\n");
-            sb.Append("  KeyList: ").Append(this.KeyList).Append("\n");
-            sb.Append("  SortLeftToRight: ").Append(this.SortLeftToRight).Append("\n");
-            sb.Append("  SortAsNumber: ").Append(this.SortAsNumber).Append("\n");
-            sb.Append("  Keys: ").Append(this.Keys).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

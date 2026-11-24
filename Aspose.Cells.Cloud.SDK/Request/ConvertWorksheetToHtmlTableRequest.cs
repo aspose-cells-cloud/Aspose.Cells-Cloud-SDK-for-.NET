@@ -25,121 +25,106 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.ConvertWorksheetToHtmlTable" /> operation.
+    /// Request for the ConvertWorksheetToHtmlTable operation: PUT /v4.0/cells/convert/worksheet/html-table.
     /// </summary>
-    public class ConvertWorksheetToHtmlTableRequest : IRequestModel
+    public class ConvertWorksheetToHtmlTableRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ConvertWorksheetToHtmlTableRequest"/> class.
-        /// </summary>
-        public ConvertWorksheetToHtmlTableRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ConvertWorksheetToHtmlTableRequest"/> class.
-        /// </summary>
-        /// <param name="spreadsheet">Upload spreadsheet file.</param>
-        /// <param name="worksheet">worksheet name of spreadsheet.</param>
-        /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-        /// <param name="password">The password for opening spreadsheet file.</param>
-        public ConvertWorksheetToHtmlTableRequest(string  spreadsheet, string  worksheet, string  region = null, string  password = null)
-        {
-            this.Spreadsheet = spreadsheet;
-            this.worksheet = worksheet;
-            this.region = region;
-            this.password = password;
-        }
-        
         /// <summary>
         /// Upload spreadsheet file.
         /// </summary>
-            public string Spreadsheet { get; set; }
-
+        public FileParameter Spreadsheet { get; set; }
 
         /// <summary>
         /// worksheet name of spreadsheet.
         /// </summary>
-        public string worksheet { get; set; }
-
-
-        /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
-        /// </summary>
-        public string region { get; set; }
-
+        public string Worksheet { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="ConvertWorksheetToHtmlTableRequest" /> with its required parameters.</summary>
+        public ConvertWorksheetToHtmlTableRequest(FileParameter spreadsheet, string worksheet)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Spreadsheet = spreadsheet;
+            this.Worksheet = worksheet;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'spreadsheet' is set
-            if (    string.IsNullOrEmpty(this.Spreadsheet)    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/convert/worksheet/html-table";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("worksheet", RequestFormatter.ToStringInvariant(this.Worksheet));
+            if (this.Region != null)
             {
-                throw new ApiException(400, "Missing required parameter 'spreadsheet' when calling ConvertWorksheetToHtmlTable");
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
             }
-
-            // verify the required parameter 'worksheet' is set
-            if (string.IsNullOrEmpty (this.worksheet ))
+            if (this.Password != null)
             {
-                throw new ApiException(400, "Missing required parameter 'worksheet' when calling ConvertWorksheetToHtmlTable");
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
-
-            var path = baseUri + "/cells/convert/worksheet/html-table";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "worksheet", this.worksheet);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-             if (!string.IsNullOrEmpty(Spreadsheet ) && System.IO.File.Exists(Spreadsheet )) {
-                 System.IO.FileInfo fileInfo = new System.IO.FileInfo(Spreadsheet);
-                 localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(Spreadsheet), fileInfo.Name));
-             } 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.Spreadsheet != null)
+            {
+                form.Add("@Spreadsheet", this.Spreadsheet);
+            }
+            return form;
         }
     }
 }

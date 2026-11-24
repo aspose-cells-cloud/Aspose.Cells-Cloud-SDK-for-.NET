@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the options of loading the file.
@@ -40,81 +33,72 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class LoadOptions
     {
         /// <summary>
-        /// This class has a public property named "ConvertNumericData" of type string that can be read from and written to.
+        /// This class has a public property named "ConvertNumericData" of type string that can be read from and
+        /// written to.
         /// </summary>
-        public virtual string ConvertNumericData { get; set; }
+        [JsonPropertyName("ConvertNumericData")]
+        public string? ConvertNumericData { get; set; }
 
         /// <summary>
         /// Gets and sets the interrupt monitor.
         /// </summary>
-        public virtual string InterruptMonitor { get; set; }
+        [JsonPropertyName("InterruptMonitor")]
+        public string? InterruptMonitor { get; set; }
 
         /// <summary>
-        /// Gets or sets the user interface language of the Workbook version based on CountryCode that has saved the file.
+        /// Gets or sets the user interface language of the Workbook version based on CountryCode that has saved
+        /// the file.
         /// </summary>
-        public virtual string LanguageCode { get; set; }
+        [JsonPropertyName("LanguageCode")]
+        public string? LanguageCode { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets LoadDataOptions.
         /// </summary>
-        public virtual string LoadDataOptions { get; set; }
+        [JsonPropertyName("LoadDataOptions")]
+        public string? LoadDataOptions { get; set; }
 
         /// <summary>
         /// Gets the load format.
         /// </summary>
-        public virtual string LoadFormat { get; set; }
+        [JsonPropertyName("LoadFormat")]
+        public string? LoadFormat { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets OnlyLoadDocumentProperties.
         /// </summary>
-        public virtual string OnlyLoadDocumentProperties { get; set; }
+        [JsonPropertyName("OnlyLoadDocumentProperties")]
+        public string? OnlyLoadDocumentProperties { get; set; }
 
         /// <summary>
         /// Indicates whether parsing the formula when reading the file.
         /// </summary>
-        public virtual string ParsingFormulaOnOpen { get; set; }
+        [JsonPropertyName("ParsingFormulaOnOpen")]
+        public string? ParsingFormulaOnOpen { get; set; }
 
         /// <summary>
         /// Gets and set the password of the workbook.
         /// </summary>
-        public virtual string Password { get; set; }
+        [JsonPropertyName("Password")]
+        public string? Password { get; set; }
 
         /// <summary>
         /// Gets or sets the system regional settings based on CountryCode at the time the file was loaded.
         /// </summary>
-        public virtual string Region { get; set; }
+        [JsonPropertyName("Region")]
+        public string? Region { get; set; }
 
         /// <summary>
         /// Sets the default standard font name
         /// </summary>
-        public virtual string StandardFont { get; set; }
+        [JsonPropertyName("StandardFont")]
+        public string? StandardFont { get; set; }
 
         /// <summary>
         /// Sets the default standard font size.
         /// </summary>
-        public virtual double? StandardFontSize { get; set; }
+        [JsonPropertyName("StandardFontSize")]
+        public double? StandardFontSize { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class LoadOptions {\n");
-            sb.Append("  ConvertNumericData: ").Append(this.ConvertNumericData).Append("\n");
-            sb.Append("  InterruptMonitor: ").Append(this.InterruptMonitor).Append("\n");
-            sb.Append("  LanguageCode: ").Append(this.LanguageCode).Append("\n");
-            sb.Append("  LoadDataOptions: ").Append(this.LoadDataOptions).Append("\n");
-            sb.Append("  LoadFormat: ").Append(this.LoadFormat).Append("\n");
-            sb.Append("  OnlyLoadDocumentProperties: ").Append(this.OnlyLoadDocumentProperties).Append("\n");
-            sb.Append("  ParsingFormulaOnOpen: ").Append(this.ParsingFormulaOnOpen).Append("\n");
-            sb.Append("  Password: ").Append(this.Password).Append("\n");
-            sb.Append("  Region: ").Append(this.Region).Append("\n");
-            sb.Append("  StandardFont: ").Append(this.StandardFont).Append("\n");
-            sb.Append("  StandardFontSize: ").Append(this.StandardFontSize).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents data source.
@@ -42,25 +35,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents data source type.
         /// </summary>
-        public virtual string DataSourceType { get; set; }
+        [JsonPropertyName("DataSourceType")]
+        public string? DataSourceType { get; set; }
 
         /// <summary>
         /// Represents data path.
         /// </summary>
-        public virtual string DataPath { get; set; }
+        [JsonPropertyName("DataPath")]
+        public string? DataPath { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataSource {\n");
-            sb.Append("  DataSourceType: ").Append(this.DataSourceType).Append("\n");
-            sb.Append("  DataPath: ").Append(this.DataPath).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

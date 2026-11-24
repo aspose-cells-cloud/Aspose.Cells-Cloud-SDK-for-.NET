@@ -25,72 +25,54 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// CombinationSourceData.
+    /// Model CombinationSourceData.
     /// </summary>
     public class CombinationSourceData
     {
         /// <summary>
         /// Gets or sets Tag.
         /// </summary>
-        public virtual string Tag { get; set; }
+        [JsonPropertyName("Tag")]
+        public string? Tag { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets DataSource.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets FileInfo.
         /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
         /// <summary>
         /// Gets or sets Worksheet.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
         /// <summary>
         /// Gets or sets TableName.
         /// </summary>
-        public virtual string TableName { get; set; }
+        [JsonPropertyName("TableName")]
+        public string? TableName { get; set; }
 
         /// <summary>
         /// Gets or sets CellArea.
         /// </summary>
-        public virtual string CellArea { get; set; }
+        [JsonPropertyName("CellArea")]
+        public string? CellArea { get; set; }
 
         /// <summary>
         /// Gets or sets HasHeader.
         /// </summary>
-        public virtual bool? HasHeader { get; set; }
+        [JsonPropertyName("HasHeader")]
+        public bool? HasHeader { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CombinationSourceData {\n");
-            sb.Append("  Tag: ").Append(this.Tag).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("  TableName: ").Append(this.TableName).Append("\n");
-            sb.Append("  CellArea: ").Append(this.CellArea).Append("\n");
-            sb.Append("  HasHeader: ").Append(this.HasHeader).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

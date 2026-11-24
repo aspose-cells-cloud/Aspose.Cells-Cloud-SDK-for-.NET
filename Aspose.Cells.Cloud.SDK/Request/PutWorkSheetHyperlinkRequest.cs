@@ -25,191 +25,137 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PutWorksheetHyperlink" /> operation.
+    /// Request for the PutWorksheetHyperlink operation: PUT
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/hyperlinks.
     /// </summary>
-    public class PutWorksheetHyperlinkRequest : IRequestModel
+    public class PutWorksheetHyperlinkRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="PutWorksheetHyperlinkRequest"/> class.
+        /// Address of the hyperlink.
         /// </summary>
-        public PutWorksheetHyperlinkRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PutWorksheetHyperlinkRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="firstRow">First row of the hyperlink range.</param>
-            /// <param name="firstColumn">First column of the hyperlink range.</param>
-            /// <param name="totalRows">Number of rows in this hyperlink range.</param>
-            /// <param name="totalColumns">Number of columns of this hyperlink range.</param>
-            /// <param name="address">Address of the hyperlink.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PutWorksheetHyperlinkRequest(string  name, string  sheetName, int?  firstRow, int?  firstColumn, int?  totalRows, int?  totalColumns, string  address, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.firstRow = firstRow;
-                this.firstColumn = firstColumn;
-                this.totalRows = totalRows;
-                this.totalColumns = totalColumns;
-                this.address = address;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
-        /// <summary>
-        /// The file name.
-        /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// The worksheet name.
-        /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// First row of the hyperlink range.
-        /// </summary>
-        public int? firstRow { get; set; }
-
+        public string Address { get; set; }
 
         /// <summary>
         /// First column of the hyperlink range.
         /// </summary>
-        public int? firstColumn { get; set; }
-
+        public int FirstColumn { get; set; }
 
         /// <summary>
-        /// Number of rows in this hyperlink range.
+        /// First row of the hyperlink range.
         /// </summary>
-        public int? totalRows { get; set; }
+        public int FirstRow { get; set; }
 
+        /// <summary>
+        /// The file name.
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// The worksheet name.
+        /// </summary>
+        public string SheetName { get; set; }
 
         /// <summary>
         /// Number of columns of this hyperlink range.
         /// </summary>
-        public int? totalColumns { get; set; }
-
+        public int TotalColumns { get; set; }
 
         /// <summary>
-        /// Address of the hyperlink.
+        /// Number of rows in this hyperlink range.
         /// </summary>
-        public string address { get; set; }
-
+        public int TotalRows { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PutWorksheetHyperlinkRequest" /> with its required parameters.</summary>
+        public PutWorksheetHyperlinkRequest(string address, int firstColumn, int firstRow, string name, string sheetName, int totalColumns, int totalRows)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Address = address;
+            this.FirstColumn = firstColumn;
+            this.FirstRow = firstRow;
+            this.Name = name;
+            this.SheetName = sheetName;
+            this.TotalColumns = totalColumns;
+            this.TotalRows = totalRows;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/hyperlinks";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("firstRow", RequestFormatter.ToStringInvariant(this.FirstRow));
+            query.Add("firstColumn", RequestFormatter.ToStringInvariant(this.FirstColumn));
+            query.Add("totalRows", RequestFormatter.ToStringInvariant(this.TotalRows));
+            query.Add("totalColumns", RequestFormatter.ToStringInvariant(this.TotalColumns));
+            query.Add("address", RequestFormatter.ToStringInvariant(this.Address));
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PutWorksheetHyperlink");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PutWorksheetHyperlink");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'firstRow' is set
-            if ( this.firstRow == null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'firstRow' when calling PutWorksheetHyperlink");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            // verify the required parameter 'firstColumn' is set
-            if ( this.firstColumn == null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                throw new ApiException(400, "Missing required parameter 'firstColumn' when calling PutWorksheetHyperlink");
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            // verify the required parameter 'totalRows' is set
-            if ( this.totalRows == null)
-            {
-                throw new ApiException(400, "Missing required parameter 'totalRows' when calling PutWorksheetHyperlink");
-            }
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-            // verify the required parameter 'totalColumns' is set
-            if ( this.totalColumns == null)
-            {
-                throw new ApiException(400, "Missing required parameter 'totalColumns' when calling PutWorksheetHyperlink");
-            }
-
-            // verify the required parameter 'address' is set
-            if (string.IsNullOrEmpty (this.address ))
-            {
-                throw new ApiException(400, "Missing required parameter 'address' when calling PutWorksheetHyperlink");
-            }
-
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/hyperlinks";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "firstRow", this.firstRow);
-            path = UrlHelper.AddQueryParameterToUrl(path, "firstColumn", this.firstColumn);
-            path = UrlHelper.AddQueryParameterToUrl(path, "totalRows", this.totalRows);
-            path = UrlHelper.AddQueryParameterToUrl(path, "totalColumns", this.totalColumns);
-            path = UrlHelper.AddQueryParameterToUrl(path, "address", this.address);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
-            {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
-
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

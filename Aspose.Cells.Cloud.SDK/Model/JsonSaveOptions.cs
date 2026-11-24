@@ -25,132 +25,36 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// JsonSaveOptions.
+    /// Model JsonSaveOptions.
     /// </summary>
     public class JsonSaveOptions : SaveOptions
     {
         /// <summary>
         /// Gets or sets ExportArea.
         /// </summary>
-        public virtual CellArea ExportArea { get; set; }
+        [JsonPropertyName("ExportArea")]
+        public CellArea? ExportArea { get; set; }
 
         /// <summary>
         /// Gets or sets HasHeaderRow.
         /// </summary>
-        public virtual bool? HasHeaderRow { get; set; }
+        [JsonPropertyName("HasHeaderRow")]
+        public bool? HasHeaderRow { get; set; }
 
         /// <summary>
         /// Gets or sets ExportAsString.
         /// </summary>
-        public virtual bool? ExportAsString { get; set; }
+        [JsonPropertyName("ExportAsString")]
+        public bool? ExportAsString { get; set; }
 
         /// <summary>
         /// Gets or sets Indent.
         /// </summary>
-        public virtual string Indent { get; set; }
+        [JsonPropertyName("Indent")]
+        public string? Indent { get; set; }
 
-        /// <summary>
-        /// Gets or sets SaveFormat.
-        /// </summary>
-        public override string SaveFormat { get; set; }
-
-        /// <summary>
-        /// Gets or sets CachedFileFolder.
-        /// </summary>
-        public override string CachedFileFolder { get; set; }
-
-        /// <summary>
-        /// Gets or sets ClearData.
-        /// </summary>
-        public override bool? ClearData { get; set; }
-
-        /// <summary>
-        /// Gets or sets CreateDirectory.
-        /// </summary>
-        public override bool? CreateDirectory { get; set; }
-
-        /// <summary>
-        /// Gets or sets EnableHTTPCompression.
-        /// </summary>
-        public override bool? EnableHTTPCompression { get; set; }
-
-        /// <summary>
-        /// Gets or sets RefreshChartCache.
-        /// </summary>
-        public override bool? RefreshChartCache { get; set; }
-
-        /// <summary>
-        /// Gets or sets SortNames.
-        /// </summary>
-        public override bool? SortNames { get; set; }
-
-        /// <summary>
-        /// Gets or sets ValidateMergedAreas.
-        /// </summary>
-        public override bool? ValidateMergedAreas { get; set; }
-
-        /// <summary>
-        /// Gets or sets MergeAreas.
-        /// </summary>
-        public override bool? MergeAreas { get; set; }
-
-        /// <summary>
-        /// Gets or sets SortExternalNames.
-        /// </summary>
-        public override bool? SortExternalNames { get; set; }
-
-        /// <summary>
-        /// Gets or sets CheckExcelRestriction.
-        /// </summary>
-        public override bool? CheckExcelRestriction { get; set; }
-
-        /// <summary>
-        /// Gets or sets UpdateSmartArt.
-        /// </summary>
-        public override bool? UpdateSmartArt { get; set; }
-
-        /// <summary>
-        /// Gets or sets EncryptDocumentProperties.
-        /// </summary>
-        public override bool? EncryptDocumentProperties { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class JsonSaveOptions {\n");
-            sb.Append("  ExportArea: ").Append(this.ExportArea).Append("\n");
-            sb.Append("  HasHeaderRow: ").Append(this.HasHeaderRow).Append("\n");
-            sb.Append("  ExportAsString: ").Append(this.ExportAsString).Append("\n");
-            sb.Append("  Indent: ").Append(this.Indent).Append("\n");
-            sb.Append("  SaveFormat: ").Append(this.SaveFormat).Append("\n");
-            sb.Append("  CachedFileFolder: ").Append(this.CachedFileFolder).Append("\n");
-            sb.Append("  ClearData: ").Append(this.ClearData).Append("\n");
-            sb.Append("  CreateDirectory: ").Append(this.CreateDirectory).Append("\n");
-            sb.Append("  EnableHTTPCompression: ").Append(this.EnableHTTPCompression).Append("\n");
-            sb.Append("  RefreshChartCache: ").Append(this.RefreshChartCache).Append("\n");
-            sb.Append("  SortNames: ").Append(this.SortNames).Append("\n");
-            sb.Append("  ValidateMergedAreas: ").Append(this.ValidateMergedAreas).Append("\n");
-            sb.Append("  MergeAreas: ").Append(this.MergeAreas).Append("\n");
-            sb.Append("  SortExternalNames: ").Append(this.SortExternalNames).Append("\n");
-            sb.Append("  CheckExcelRestriction: ").Append(this.CheckExcelRestriction).Append("\n");
-            sb.Append("  UpdateSmartArt: ").Append(this.UpdateSmartArt).Append("\n");
-            sb.Append("  EncryptDocumentProperties: ").Append(this.EncryptDocumentProperties).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

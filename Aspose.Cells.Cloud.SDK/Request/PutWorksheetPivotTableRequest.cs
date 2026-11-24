@@ -25,152 +25,139 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PutWorksheetPivotTable" /> operation.
+    /// Request for the PutWorksheetPivotTable operation: PUT
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/pivottables.
     /// </summary>
-    public class PutWorksheetPivotTableRequest : IRequestModel
+    public class PutWorksheetPivotTableRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PutWorksheetPivotTableRequest"/> class.
-        /// </summary>
-        public PutWorksheetPivotTableRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PutWorksheetPivotTableRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="sourceData">The data for the new PivotTable cache.</param>
-            /// <param name="destCellName">The cell in the upper-left corner of the destination range for the PivotTable report.</param>
-            /// <param name="tableName">The name of the new PivotTable.</param>
-            /// <param name="useSameSource">Indicates whether using same data source when another existing PivotTable has used this data source. If the property is true, it will save memory.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PutWorksheetPivotTableRequest(string  name, string  sheetName, string  folder = null, string  sourceData = null, string  destCellName = null, string  tableName = null, bool?  useSameSource = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.folder = folder;
-                this.sourceData = sourceData;
-                this.destCellName = destCellName;
-                this.tableName = tableName;
-                this.useSameSource = useSameSource;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The worksheet name.
         /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// The folder where the file is situated.
-        /// </summary>
-        public string folder { get; set; }
-
-
-        /// <summary>
-        /// The data for the new PivotTable cache.
-        /// </summary>
-        public string sourceData { get; set; }
-
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The cell in the upper-left corner of the destination range for the PivotTable report.
         /// </summary>
-        public string destCellName { get; set; }
-
-
-        /// <summary>
-        /// The name of the new PivotTable.
-        /// </summary>
-        public string tableName { get; set; }
-
+        public string? DestCellName { get; set; }
 
         /// <summary>
-        /// Indicates whether using same data source when another existing PivotTable has used this data source. If the property is true, it will save memory.
+        /// The folder where the file is situated.
         /// </summary>
-        public bool? useSameSource { get; set; }
+        public string? Folder { get; set; }
 
+        /// <summary>
+        /// The data for the new PivotTable cache.
+        /// </summary>
+        public string? SourceData { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// The name of the new PivotTable.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? TableName { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// Indicates whether using same data source when another existing PivotTable has used this data source.
+        /// If the property is true, it will save memory.
+        /// </summary>
+        public bool? UseSameSource { get; set; }
+
+        /// <summary>Creates a new <see cref="PutWorksheetPivotTableRequest" /> with its required parameters.</summary>
+        public PutWorksheetPivotTableRequest(string name, string sheetName)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.SheetName = sheetName;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/pivottables";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PutWorksheetPivotTable");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.SourceData != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PutWorksheetPivotTable");
+                query.Add("sourceData", RequestFormatter.ToStringInvariant(this.SourceData));
             }
-
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/pivottables";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.sourceData))  path = UrlHelper.AddQueryParameterToUrl(path, "sourceData", this.sourceData);
-            if (!string.IsNullOrEmpty(this.destCellName))  path = UrlHelper.AddQueryParameterToUrl(path, "destCellName", this.destCellName);
-            if (!string.IsNullOrEmpty(this.tableName))  path = UrlHelper.AddQueryParameterToUrl(path, "tableName", this.tableName);
-            if(this.useSameSource != null)  path = UrlHelper.AddQueryParameterToUrl(path, "useSameSource", this.useSameSource);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
+            if (this.DestCellName != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("destCellName", RequestFormatter.ToStringInvariant(this.DestCellName));
             }
+            if (this.TableName != null)
+            {
+                query.Add("tableName", RequestFormatter.ToStringInvariant(this.TableName));
+            }
+            if (this.UseSameSource.HasValue)
+            {
+                query.Add("useSameSource", RequestFormatter.ToStringInvariant(this.UseSameSource));
+            }
+            if (this.StorageName != null)
+            {
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

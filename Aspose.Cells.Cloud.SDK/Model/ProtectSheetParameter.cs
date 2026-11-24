@@ -25,126 +25,110 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class Summary: The features discussed include natural language processing, image recognition, data visualization, clustering, regression, classification, and recommendation systems.
+    /// Class Summary: The features discussed include natural language processing, image recognition, data
+    /// visualization, clustering, regression, classification, and recommendation systems.
     /// </summary>
     public class ProtectSheetParameter
     {
         /// <summary>
         /// Property Summary: Defines a public string property for the ProtectionType.
         /// </summary>
-        public virtual string ProtectionType { get; set; }
+        [JsonPropertyName("ProtectionType")]
+        public string? ProtectionType { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Password.
         /// </summary>
-        public virtual string Password { get; set; }
+        [JsonPropertyName("Password")]
+        public string? Password { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowEditArea.
         /// </summary>
-        public virtual IList<string> AllowEditArea { get; set; }
+        [JsonPropertyName("AllowEditArea")]
+        public List<string>? AllowEditArea { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowDeletingColumn.
         /// </summary>
-        public virtual string AllowDeletingColumn { get; set; }
+        [JsonPropertyName("AllowDeletingColumn")]
+        public string? AllowDeletingColumn { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowDeletingRow.
         /// </summary>
-        public virtual string AllowDeletingRow { get; set; }
+        [JsonPropertyName("AllowDeletingRow")]
+        public string? AllowDeletingRow { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowFiltering.
         /// </summary>
-        public virtual string AllowFiltering { get; set; }
+        [JsonPropertyName("AllowFiltering")]
+        public string? AllowFiltering { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowFormattingCell.
         /// </summary>
-        public virtual string AllowFormattingCell { get; set; }
+        [JsonPropertyName("AllowFormattingCell")]
+        public string? AllowFormattingCell { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowFormattingColumn.
         /// </summary>
-        public virtual string AllowFormattingColumn { get; set; }
+        [JsonPropertyName("AllowFormattingColumn")]
+        public string? AllowFormattingColumn { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowFormattingRow.
         /// </summary>
-        public virtual string AllowFormattingRow { get; set; }
+        [JsonPropertyName("AllowFormattingRow")]
+        public string? AllowFormattingRow { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowInsertingColumn.
         /// </summary>
-        public virtual string AllowInsertingColumn { get; set; }
+        [JsonPropertyName("AllowInsertingColumn")]
+        public string? AllowInsertingColumn { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowInsertingHyperlink.
         /// </summary>
-        public virtual string AllowInsertingHyperlink { get; set; }
+        [JsonPropertyName("AllowInsertingHyperlink")]
+        public string? AllowInsertingHyperlink { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowInsertingRow.
         /// </summary>
-        public virtual string AllowInsertingRow { get; set; }
+        [JsonPropertyName("AllowInsertingRow")]
+        public string? AllowInsertingRow { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowSelectingLockedCell.
         /// </summary>
-        public virtual string AllowSelectingLockedCell { get; set; }
+        [JsonPropertyName("AllowSelectingLockedCell")]
+        public string? AllowSelectingLockedCell { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowSelectingUnlockedCell.
         /// </summary>
-        public virtual string AllowSelectingUnlockedCell { get; set; }
+        [JsonPropertyName("AllowSelectingUnlockedCell")]
+        public string? AllowSelectingUnlockedCell { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowSorting.
         /// </summary>
-        public virtual string AllowSorting { get; set; }
+        [JsonPropertyName("AllowSorting")]
+        public string? AllowSorting { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AllowUsingPivotTable.
         /// </summary>
-        public virtual string AllowUsingPivotTable { get; set; }
+        [JsonPropertyName("AllowUsingPivotTable")]
+        public string? AllowUsingPivotTable { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ProtectSheetParameter {\n");
-            sb.Append("  ProtectionType: ").Append(this.ProtectionType).Append("\n");
-            sb.Append("  Password: ").Append(this.Password).Append("\n");
-            sb.Append("  AllowEditArea: ").Append(this.AllowEditArea).Append("\n");
-            sb.Append("  AllowDeletingColumn: ").Append(this.AllowDeletingColumn).Append("\n");
-            sb.Append("  AllowDeletingRow: ").Append(this.AllowDeletingRow).Append("\n");
-            sb.Append("  AllowFiltering: ").Append(this.AllowFiltering).Append("\n");
-            sb.Append("  AllowFormattingCell: ").Append(this.AllowFormattingCell).Append("\n");
-            sb.Append("  AllowFormattingColumn: ").Append(this.AllowFormattingColumn).Append("\n");
-            sb.Append("  AllowFormattingRow: ").Append(this.AllowFormattingRow).Append("\n");
-            sb.Append("  AllowInsertingColumn: ").Append(this.AllowInsertingColumn).Append("\n");
-            sb.Append("  AllowInsertingHyperlink: ").Append(this.AllowInsertingHyperlink).Append("\n");
-            sb.Append("  AllowInsertingRow: ").Append(this.AllowInsertingRow).Append("\n");
-            sb.Append("  AllowSelectingLockedCell: ").Append(this.AllowSelectingLockedCell).Append("\n");
-            sb.Append("  AllowSelectingUnlockedCell: ").Append(this.AllowSelectingUnlockedCell).Append("\n");
-            sb.Append("  AllowSorting: ").Append(this.AllowSorting).Append("\n");
-            sb.Append("  AllowUsingPivotTable: ").Append(this.AllowUsingPivotTable).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

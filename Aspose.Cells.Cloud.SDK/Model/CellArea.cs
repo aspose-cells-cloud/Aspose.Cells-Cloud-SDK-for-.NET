@@ -25,54 +25,36 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// CellArea.
+    /// Model CellArea.
     /// </summary>
     public class CellArea
     {
         /// <summary>
         /// Gets or sets EndColumn.
         /// </summary>
-        public virtual int? EndColumn { get; set; }
+        [JsonPropertyName("EndColumn")]
+        public int? EndColumn { get; set; }
 
         /// <summary>
         /// Gets or sets EndRow.
         /// </summary>
-        public virtual int? EndRow { get; set; }
+        [JsonPropertyName("EndRow")]
+        public int? EndRow { get; set; }
 
         /// <summary>
         /// Gets or sets StartColumn.
         /// </summary>
-        public virtual int? StartColumn { get; set; }
+        [JsonPropertyName("StartColumn")]
+        public int? StartColumn { get; set; }
 
         /// <summary>
         /// Gets or sets StartRow.
         /// </summary>
-        public virtual int? StartRow { get; set; }
+        [JsonPropertyName("StartRow")]
+        public int? StartRow { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CellArea {\n");
-            sb.Append("  EndColumn: ").Append(this.EndColumn).Append("\n");
-            sb.Append("  EndRow: ").Append(this.EndRow).Append("\n");
-            sb.Append("  StartColumn: ").Append(this.StartColumn).Append("\n");
-            sb.Append("  StartRow: ").Append(this.StartRow).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

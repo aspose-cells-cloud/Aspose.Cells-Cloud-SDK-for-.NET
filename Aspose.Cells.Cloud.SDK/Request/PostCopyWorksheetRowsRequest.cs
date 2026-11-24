@@ -25,170 +25,132 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostCopyWorksheetRows" /> operation.
+    /// Request for the PostCopyWorksheetRows operation: POST
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/cells/rows/copy.
     /// </summary>
-    public class PostCopyWorksheetRowsRequest : IRequestModel
+    public class PostCopyWorksheetRowsRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostCopyWorksheetRowsRequest"/> class.
-        /// </summary>
-        public PostCopyWorksheetRowsRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostCopyWorksheetRowsRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="sourceRowIndex">Source row index</param>
-            /// <param name="destinationRowIndex">Destination row index</param>
-            /// <param name="rowNumber">The copied row number</param>
-            /// <param name="worksheet">The worksheet name.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PostCopyWorksheetRowsRequest(string  name, string  sheetName, int?  sourceRowIndex, int?  destinationRowIndex, int?  rowNumber, string  worksheet = null, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.sourceRowIndex = sourceRowIndex;
-                this.destinationRowIndex = destinationRowIndex;
-                this.rowNumber = rowNumber;
-                this.worksheet = worksheet;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
-        /// <summary>
-        /// The file name.
-        /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// The worksheet name.
-        /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// Source row index
-        /// </summary>
-        public int? sourceRowIndex { get; set; }
-
-
         /// <summary>
         /// Destination row index
         /// </summary>
-        public int? destinationRowIndex { get; set; }
+        public int DestinationRowIndex { get; set; }
 
+        /// <summary>
+        /// The file name.
+        /// </summary>
+        public string Name { get; set; }
 
         /// <summary>
         /// The copied row number
         /// </summary>
-        public int? rowNumber { get; set; }
-
+        public int RowNumber { get; set; }
 
         /// <summary>
         /// The worksheet name.
         /// </summary>
-        public string worksheet { get; set; }
+        public string SheetName { get; set; }
 
+        /// <summary>
+        /// Source row index
+        /// </summary>
+        public int SourceRowIndex { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// The worksheet name.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Worksheet { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostCopyWorksheetRowsRequest" /> with its required parameters.</summary>
+        public PostCopyWorksheetRowsRequest(int destinationRowIndex, string name, int rowNumber, string sheetName, int sourceRowIndex)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.DestinationRowIndex = destinationRowIndex;
+            this.Name = name;
+            this.RowNumber = rowNumber;
+            this.SheetName = sheetName;
+            this.SourceRowIndex = sourceRowIndex;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/cells/rows/copy";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("sourceRowIndex", RequestFormatter.ToStringInvariant(this.SourceRowIndex));
+            query.Add("destinationRowIndex", RequestFormatter.ToStringInvariant(this.DestinationRowIndex));
+            query.Add("rowNumber", RequestFormatter.ToStringInvariant(this.RowNumber));
+            if (this.Worksheet != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostCopyWorksheetRows");
+                query.Add("worksheet", RequestFormatter.ToStringInvariant(this.Worksheet));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PostCopyWorksheetRows");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'sourceRowIndex' is set
-            if ( this.sourceRowIndex == null)
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sourceRowIndex' when calling PostCopyWorksheetRows");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'destinationRowIndex' is set
-            if ( this.destinationRowIndex == null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'destinationRowIndex' when calling PostCopyWorksheetRows");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            // verify the required parameter 'rowNumber' is set
-            if ( this.rowNumber == null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                throw new ApiException(400, "Missing required parameter 'rowNumber' when calling PostCopyWorksheetRows");
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/cells/rows/copy";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "sourceRowIndex", this.sourceRowIndex);
-            path = UrlHelper.AddQueryParameterToUrl(path, "destinationRowIndex", this.destinationRowIndex);
-            path = UrlHelper.AddQueryParameterToUrl(path, "rowNumber", this.rowNumber);
-            if (!string.IsNullOrEmpty(this.worksheet))  path = UrlHelper.AddQueryParameterToUrl(path, "worksheet", this.worksheet);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
-            {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
-
-
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

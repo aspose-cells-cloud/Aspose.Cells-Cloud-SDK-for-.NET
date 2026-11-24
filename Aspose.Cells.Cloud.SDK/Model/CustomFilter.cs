@@ -25,45 +25,24 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents the custom filter.
-    ///            
     /// </summary>
     public class CustomFilter
     {
         /// <summary>
         /// Gets and sets the criteria.
-        ///  
         /// </summary>
-        public virtual Object Criteria { get; set; }
+        [JsonPropertyName("Criteria")]
+        public object? Criteria { get; set; }
 
         /// <summary>
         /// Gets and sets the filter operator type.
-        ///  
         /// </summary>
-        public virtual string FilterOperatorType { get; set; }
+        [JsonPropertyName("FilterOperatorType")]
+        public string? FilterOperatorType { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CustomFilter {\n");
-            sb.Append("  Criteria: ").Append(this.Criteria).Append("\n");
-            sb.Append("  FilterOperatorType: ").Append(this.FilterOperatorType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

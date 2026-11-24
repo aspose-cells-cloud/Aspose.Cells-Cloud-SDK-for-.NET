@@ -25,42 +25,25 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// I'm sorry, I just realized you didn't provide any features for me to summarize. Please provide the features you'd like me to summarize for the class.
+    /// I'm sorry, I just realized you didn't provide any features for me to summarize. Please provide the
+    /// features you'd like me to summarize for the class.
     /// </summary>
     public class FileSource
     {
         /// <summary>
         /// A property named FileSourceType of type FileSourceType that can be accessed and modified.
         /// </summary>
-        public virtual string FileSourceType { get; set; }
+        [JsonPropertyName("FileSourceType")]
+        public string? FileSourceType { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets FilePath.
         /// </summary>
-        public virtual string FilePath { get; set; }
+        [JsonPropertyName("FilePath")]
+        public string? FilePath { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class FileSource {\n");
-            sb.Append("  FileSourceType: ").Append(this.FileSourceType).Append("\n");
-            sb.Append("  FilePath: ").Append(this.FilePath).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

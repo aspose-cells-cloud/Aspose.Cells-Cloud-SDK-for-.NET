@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Encapsulates the object that represents a single Workbook cell.
@@ -42,116 +35,99 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Gets the name of the cell.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Gets row number (zero based) of the cell.
         /// </summary>
-        public virtual int? Row { get; set; }
+        [JsonPropertyName("Row")]
+        public int? Row { get; set; }
 
         /// <summary>
         /// Gets column number (zero based) of the cell.
         /// </summary>
-        public virtual int? Column { get; set; }
+        [JsonPropertyName("Column")]
+        public int? Column { get; set; }
 
         /// <summary>
         /// Gets the value contained in this cell.
         /// </summary>
-        public virtual string Value { get; set; }
+        [JsonPropertyName("Value")]
+        public string? Value { get; set; }
 
         /// <summary>
         /// Represents cell value type.
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
         /// <summary>
         /// Gets or sets a formula of the .
         /// </summary>
-        public virtual string Formula { get; set; }
+        [JsonPropertyName("Formula")]
+        public string? Formula { get; set; }
 
         /// <summary>
         /// Represents if the specified cell contains formula.
         /// </summary>
-        public virtual bool? IsFormula { get; set; }
+        [JsonPropertyName("IsFormula")]
+        public bool? IsFormula { get; set; }
 
         /// <summary>
         /// Checks if a cell is part of a merged range or not.
         /// </summary>
-        public virtual bool? IsMerged { get; set; }
+        [JsonPropertyName("IsMerged")]
+        public bool? IsMerged { get; set; }
 
         /// <summary>
-        /// Indicates the cell's formula is and array formula 
-        ///                         and it is the first cell of the array.
+        /// Indicates the cell's formula is and array formula                          and it is the first cell
+        /// of the array.
         /// </summary>
-        public virtual bool? IsArrayHeader { get; set; }
+        [JsonPropertyName("IsArrayHeader")]
+        public bool? IsArrayHeader { get; set; }
 
         /// <summary>
         /// Indicates whether the cell formula is an array formula.
         /// </summary>
-        public virtual bool? IsInArray { get; set; }
+        [JsonPropertyName("IsInArray")]
+        public bool? IsInArray { get; set; }
 
         /// <summary>
         /// Checks if the value of this cell is an error.
         /// </summary>
-        public virtual bool? IsErrorValue { get; set; }
+        [JsonPropertyName("IsErrorValue")]
+        public bool? IsErrorValue { get; set; }
 
         /// <summary>
         /// Indicates whether this cell is part of table formula.
         /// </summary>
-        public virtual bool? IsInTable { get; set; }
+        [JsonPropertyName("IsInTable")]
+        public bool? IsInTable { get; set; }
 
         /// <summary>
         /// Indicates if the cell's style is set. If return false, it means this cell has a default cell format.
         /// </summary>
-        public virtual bool? IsStyleSet { get; set; }
+        [JsonPropertyName("IsStyleSet")]
+        public bool? IsStyleSet { get; set; }
 
         /// <summary>
         /// Gets and sets the html string which contains data and some formats in this cell.
         /// </summary>
-        public virtual string HtmlString { get; set; }
+        [JsonPropertyName("HtmlString")]
+        public string? HtmlString { get; set; }
 
         /// <summary>
         /// This class property represents a style element with the specified XML element name.
         /// </summary>
-        public virtual LinkElement Style { get; set; }
+        [JsonPropertyName("Style")]
+        public LinkElement? Style { get; set; }
 
         /// <summary>
         /// Gets the parent worksheet.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Cell {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  Row: ").Append(this.Row).Append("\n");
-            sb.Append("  Column: ").Append(this.Column).Append("\n");
-            sb.Append("  Value: ").Append(this.Value).Append("\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("  Formula: ").Append(this.Formula).Append("\n");
-            sb.Append("  IsFormula: ").Append(this.IsFormula).Append("\n");
-            sb.Append("  IsMerged: ").Append(this.IsMerged).Append("\n");
-            sb.Append("  IsArrayHeader: ").Append(this.IsArrayHeader).Append("\n");
-            sb.Append("  IsInArray: ").Append(this.IsInArray).Append("\n");
-            sb.Append("  IsErrorValue: ").Append(this.IsErrorValue).Append("\n");
-            sb.Append("  IsInTable: ").Append(this.IsInTable).Append("\n");
-            sb.Append("  IsStyleSet: ").Append(this.IsStyleSet).Append("\n");
-            sb.Append("  HtmlString: ").Append(this.HtmlString).Append("\n");
-            sb.Append("  Style: ").Append(this.Style).Append("\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

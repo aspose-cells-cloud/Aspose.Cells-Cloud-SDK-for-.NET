@@ -25,43 +25,25 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents the multiple filter collection.
-    ///            
     /// </summary>
     public class MultipleFilters
     {
         /// <summary>
         /// A nullable boolean property that determines if a blank space should be matched.
         /// </summary>
-        public virtual bool? MatchBlank { get; set; }
+        [JsonPropertyName("MatchBlank")]
+        public bool? MatchBlank { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets MultipleFilterList.
         /// </summary>
-        public virtual IList<MultipleFilter> MultipleFilterList { get; set; }
+        [JsonPropertyName("MultipleFilterList")]
+        public List<MultipleFilter>? MultipleFilterList { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class MultipleFilters {\n");
-            sb.Append("  MatchBlank: ").Append(this.MatchBlank).Append("\n");
-            sb.Append("  MultipleFilterList: ").Append(this.MultipleFilterList).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,144 +25,128 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
+    using Aspose.Cells.Cloud.SDK.Model;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostWorkbookDataCleansing" /> operation.
+    /// Request for the PostWorkbookDataCleansing operation: POST /v3.0/cells/{name}/datacleansing.
     /// </summary>
-    public class PostWorkbookDataCleansingRequest : IRequestModel
+    public class PostWorkbookDataCleansingRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostWorkbookDataCleansingRequest"/> class.
-        /// </summary>
-        public PostWorkbookDataCleansingRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostWorkbookDataCleansingRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="dataCleansing">data cleansing content.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            /// <param name="password">The file password. </param>
-            /// <param name="region">The regional settings for workbook.</param>
-            /// <param name="checkExcelRestriction"></param>
-            public PostWorkbookDataCleansingRequest(string  name, DataCleansing  dataCleansing, string  folder = null, string  storageName = null, string  password = null, string  region = null, bool?  checkExcelRestriction = null)
-            {
-                this.name = name;
-                this.dataCleansing = dataCleansing;
-                this.folder = folder;
-                this.storageName = storageName;
-                this.password = password;
-                this.region = region;
-                this.checkExcelRestriction = checkExcelRestriction;
-            }
-        
-        /// <summary>
-        /// The file name.
-        /// </summary>
-        public string name { get; set; }
-
-
         /// <summary>
         /// data cleansing content.
         /// </summary>
-        public DataCleansing dataCleansing { get; set; }
+        public DataCleansing DataCleansing { get; set; }
 
+        /// <summary>
+        /// The file name.
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Parameter checkExcelRestriction.
+        /// </summary>
+        public bool? CheckExcelRestriction { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
-
-
-        /// <summary>
-        /// The storage name where the file is situated.
-        /// </summary>
-        public string storageName { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
-        /// The file password. 
+        /// The file password.
         /// </summary>
-        public string password { get; set; }
-
+        public string? Password { get; set; }
 
         /// <summary>
         /// The regional settings for workbook.
         /// </summary>
-        public string region { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets checkExcelRestriction.
-        /// </summary>
-        public bool? checkExcelRestriction { get; set; }
-        
+        public string? Region { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// The storage name where the file is situated.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? StorageName { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostWorkbookDataCleansingRequest" /> with its required parameters.</summary>
+        public PostWorkbookDataCleansingRequest(DataCleansing dataCleansing, string name)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.DataCleansing = dataCleansing;
+            this.Name = name;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/datacleansing";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostWorkbookDataCleansing");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'dataCleansing' is set
-            if ( this.dataCleansing == null)
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'dataCleansing' when calling PostWorkbookDataCleansing");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            var path = baseUri + "/cells/{name}/datacleansing";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if(this.checkExcelRestriction != null)  path = UrlHelper.AddQueryParameterToUrl(path, "checkExcelRestriction", this.checkExcelRestriction);
-            if (this.extendQueryParameterMap != null)
+            if (this.Password != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            if (this.CheckExcelRestriction.HasValue)
+            {
+                query.Add("checkExcelRestriction", RequestFormatter.ToStringInvariant(this.CheckExcelRestriction));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
-            localVarPostBody = ( this.dataCleansing != null ? JsonConvert.SerializeObject(this.dataCleansing) : null);
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return this.DataCleansing;
+        }
 
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

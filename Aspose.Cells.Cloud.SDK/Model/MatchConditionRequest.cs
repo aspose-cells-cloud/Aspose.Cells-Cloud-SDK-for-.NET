@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates the match condition that needs to be processed for the file name.
@@ -42,25 +36,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Regex Pattern.
         /// </summary>
-        public virtual string RegexPattern { get; set; }
+        [JsonPropertyName("RegexPattern")]
+        public string? RegexPattern { get; set; }
 
         /// <summary>
         /// Name list.
         /// </summary>
-        public virtual IList<string> FullMatchConditions { get; set; }
+        [JsonPropertyName("FullMatchConditions")]
+        public List<string>? FullMatchConditions { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class MatchConditionRequest {\n");
-            sb.Append("  RegexPattern: ").Append(this.RegexPattern).Append("\n");
-            sb.Append("  FullMatchConditions: ").Append(this.FullMatchConditions).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -1,50 +1,61 @@
-public static class Example_MergeSpreadsheet
+using Aspose.Cells.Cloud;
+using Aspose.Cells.Cloud.SDK;
+using Aspose.Cells.Cloud.SDK.Converter;
+using Aspose.Cells.Cloud.SDK.DataProcessing;
+using Aspose.Cells.Cloud.SDK.DataSources;
+using Aspose.Cells.Cloud.SDK.Request;
+
+namespace Aspose.Cells.Cloud.SDK.Examples
 {
-    public static void Run()
+    /// <summary>Merges local and cloud spreadsheets.</summary>
+    public static class Example_MergeSpreadsheet
     {
-        MergedLocalFiles();
-        MergeRemoteSpreadsheet();
-        MergeSpreadsheetInRemoteFolder();
-    }
+        public static void Run(AsposeCellsCloudClient client)
+        {
+            MergedLocalFiles(client);
+            MergeSpreadsheetsInRemoteFolder(client);
+            MergeRemoteSpreadsheet(client);
+        }
 
-    private static void MergedLocalFiles()
-    {
-        // Get your Client ID and Client Secret from https://dashboard.aspose.cloud (free registration is required).
-        var cellsApi = new Aspose.Cells.Cloud.SDK.Api.CellsApi(System.Environment.GetEnvironmentVariable("ProductClientId"), System.Environment.GetEnvironmentVariable("ProductClientSecret"));
-        // Build merge request parameters 
-        var request = new Aspose.Cells.Cloud.SDK.Request.MergeSpreadsheetsRequest();
-        IDictionary<string, System.IO.Stream> mapFiles = new Dictionary<string, System.IO.Stream>();
-        mapFiles.Add("Book1.xlsx", File.OpenRead(@"c:\testdata\Book1.xlsx"));
-        mapFiles.Add("Book2.xlsx", File.OpenRead(@"c:\testdata\Book2.xlsx"));
-        request.Spreadsheet = mapFiles;
-        request.outFormat = "pdf";
-        cellsApi.MergeSpreadsheets(request, "MergedResultFile.pdf");
-    }
+        private static void MergedLocalFiles(AsposeCellsCloudClient client)
+        {
+            // v4.0 merges the worksheets of one local workbook. The legacy
+            // map-of-local-files form is no longer part of the generated API.
+            DataProcessor.MergeSpreadsheet(
+                client,
+                new FilePathSource("CompanySales.xlsx"),
+                new FilePathSink("MergedLocalFiles.pdf"),
+                DataProcessingOptions.OutFormat(Formats.Pdf),
+                DataProcessingOptions.MergeInOneSheet(true));
+        }
 
-    private static void MergeRemoteSpreadsheet()
-    {
-        // Get your Client ID and Client Secret from https://dashboard.aspose.cloud (free registration is required).
-        var cellsApi = new Aspose.Cells.Cloud.SDK.Api.CellsApi(System.Environment.GetEnvironmentVariable("ProductClientId"), System.Environment.GetEnvironmentVariable("ProductClientSecret"));
-        // Build merge request parameters 
-        var request = new Aspose.Cells.Cloud.SDK.Request.MergeSpreadsheetsInRemoteFolderRequest();
-        // Storage directory that needs to merge files
-        request.folder = "RemoteFolder";
-        request.fileMatchExpression = "*xlsx$";
-        request.outFormat = "pdf";
-        cellsApi.MergeSpreadsheetsInRemoteFolder(request, "MergedResultOutPutToLocalFile.pdf");
-    }
+        private static void MergeSpreadsheetsInRemoteFolder(AsposeCellsCloudClient client)
+        {
+            const string folder = "RemoteFolder";
+            ExampleSupport.Upload(client, "CompanySales.xlsx", folder + "/CompanySales.xlsx");
+            ExampleSupport.Upload(client, "EmployeeSalesSummary.xlsx", folder + "/EmployeeSalesSummary.xlsx");
 
-    private static void MergeSpreadsheetInRemoteFolder()
-    {
-        // Get your Client ID and Client Secret from https://dashboard.aspose.cloud (free registration is required).
-        var cellsApi = new Aspose.Cells.Cloud.SDK.Api.CellsApi(System.Environment.GetEnvironmentVariable("ProductClientId"), System.Environment.GetEnvironmentVariable("ProductClientSecret"));
-        // Build merge request parameters 
-        var request = new Aspose.Cells.Cloud.SDK.Request.MergeRemoteSpreadsheetRequest();
+            var response = client.Do(new MergeSpreadsheetsInRemoteFolderRequest(folder)
+            {
+                FileMatchExpression = "*xlsx$",
+                OutFormat = Formats.Pdf,
+            });
+            ExampleSupport.Save(response.Body, "MergedResultOutPutToLocalFile.pdf");
+        }
 
-        request.name = "Book1.xlsx";
-        request.folder = "RemoteFolder1";
-        request.mergedSpreadsheet = "RemoteFolder2/Book2.xlsx";
-        request.outFormat = "pdf";
-        cellsApi.MergeRemoteSpreadsheet(request, "MergedResultOutPutToLocalFile.pdf");
+        private static void MergeRemoteSpreadsheet(AsposeCellsCloudClient client)
+        {
+            const string sourceFolder = "RemoteFolder1";
+            const string mergedFolder = "RemoteFolder2";
+            ExampleSupport.Upload(client, "CompanySales.xlsx", sourceFolder + "/CompanySales.xlsx");
+            ExampleSupport.Upload(client, "EmployeeSalesSummary.xlsx", mergedFolder + "/EmployeeSalesSummary.xlsx");
+
+            DataProcessor.MergeRemoteSpreadsheet(
+                client,
+                new WorkbookRef("CompanySales.xlsx", sourceFolder),
+                mergedFolder + "/EmployeeSalesSummary.xlsx",
+                new FilePathSink("MergedResultOutPutToLocalFile2.pdf"),
+                DataProcessingOptions.OutFormat(Formats.Pdf));
+        }
     }
 }

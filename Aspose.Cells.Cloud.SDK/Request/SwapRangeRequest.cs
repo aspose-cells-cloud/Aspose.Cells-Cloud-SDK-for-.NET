@@ -25,184 +25,145 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.SwapRange" /> operation.
+    /// Request for the SwapRange operation: PUT /v4.0/cells/swap/range.
     /// </summary>
-    public class SwapRangeRequest : IRequestModel
+    public class SwapRangeRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="SwapRangeRequest"/> class.
-        /// </summary>
-        public SwapRangeRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="SwapRangeRequest"/> class.
-        /// </summary>
-        /// <param name="spreadsheet">Upload spreadsheet file.</param>
-        /// <param name="worksheet1">Specify the worksheet that is the source of the exchange data area.</param>
-        /// <param name="range1">Specify exchange data source.</param>
-        /// <param name="worksheet2">Specify the worksheet that is the target of the exchange data area.</param>
-        /// <param name="range2">Specify exchange data target.</param>
-        /// <param name="outPath">(Optional) The folder path where the workbook is stored. The default is null.</param>
-        /// <param name="outStorageName">Output file Storage Name.</param>
-        /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-        /// <param name="password">The password for opening spreadsheet file.</param>
-        public SwapRangeRequest(string  spreadsheet, string  worksheet1, string  range1, string  worksheet2, string  range2, string  outPath = null, string  outStorageName = null, string  region = null, string  password = null)
-        {
-            this.Spreadsheet = spreadsheet;
-            this.worksheet1 = worksheet1;
-            this.range1 = range1;
-            this.worksheet2 = worksheet2;
-            this.range2 = range2;
-            this.outPath = outPath;
-            this.outStorageName = outStorageName;
-            this.region = region;
-            this.password = password;
-        }
-        
-        /// <summary>
-        /// Upload spreadsheet file.
-        /// </summary>
-            public string Spreadsheet { get; set; }
-
-
-        /// <summary>
-        /// Specify the worksheet that is the source of the exchange data area.
-        /// </summary>
-        public string worksheet1 { get; set; }
-
-
         /// <summary>
         /// Specify exchange data source.
         /// </summary>
-        public string range1 { get; set; }
-
-
-        /// <summary>
-        /// Specify the worksheet that is the target of the exchange data area.
-        /// </summary>
-        public string worksheet2 { get; set; }
-
+        public string Range1 { get; set; }
 
         /// <summary>
         /// Specify exchange data target.
         /// </summary>
-        public string range2 { get; set; }
+        public string Range2 { get; set; }
 
+        /// <summary>
+        /// Upload spreadsheet file.
+        /// </summary>
+        public FileParameter Spreadsheet { get; set; }
+
+        /// <summary>
+        /// Specify the worksheet that is the source of the exchange data area.
+        /// </summary>
+        public string Worksheet1 { get; set; }
+
+        /// <summary>
+        /// Specify the worksheet that is the target of the exchange data area.
+        /// </summary>
+        public string Worksheet2 { get; set; }
 
         /// <summary>
         /// (Optional) The folder path where the workbook is stored. The default is null.
         /// </summary>
-        public string outPath { get; set; }
-
+        public string? OutPath { get; set; }
 
         /// <summary>
         /// Output file Storage Name.
         /// </summary>
-        public string outStorageName { get; set; }
-
-
-        /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
-        /// </summary>
-        public string region { get; set; }
-
+        public string? OutStorageName { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="SwapRangeRequest" /> with its required parameters.</summary>
+        public SwapRangeRequest(string range1, string range2, FileParameter spreadsheet, string worksheet1, string worksheet2)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Range1 = range1;
+            this.Range2 = range2;
+            this.Spreadsheet = spreadsheet;
+            this.Worksheet1 = worksheet1;
+            this.Worksheet2 = worksheet2;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'spreadsheet' is set
-            if (    string.IsNullOrEmpty(this.Spreadsheet)    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/swap/range";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("worksheet1", RequestFormatter.ToStringInvariant(this.Worksheet1));
+            query.Add("range1", RequestFormatter.ToStringInvariant(this.Range1));
+            query.Add("worksheet2", RequestFormatter.ToStringInvariant(this.Worksheet2));
+            query.Add("range2", RequestFormatter.ToStringInvariant(this.Range2));
+            if (this.OutPath != null)
             {
-                throw new ApiException(400, "Missing required parameter 'spreadsheet' when calling SwapRange");
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
             }
-
-            // verify the required parameter 'worksheet1' is set
-            if (string.IsNullOrEmpty (this.worksheet1 ))
+            if (this.OutStorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'worksheet1' when calling SwapRange");
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
             }
-
-            // verify the required parameter 'range1' is set
-            if (string.IsNullOrEmpty (this.range1 ))
+            if (this.Region != null)
             {
-                throw new ApiException(400, "Missing required parameter 'range1' when calling SwapRange");
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
             }
-
-            // verify the required parameter 'worksheet2' is set
-            if (string.IsNullOrEmpty (this.worksheet2 ))
+            if (this.Password != null)
             {
-                throw new ApiException(400, "Missing required parameter 'worksheet2' when calling SwapRange");
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
-
-            // verify the required parameter 'range2' is set
-            if (string.IsNullOrEmpty (this.range2 ))
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'range2' when calling SwapRange");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            var path = baseUri + "/cells/swap/range";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "worksheet1", this.worksheet1);
-            path = UrlHelper.AddQueryParameterToUrl(path, "range1", this.range1);
-            path = UrlHelper.AddQueryParameterToUrl(path, "worksheet2", this.worksheet2);
-            path = UrlHelper.AddQueryParameterToUrl(path, "range2", this.range2);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
+
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.Spreadsheet != null)
+            {
+                form.Add("@Spreadsheet", this.Spreadsheet);
             }
-
-             if (!string.IsNullOrEmpty(Spreadsheet ) && System.IO.File.Exists(Spreadsheet )) {
-                 System.IO.FileInfo fileInfo = new System.IO.FileInfo(Spreadsheet);
-                 localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(Spreadsheet), fileInfo.Name));
-             } 
-
-
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+            return form;
         }
     }
 }

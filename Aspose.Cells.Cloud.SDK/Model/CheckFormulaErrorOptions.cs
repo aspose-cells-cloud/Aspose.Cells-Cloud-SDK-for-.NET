@@ -25,60 +25,43 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// CheckFormulaErrorOptions.
+    /// Model CheckFormulaErrorOptions.
     /// </summary>
     public class CheckFormulaErrorOptions
     {
         /// <summary>
         /// Gets or sets DataSource.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// Gets or sets FileInfo.
         /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
         /// <summary>
         /// Gets or sets SheetName.
         /// </summary>
-        public virtual string SheetName { get; set; }
+        [JsonPropertyName("SheetName")]
+        public string? SheetName { get; set; }
 
         /// <summary>
         /// Gets or sets ChartIndex.
         /// </summary>
-        public virtual int? ChartIndex { get; set; }
+        [JsonPropertyName("ChartIndex")]
+        public int? ChartIndex { get; set; }
 
         /// <summary>
         /// Gets or sets Names.
         /// </summary>
-        public virtual IList<string> Names { get; set; }
+        [JsonPropertyName("Names")]
+        public List<string>? Names { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CheckFormulaErrorOptions {\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("  SheetName: ").Append(this.SheetName).Append("\n");
-            sb.Append("  ChartIndex: ").Append(this.ChartIndex).Append("\n");
-            sb.Append("  Names: ").Append(this.Names).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

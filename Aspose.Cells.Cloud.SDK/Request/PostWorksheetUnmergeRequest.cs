@@ -25,176 +25,130 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostWorksheetUnmerge" /> operation.
+    /// Request for the PostWorksheetUnmerge operation: POST
+    /// /v3.0/cells/{name}/worksheets/{sheetName}/cells/unmerge.
     /// </summary>
-    public class PostWorksheetUnmergeRequest : IRequestModel
+    public class PostWorksheetUnmergeRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostWorksheetUnmergeRequest"/> class.
-        /// </summary>
-        public PostWorksheetUnmergeRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="PostWorksheetUnmergeRequest"/> class.
-            /// </summary>
-            /// <param name="name">The file name.</param>
-            /// <param name="sheetName">The worksheet name.</param>
-            /// <param name="startRow">The start row index.</param>
-            /// <param name="startColumn">The start column index.</param>
-            /// <param name="totalRows">The total rows number.</param>
-            /// <param name="totalColumns">The total columns number.</param>
-            /// <param name="folder">The folder where the file is situated.</param>
-            /// <param name="storageName">The storage name where the file is situated.</param>
-            public PostWorksheetUnmergeRequest(string  name, string  sheetName, int?  startRow, int?  startColumn, int?  totalRows, int?  totalColumns, string  folder = null, string  storageName = null)
-            {
-                this.name = name;
-                this.sheetName = sheetName;
-                this.startRow = startRow;
-                this.startColumn = startColumn;
-                this.totalRows = totalRows;
-                this.totalColumns = totalColumns;
-                this.folder = folder;
-                this.storageName = storageName;
-            }
-        
         /// <summary>
         /// The file name.
         /// </summary>
-        public string name { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// The worksheet name.
         /// </summary>
-        public string sheetName { get; set; }
-
-
-        /// <summary>
-        /// The start row index.
-        /// </summary>
-        public int? startRow { get; set; }
-
+        public string SheetName { get; set; }
 
         /// <summary>
         /// The start column index.
         /// </summary>
-        public int? startColumn { get; set; }
-
+        public int StartColumn { get; set; }
 
         /// <summary>
-        /// The total rows number.
+        /// The start row index.
         /// </summary>
-        public int? totalRows { get; set; }
-
+        public int StartRow { get; set; }
 
         /// <summary>
         /// The total columns number.
         /// </summary>
-        public int? totalColumns { get; set; }
+        public int TotalColumns { get; set; }
 
+        /// <summary>
+        /// The total rows number.
+        /// </summary>
+        public int TotalRows { get; set; }
 
         /// <summary>
         /// The folder where the file is situated.
         /// </summary>
-        public string folder { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The storage name where the file is situated.
         /// </summary>
-        public string storageName { get; set; }
-        
+        public string? StorageName { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostWorksheetUnmergeRequest" /> with its required parameters.</summary>
+        public PostWorksheetUnmergeRequest(string name, string sheetName, int startColumn, int startRow, int totalColumns, int totalRows)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.SheetName = sheetName;
+            this.StartColumn = startColumn;
+            this.StartRow = startRow;
+            this.TotalColumns = totalColumns;
+            this.TotalRows = totalRows;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/{name}/worksheets/{sheetName}/cells/unmerge";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{sheetName}", RequestFormatter.ToPathSegment(this.SheetName));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("startRow", RequestFormatter.ToStringInvariant(this.StartRow));
+            query.Add("startColumn", RequestFormatter.ToStringInvariant(this.StartColumn));
+            query.Add("totalRows", RequestFormatter.ToStringInvariant(this.TotalRows));
+            query.Add("totalColumns", RequestFormatter.ToStringInvariant(this.TotalColumns));
+            if (this.Folder != null)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling PostWorksheetUnmerge");
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
             }
-
-            // verify the required parameter 'sheetName' is set
-            if (string.IsNullOrEmpty (this.sheetName ))
+            if (this.StorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'sheetName' when calling PostWorksheetUnmerge");
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
             }
-
-            // verify the required parameter 'startRow' is set
-            if ( this.startRow == null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'startRow' when calling PostWorksheetUnmerge");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            // verify the required parameter 'startColumn' is set
-            if ( this.startColumn == null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                throw new ApiException(400, "Missing required parameter 'startColumn' when calling PostWorksheetUnmerge");
-            }
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            // verify the required parameter 'totalRows' is set
-            if ( this.totalRows == null)
-            {
-                throw new ApiException(400, "Missing required parameter 'totalRows' when calling PostWorksheetUnmerge");
-            }
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-            // verify the required parameter 'totalColumns' is set
-            if ( this.totalColumns == null)
-            {
-                throw new ApiException(400, "Missing required parameter 'totalColumns' when calling PostWorksheetUnmerge");
-            }
-
-            var path = baseUri + "/cells/{name}/worksheets/{sheetName}/cells/unmerge";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "sheetName", this.sheetName);
-            path = UrlHelper.AddQueryParameterToUrl(path, "startRow", this.startRow);
-            path = UrlHelper.AddQueryParameterToUrl(path, "startColumn", this.startColumn);
-            path = UrlHelper.AddQueryParameterToUrl(path, "totalRows", this.totalRows);
-            path = UrlHelper.AddQueryParameterToUrl(path, "totalColumns", this.totalColumns);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (this.extendQueryParameterMap != null)
-            {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
-            }
-
-
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

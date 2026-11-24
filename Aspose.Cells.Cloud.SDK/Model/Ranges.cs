@@ -25,37 +25,19 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Encapsulates a collection of  objects.
-    ///            
     /// </summary>
     public class Ranges
     {
         /// <summary>
         /// Property Summary: Contains a list of ranges specified by the XmlElement "Range".
         /// </summary>
-        public virtual IList<Range> RangeList { get; set; }
+        [JsonPropertyName("RangeList")]
+        public List<Range>? RangeList { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Ranges {\n");
-            sb.Append("  RangeList: ").Append(this.RangeList).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

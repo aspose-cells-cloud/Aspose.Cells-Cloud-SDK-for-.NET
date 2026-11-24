@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates table total request
@@ -42,31 +35,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Indicates list column index.
         /// </summary>
-        public virtual int? ListColumnIndex { get; set; }
+        [JsonPropertyName("ListColumnIndex")]
+        public int? ListColumnIndex { get; set; }
 
         /// <summary>
         /// Indicates totals calculation.
         /// </summary>
-        public virtual string TotalsCalculation { get; set; }
+        [JsonPropertyName("TotalsCalculation")]
+        public string? TotalsCalculation { get; set; }
 
         /// <summary>
         /// Indicates custom formula.
         /// </summary>
-        public virtual string CustomFormula { get; set; }
+        [JsonPropertyName("CustomFormula")]
+        public string? CustomFormula { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class TableTotalRequest {\n");
-            sb.Append("  ListColumnIndex: ").Append(this.ListColumnIndex).Append("\n");
-            sb.Append("  TotalsCalculation: ").Append(this.TotalsCalculation).Append("\n");
-            sb.Append("  CustomFormula: ").Append(this.CustomFormula).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

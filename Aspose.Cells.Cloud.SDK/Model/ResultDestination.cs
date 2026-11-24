@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents result destination.
@@ -42,31 +35,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents destination data type.
         /// </summary>
-        public virtual string DestinationType { get; set; }
+        [JsonPropertyName("DestinationType")]
+        public string? DestinationType { get; set; }
 
         /// <summary>
         /// Represents input file.
         /// </summary>
-        public virtual string InputFile { get; set; }
+        [JsonPropertyName("InputFile")]
+        public string? InputFile { get; set; }
 
         /// <summary>
         /// Represents output file.
         /// </summary>
-        public virtual string OutputFile { get; set; }
+        [JsonPropertyName("OutputFile")]
+        public string? OutputFile { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ResultDestination {\n");
-            sb.Append("  DestinationType: ").Append(this.DestinationType).Append("\n");
-            sb.Append("  InputFile: ").Append(this.InputFile).Append("\n");
-            sb.Append("  OutputFile: ").Append(this.OutputFile).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

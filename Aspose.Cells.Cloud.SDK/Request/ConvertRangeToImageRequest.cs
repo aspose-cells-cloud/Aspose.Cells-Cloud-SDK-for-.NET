@@ -25,205 +25,174 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.ConvertRangeToImage" /> operation.
+    /// Request for the ConvertRangeToImage operation: PUT /v4.0/cells/convert/range/image.
     /// </summary>
-    public class ConvertRangeToImageRequest : IRequestModel
+    public class ConvertRangeToImageRequest : IRequestOption
     {
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConvertRangeToImageRequest"/> class.
+        /// file format. e.g. png, svg, tiff
         /// </summary>
-        public ConvertRangeToImageRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ConvertRangeToImageRequest"/> class.
-        /// </summary>
-        /// <param name="spreadsheet">Upload spreadsheet file.</param>
-        /// <param name="worksheet">worksheet name of spreadsheet.</param>
-        /// <param name="range">cell area. e.g. A1:C10</param>
-        /// <param name="format">file format. e.g. png, svg, tiff </param>
-        /// <param name="printHeadings">Represents if row and column headings are printed with this page.</param>
-        /// <param name="outPath">(Optional) The folder path where the workbook is stored. The default is null.</param>
-        /// <param name="outStorageName">Output file Storage Name.</param>
-        /// <param name="fontsLocation">Use Custom fonts.</param>
-        /// <param name="autoRowsFit">(Optional) Autofits all rows in worksheets.</param>
-        /// <param name="autoColumnsFit">(Optional) Autofits all columns in worksheets.</param>
-        /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-        /// <param name="password">The password for opening spreadsheet file.</param>
-        public ConvertRangeToImageRequest(string  spreadsheet, string  worksheet, string  range, string  format, bool?  printHeadings = null, string  outPath = null, string  outStorageName = null, string  fontsLocation = null, bool?  autoRowsFit = null, bool?  autoColumnsFit = null, string  region = null, string  password = null)
-        {
-            this.Spreadsheet = spreadsheet;
-            this.worksheet = worksheet;
-            this.range = range;
-            this.format = format;
-            this.printHeadings = printHeadings;
-            this.outPath = outPath;
-            this.outStorageName = outStorageName;
-            this.fontsLocation = fontsLocation;
-            this.AutoRowsFit = autoRowsFit;
-            this.AutoColumnsFit = autoColumnsFit;
-            this.region = region;
-            this.password = password;
-        }
-        
-        /// <summary>
-        /// Upload spreadsheet file.
-        /// </summary>
-            public string Spreadsheet { get; set; }
-
-
-        /// <summary>
-        /// worksheet name of spreadsheet.
-        /// </summary>
-        public string worksheet { get; set; }
-
+        public string Format { get; set; }
 
         /// <summary>
         /// cell area. e.g. A1:C10
         /// </summary>
-        public string range { get; set; }
-
-
-        /// <summary>
-        /// file format. e.g. png, svg, tiff 
-        /// </summary>
-        public string format { get; set; }
-
+        public string Range { get; set; }
 
         /// <summary>
-        /// Represents if row and column headings are printed with this page.
+        /// Upload spreadsheet file.
         /// </summary>
-        public bool? printHeadings { get; set; }
-
+        public FileParameter Spreadsheet { get; set; }
 
         /// <summary>
-        /// (Optional) The folder path where the workbook is stored. The default is null.
+        /// worksheet name of spreadsheet.
         /// </summary>
-        public string outPath { get; set; }
-
-
-        /// <summary>
-        /// Output file Storage Name.
-        /// </summary>
-        public string outStorageName { get; set; }
-
-
-        /// <summary>
-        /// Use Custom fonts.
-        /// </summary>
-        public string fontsLocation { get; set; }
-
-
-        /// <summary>
-        /// (Optional) Autofits all rows in worksheets.
-        /// </summary>
-        public bool? AutoRowsFit { get; set; }
-
+        public string Worksheet { get; set; }
 
         /// <summary>
         /// (Optional) Autofits all columns in worksheets.
         /// </summary>
         public bool? AutoColumnsFit { get; set; }
 
+        /// <summary>
+        /// (Optional) Autofits all rows in worksheets.
+        /// </summary>
+        public bool? AutoRowsFit { get; set; }
 
         /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
+        /// Use Custom fonts.
         /// </summary>
-        public string region { get; set; }
+        public string? FontsLocation { get; set; }
 
+        /// <summary>
+        /// (Optional) The folder path where the workbook is stored. The default is null.
+        /// </summary>
+        public string? OutPath { get; set; }
+
+        /// <summary>
+        /// Output file Storage Name.
+        /// </summary>
+        public string? OutStorageName { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Represents if row and column headings are printed with this page.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public bool? PrintHeadings { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
+        /// </summary>
+        public string? Region { get; set; }
+
+        /// <summary>Creates a new <see cref="ConvertRangeToImageRequest" /> with its required parameters.</summary>
+        public ConvertRangeToImageRequest(string format, string range, FileParameter spreadsheet, string worksheet)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Format = format;
+            this.Range = range;
+            this.Spreadsheet = spreadsheet;
+            this.Worksheet = worksheet;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'spreadsheet' is set
-            if (    string.IsNullOrEmpty(this.Spreadsheet)    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/convert/range/image";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("worksheet", RequestFormatter.ToStringInvariant(this.Worksheet));
+            query.Add("range", RequestFormatter.ToStringInvariant(this.Range));
+            query.Add("format", RequestFormatter.ToStringInvariant(this.Format));
+            if (this.PrintHeadings.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'spreadsheet' when calling ConvertRangeToImage");
+                query.Add("printHeadings", RequestFormatter.ToStringInvariant(this.PrintHeadings));
             }
-
-            // verify the required parameter 'worksheet' is set
-            if (string.IsNullOrEmpty (this.worksheet ))
+            if (this.OutPath != null)
             {
-                throw new ApiException(400, "Missing required parameter 'worksheet' when calling ConvertRangeToImage");
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
             }
-
-            // verify the required parameter 'range' is set
-            if (string.IsNullOrEmpty (this.range ))
+            if (this.OutStorageName != null)
             {
-                throw new ApiException(400, "Missing required parameter 'range' when calling ConvertRangeToImage");
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
             }
-
-            // verify the required parameter 'format' is set
-            if (string.IsNullOrEmpty (this.format ))
+            if (this.FontsLocation != null)
             {
-                throw new ApiException(400, "Missing required parameter 'format' when calling ConvertRangeToImage");
+                query.Add("fontsLocation", RequestFormatter.ToStringInvariant(this.FontsLocation));
             }
-
-            var path = baseUri + "/cells/convert/range/image";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "worksheet", this.worksheet);
-            path = UrlHelper.AddQueryParameterToUrl(path, "range", this.range);
-            path = UrlHelper.AddQueryParameterToUrl(path, "format", this.format);
-            if(this.printHeadings != null)  path = UrlHelper.AddQueryParameterToUrl(path, "printHeadings", this.printHeadings);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if (!string.IsNullOrEmpty(this.fontsLocation))  path = UrlHelper.AddQueryParameterToUrl(path, "fontsLocation", this.fontsLocation);
-            if(this.AutoRowsFit != null)  path = UrlHelper.AddQueryParameterToUrl(path, "autoRowsFit", this.AutoRowsFit);
-            if(this.AutoColumnsFit != null)  path = UrlHelper.AddQueryParameterToUrl(path, "autoColumnsFit", this.AutoColumnsFit);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+            if (this.AutoRowsFit.HasValue)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("AutoRowsFit", RequestFormatter.ToStringInvariant(this.AutoRowsFit));
             }
+            if (this.AutoColumnsFit.HasValue)
+            {
+                query.Add("AutoColumnsFit", RequestFormatter.ToStringInvariant(this.AutoColumnsFit));
+            }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            if (this.Password != null)
+            {
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
-             if (!string.IsNullOrEmpty(Spreadsheet ) && System.IO.File.Exists(Spreadsheet )) {
-                 System.IO.FileInfo fileInfo = new System.IO.FileInfo(Spreadsheet);
-                 localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(Spreadsheet), fileInfo.Name));
-             } 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.Spreadsheet != null)
+            {
+                form.Add("@Spreadsheet", this.Spreadsheet);
+            }
+            return form;
         }
     }
 }

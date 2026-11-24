@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Encapsulates a collection of  objects.
@@ -40,27 +34,11 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class Charts : LinkElement
     {
         /// <summary>
-        /// A property named ChartList of type List LinkElement  that is publicly accessible with both read and write capabilities.
+        /// A property named ChartList of type List LinkElement  that is publicly accessible with both read and
+        /// write capabilities.
         /// </summary>
-        public virtual IList<LinkElement> ChartList { get; set; }
+        [JsonPropertyName("ChartList")]
+        public List<LinkElement>? ChartList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Charts {\n");
-            sb.Append("  ChartList: ").Append(this.ChartList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

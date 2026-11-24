@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents file information.
@@ -40,33 +33,22 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class FileInfo
     {
         /// <summary>
-        /// Represents filename. 
+        /// Represents filename.
         /// </summary>
-        public virtual string Filename { get; set; }
+        [JsonPropertyName("Filename")]
+        public string? Filename { get; set; }
 
         /// <summary>
         /// Represents file size.
         /// </summary>
-        public virtual long? FileSize { get; set; }
+        [JsonPropertyName("FileSize")]
+        public long? FileSize { get; set; }
 
         /// <summary>
         /// Represents file content,  byte to base64 string.
         /// </summary>
-        public virtual string FileContent { get; set; }
+        [JsonPropertyName("FileContent")]
+        public string? FileContent { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class FileInfo {\n");
-            sb.Append("  Filename: ").Append(this.Filename).Append("\n");
-            sb.Append("  FileSize: ").Append(this.FileSize).Append("\n");
-            sb.Append("  FileContent: ").Append(this.FileContent).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

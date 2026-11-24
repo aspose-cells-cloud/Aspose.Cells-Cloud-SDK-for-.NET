@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents task run result.
@@ -42,25 +36,14 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents task run result description.
         /// </summary>
-        public virtual string Description { get; set; }
+        [JsonPropertyName("Description")]
+        public string? Description { get; set; }
 
         /// <summary>
         /// Represents out data file list.
         /// </summary>
-        public virtual IList<DataSource> OutFileList { get; set; }
+        [JsonPropertyName("OutFileList")]
+        public List<DataSource>? OutFileList { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class TaskRunResult {\n");
-            sb.Append("  Description: ").Append(this.Description).Append("\n");
-            sb.Append("  OutFileList: ").Append(this.OutFileList).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

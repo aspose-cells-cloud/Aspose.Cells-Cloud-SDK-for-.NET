@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents a chart, which is a chart created based on data analysis of a table.
@@ -42,49 +35,38 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents chart name.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Represents worksheet name which is where the chart is located.
         /// </summary>
-        public virtual string SheetName { get; set; }
+        [JsonPropertyName("SheetName")]
+        public string? SheetName { get; set; }
 
         /// <summary>
         /// Represents chart title.
         /// </summary>
-        public virtual string Title { get; set; }
+        [JsonPropertyName("Title")]
+        public string? Title { get; set; }
 
         /// <summary>
         /// Represents chart type.
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
         /// <summary>
         /// Represents chart data range.
         /// </summary>
-        public virtual string DataRange { get; set; }
+        [JsonPropertyName("DataRange")]
+        public string? DataRange { get; set; }
 
         /// <summary>
         /// Represents chart thumbnail. Base64String
         /// </summary>
-        public virtual string Thumbnail { get; set; }
+        [JsonPropertyName("Thumbnail")]
+        public string? Thumbnail { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DiscoverChart {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  SheetName: ").Append(this.SheetName).Append("\n");
-            sb.Append("  Title: ").Append(this.Title).Append("\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("  DataRange: ").Append(this.DataRange).Append("\n");
-            sb.Append("  Thumbnail: ").Append(this.Thumbnail).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

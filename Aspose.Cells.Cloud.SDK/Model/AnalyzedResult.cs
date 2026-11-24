@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents results of analyzed data.
@@ -42,43 +36,32 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents the file name of data file.
         /// </summary>
-        public virtual string Filename { get; set; }
+        [JsonPropertyName("Filename")]
+        public string? Filename { get; set; }
 
         /// <summary>
         /// Represents summary about results of analyzed data.
         /// </summary>
-        public virtual string Description { get; set; }
+        [JsonPropertyName("Description")]
+        public string? Description { get; set; }
 
         /// <summary>
         /// Represents Excel data statistics.
         /// </summary>
-        public virtual ExcelDataStatistics BasicStatistics { get; set; }
+        [JsonPropertyName("BasicStatistics")]
+        public ExcelDataStatistics? BasicStatistics { get; set; }
 
         /// <summary>
         /// Represents analyzed table description.
         /// </summary>
-        public virtual IList<AnalyzedTableDescription> Results { get; set; }
+        [JsonPropertyName("Results")]
+        public List<AnalyzedTableDescription>? Results { get; set; }
 
         /// <summary>
         /// base64String Excel file
         /// </summary>
-        public virtual string SuggestedFile { get; set; }
+        [JsonPropertyName("SuggestedFile")]
+        public string? SuggestedFile { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AnalyzedResult {\n");
-            sb.Append("  Filename: ").Append(this.Filename).Append("\n");
-            sb.Append("  Description: ").Append(this.Description).Append("\n");
-            sb.Append("  BasicStatistics: ").Append(this.BasicStatistics).Append("\n");
-            sb.Append("  Results: ").Append(this.Results).Append("\n");
-            sb.Append("  SuggestedFile: ").Append(this.SuggestedFile).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

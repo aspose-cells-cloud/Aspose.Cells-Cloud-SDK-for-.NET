@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the Form Response.
@@ -40,33 +33,11 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class FormResponse : CellsCloudResponse
     {
         /// <summary>
-        /// Property summary: A public property named "Form" with both get and set accessors, allowing access to a Form object.
+        /// Property summary: A public property named "Form" with both get and set accessors, allowing access to
+        /// a Form object.
         /// </summary>
-        public virtual Form Form { get; set; }
+        [JsonPropertyName("Form")]
+        public Form? Form { get; set; }
 
-        /// <summary>
-        /// Gets or sets Code.
-        /// </summary>
-        public override int? Code { get; set; }
-
-        /// <summary>
-        /// Gets or sets Status.
-        /// </summary>
-        public override string Status { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class FormResponse {\n");
-            sb.Append("  Form: ").Append(this.Form).Append("\n");
-            sb.Append("  Code: ").Append(this.Code).Append("\n");
-            sb.Append("  Status: ").Append(this.Status).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

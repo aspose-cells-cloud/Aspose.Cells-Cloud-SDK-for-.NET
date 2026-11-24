@@ -25,45 +25,24 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents icon filter.
-    ///            
     /// </summary>
     public class IconFilter
     {
         /// <summary>
         /// Gets and sets Zero-based index of an icon in an icon set.
-        ///  
         /// </summary>
-        public virtual int? IconId { get; set; }
+        [JsonPropertyName("IconId")]
+        public int? IconId { get; set; }
 
         /// <summary>
         /// Gets and sets which icon set is used in the filter criteria.
-        ///  
         /// </summary>
-        public virtual string IconSetType { get; set; }
+        [JsonPropertyName("IconSetType")]
+        public string? IconSetType { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class IconFilter {\n");
-            sb.Append("  IconId: ").Append(this.IconId).Append("\n");
-            sb.Append("  IconSetType: ").Append(this.IconSetType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

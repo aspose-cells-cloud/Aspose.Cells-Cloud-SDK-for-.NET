@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Indicates color filter request
@@ -42,31 +35,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Gets or sets the fill pattern type
         /// </summary>
-        public virtual string Pattern { get; set; }
+        [JsonPropertyName("Pattern")]
+        public string? Pattern { get; set; }
 
         /// <summary>
         /// Foreground color
         /// </summary>
-        public virtual CellsColor ForegroundColor { get; set; }
+        [JsonPropertyName("ForegroundColor")]
+        public CellsColor? ForegroundColor { get; set; }
 
         /// <summary>
         /// Background color
         /// </summary>
-        public virtual CellsColor BackgroundColor { get; set; }
+        [JsonPropertyName("BackgroundColor")]
+        public CellsColor? BackgroundColor { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ColorFilterRequest {\n");
-            sb.Append("  Pattern: ").Append(this.Pattern).Append("\n");
-            sb.Append("  ForegroundColor: ").Append(this.ForegroundColor).Append("\n");
-            sb.Append("  BackgroundColor: ").Append(this.BackgroundColor).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

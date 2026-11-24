@@ -25,59 +25,36 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the paste special options.
-    ///             
     /// </summary>
     public class PasteOptions
     {
         /// <summary>
         /// True means only copying visible cells.
-        ///  
         /// </summary>
-        public virtual bool? OnlyVisibleCells { get; set; }
+        [JsonPropertyName("OnlyVisibleCells")]
+        public bool? OnlyVisibleCells { get; set; }
 
         /// <summary>
         /// The paste special type.
-        ///  
         /// </summary>
-        public virtual string PasteType { get; set; }
+        [JsonPropertyName("PasteType")]
+        public string? PasteType { get; set; }
 
         /// <summary>
         /// Indicates whether skips blank cells.
-        ///  
         /// </summary>
-        public virtual bool? SkipBlanks { get; set; }
+        [JsonPropertyName("SkipBlanks")]
+        public bool? SkipBlanks { get; set; }
 
         /// <summary>
         /// True to transpose rows and columns when the range is pasted. The default value is False.
-        ///  
         /// </summary>
-        public virtual bool? Transpose { get; set; }
+        [JsonPropertyName("Transpose")]
+        public bool? Transpose { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PasteOptions {\n");
-            sb.Append("  OnlyVisibleCells: ").Append(this.OnlyVisibleCells).Append("\n");
-            sb.Append("  PasteType: ").Append(this.PasteType).Append("\n");
-            sb.Append("  SkipBlanks: ").Append(this.SkipBlanks).Append("\n");
-            sb.Append("  Transpose: ").Append(this.Transpose).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,78 +25,54 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Describe the IconSet conditional formatting rule. This conditional formatting
-    ///     rule applies icons to cells according to their values.
+    /// Describe the IconSet conditional formatting rule. This conditional formatting     rule applies icons
+    /// to cells according to their values.
     /// </summary>
     public class IconSet
     {
         /// <summary>
         /// Get the from the collection
-        ///  
         /// </summary>
-        public virtual IList<ConditionalFormattingIcon> CfIcons { get; set; }
+        [JsonPropertyName("CfIcons")]
+        public List<ConditionalFormattingIcon>? CfIcons { get; set; }
 
         /// <summary>
         /// Get the CFValueObjects instance.
-        ///  
         /// </summary>
-        public virtual IList<ConditionalFormattingValue> Cfvos { get; set; }
+        [JsonPropertyName("Cfvos")]
+        public List<ConditionalFormattingValue>? Cfvos { get; set; }
 
         /// <summary>
-        /// Indicates whether the icon set is custom.
-        ///             Default value is false.
-        ///  
+        /// Indicates whether the icon set is custom.             Default value is false.
         /// </summary>
-        public virtual bool? IsCustom { get; set; }
+        [JsonPropertyName("IsCustom")]
+        public bool? IsCustom { get; set; }
 
         /// <summary>
         /// Get or set the flag indicating whether to reverses the default order of the icons in this icon set.
-        ///             Default value is false.
-        ///  
+        /// Default value is false.
         /// </summary>
-        public virtual bool? Reverse { get; set; }
+        [JsonPropertyName("Reverse")]
+        public bool? Reverse { get; set; }
 
         /// <summary>
-        /// Get or set the flag indicating whether to show the values of the cells on which this icon set is applied.
-        ///             Default value is true.
-        ///  
+        /// Get or set the flag indicating whether to show the values of the cells on which this icon set is
+        /// applied.             Default value is true.
         /// </summary>
-        public virtual bool? ShowValue { get; set; }
+        [JsonPropertyName("ShowValue")]
+        public bool? ShowValue { get; set; }
 
         /// <summary>
-        /// Get or Set the icon set type to display.  Setting the type will auto check
-        ///    if the current Cfvos's count is accord with the new type. If not accord,
-        ///    old Cfvos will be cleaned and default Cfvos will be added.
-        ///             
+        /// Get or Set the icon set type to display.  Setting the type will auto check    if the current Cfvos's
+        /// count is accord with the new type. If not accord,    old Cfvos will be cleaned and default Cfvos
+        /// will be added.
         /// </summary>
-        public virtual string IconSetType { get; set; }
+        [JsonPropertyName("IconSetType")]
+        public string? IconSetType { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class IconSet {\n");
-            sb.Append("  CfIcons: ").Append(this.CfIcons).Append("\n");
-            sb.Append("  Cfvos: ").Append(this.Cfvos).Append("\n");
-            sb.Append("  IsCustom: ").Append(this.IsCustom).Append("\n");
-            sb.Append("  Reverse: ").Append(this.Reverse).Append("\n");
-            sb.Append("  ShowValue: ").Append(this.ShowValue).Append("\n");
-            sb.Append("  IconSetType: ").Append(this.IconSetType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

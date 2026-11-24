@@ -25,194 +25,173 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.RemoveCharactersByPositionInRemoteSpreadsheet" /> operation.
+    /// Request for the RemoveCharactersByPositionInRemoteSpreadsheet operation: PUT
+    /// /v4.0/cells/{name}/worksheets/{worksheet}/range/{range}/content/remove/characters-by-position.
     /// </summary>
-    public class RemoveCharactersByPositionInRemoteSpreadsheetRequest : IRequestModel
+    public class RemoveCharactersByPositionInRemoteSpreadsheetRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="RemoveCharactersByPositionInRemoteSpreadsheetRequest"/> class.
-        /// </summary>
-        public RemoveCharactersByPositionInRemoteSpreadsheetRequest()
-        {
-
-        }
-            /// <summary>
-            /// Initializes a new instance of the <see cref="RemoveCharactersByPositionInRemoteSpreadsheetRequest"/> class.
-            /// </summary>
-            /// <param name="name">(Required) The name of the workbook file to be retrieved.</param>
-            /// <param name="worksheet">Specify the worksheet of spreadsheet.</param>
-            /// <param name="range">Specify the worksheet range of spreadsheet.</param>
-            /// <param name="theFirstNCharacters"></param>
-            /// <param name="theLastNCharacters"></param>
-            /// <param name="allCharactersBeforeText"></param>
-            /// <param name="allCharactersAfterText"></param>
-            /// <param name="caseSensitive"></param>
-            /// <param name="folder">(Optional) The folder path where the workbook is stored. The default is null.</param>
-            /// <param name="storageName">(Optional) The name of the storage if using custom cloud storage. Use default storage if omitted.</param>
-            /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-            /// <param name="password">The password for opening spreadsheet file.</param>
-            public RemoveCharactersByPositionInRemoteSpreadsheetRequest(string  name, string  worksheet, string  range, int?  theFirstNCharacters = null, int?  theLastNCharacters = null, string  allCharactersBeforeText = null, string  allCharactersAfterText = null, bool?  caseSensitive = null, string  folder = null, string  storageName = null, string  region = null, string  password = null)
-            {
-                this.name = name;
-                this.worksheet = worksheet;
-                this.range = range;
-                this.theFirstNCharacters = theFirstNCharacters;
-                this.theLastNCharacters = theLastNCharacters;
-                this.allCharactersBeforeText = allCharactersBeforeText;
-                this.allCharactersAfterText = allCharactersAfterText;
-                this.caseSensitive = caseSensitive;
-                this.folder = folder;
-                this.storageName = storageName;
-                this.region = region;
-                this.password = password;
-            }
-        
         /// <summary>
         /// (Required) The name of the workbook file to be retrieved.
         /// </summary>
-        public string name { get; set; }
-
-
-        /// <summary>
-        /// Specify the worksheet of spreadsheet.
-        /// </summary>
-        public string worksheet { get; set; }
-
+        public string Name { get; set; }
 
         /// <summary>
         /// Specify the worksheet range of spreadsheet.
         /// </summary>
-        public string range { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets theFirstNCharacters.
-        /// </summary>
-        public int? theFirstNCharacters { get; set; }
-
+        public string Range { get; set; }
 
         /// <summary>
-        /// Gets or sets theLastNCharacters.
+        /// Specify the worksheet of spreadsheet.
         /// </summary>
-        public int? theLastNCharacters { get; set; }
-
+        public string Worksheet { get; set; }
 
         /// <summary>
-        /// Gets or sets allCharactersBeforeText.
+        /// Parameter allCharactersAfterText.
         /// </summary>
-        public string allCharactersBeforeText { get; set; }
-
+        public string? AllCharactersAfterText { get; set; }
 
         /// <summary>
-        /// Gets or sets allCharactersAfterText.
+        /// Parameter allCharactersBeforeText.
         /// </summary>
-        public string allCharactersAfterText { get; set; }
-
+        public string? AllCharactersBeforeText { get; set; }
 
         /// <summary>
-        /// Gets or sets caseSensitive.
+        /// Parameter caseSensitive.
         /// </summary>
-        public bool? caseSensitive { get; set; }
-
+        public bool? CaseSensitive { get; set; }
 
         /// <summary>
         /// (Optional) The folder path where the workbook is stored. The default is null.
         /// </summary>
-        public string folder { get; set; }
-
-
-        /// <summary>
-        /// (Optional) The name of the storage if using custom cloud storage. Use default storage if omitted.
-        /// </summary>
-        public string storageName { get; set; }
-
-
-        /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
-        /// </summary>
-        public string region { get; set; }
-
+        public string? Folder { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// (Optional) The name of the storage if using custom cloud storage. Use default storage if omitted.
+        /// </summary>
+        public string? StorageName { get; set; }
+
+        /// <summary>
+        /// Parameter theFirstNCharacters.
+        /// </summary>
+        public int? TheFirstNCharacters { get; set; }
+
+        /// <summary>
+        /// Parameter theLastNCharacters.
+        /// </summary>
+        public int? TheLastNCharacters { get; set; }
+
+        /// <summary>Creates a new <see cref="RemoveCharactersByPositionInRemoteSpreadsheetRequest" /> with its required parameters.</summary>
+        public RemoveCharactersByPositionInRemoteSpreadsheetRequest(string name, string range, string worksheet)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Name = name;
+            this.Range = range;
+            this.Worksheet = worksheet;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'name' is set
-            if (string.IsNullOrEmpty (this.name ))
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/{name}/worksheets/{worksheet}/range/{range}/content/remove/characters-by-position";
+            path = path.Replace("{name}", RequestFormatter.ToPathSegment(this.Name));
+            path = path.Replace("{worksheet}", RequestFormatter.ToPathSegment(this.Worksheet));
+            path = path.Replace("{range}", RequestFormatter.ToPathSegment(this.Range));
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.TheFirstNCharacters.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'name' when calling RemoveCharactersByPositionInRemoteSpreadsheet");
+                query.Add("theFirstNCharacters", RequestFormatter.ToStringInvariant(this.TheFirstNCharacters));
             }
-
-            // verify the required parameter 'worksheet' is set
-            if (string.IsNullOrEmpty (this.worksheet ))
+            if (this.TheLastNCharacters.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'worksheet' when calling RemoveCharactersByPositionInRemoteSpreadsheet");
+                query.Add("theLastNCharacters", RequestFormatter.ToStringInvariant(this.TheLastNCharacters));
             }
-
-            // verify the required parameter 'range' is set
-            if (string.IsNullOrEmpty (this.range ))
+            if (this.AllCharactersBeforeText != null)
             {
-                throw new ApiException(400, "Missing required parameter 'range' when calling RemoveCharactersByPositionInRemoteSpreadsheet");
+                query.Add("allCharactersBeforeText", RequestFormatter.ToStringInvariant(this.AllCharactersBeforeText));
             }
-
-            var path = baseUri + "/cells/{name}/worksheets/{worksheet}/range/{range}/content/remove/characters-by-position";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddPathParameter(path, "name", this.name);
-            path = UrlHelper.AddPathParameter(path, "worksheet", this.worksheet);
-            path = UrlHelper.AddPathParameter(path, "range", this.range);
-            if(this.theFirstNCharacters != null)  path = UrlHelper.AddQueryParameterToUrl(path, "theFirstNCharacters", this.theFirstNCharacters);
-            if(this.theLastNCharacters != null)  path = UrlHelper.AddQueryParameterToUrl(path, "theLastNCharacters", this.theLastNCharacters);
-            if (!string.IsNullOrEmpty(this.allCharactersBeforeText))  path = UrlHelper.AddQueryParameterToUrl(path, "allCharactersBeforeText", this.allCharactersBeforeText);
-            if (!string.IsNullOrEmpty(this.allCharactersAfterText))  path = UrlHelper.AddQueryParameterToUrl(path, "allCharactersAfterText", this.allCharactersAfterText);
-            if(this.caseSensitive != null)  path = UrlHelper.AddQueryParameterToUrl(path, "caseSensitive", this.caseSensitive);
-            if (!string.IsNullOrEmpty(this.folder))  path = UrlHelper.AddQueryParameterToUrl(path, "folder", this.folder);
-            if (!string.IsNullOrEmpty(this.storageName))  path = UrlHelper.AddQueryParameterToUrl(path, "storageName", this.storageName);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+            if (this.AllCharactersAfterText != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("allCharactersAfterText", RequestFormatter.ToStringInvariant(this.AllCharactersAfterText));
             }
+            if (this.CaseSensitive.HasValue)
+            {
+                query.Add("caseSensitive", RequestFormatter.ToStringInvariant(this.CaseSensitive));
+            }
+            if (this.Folder != null)
+            {
+                query.Add("folder", RequestFormatter.ToStringInvariant(this.Folder));
+            }
+            if (this.StorageName != null)
+            {
+                query.Add("storageName", RequestFormatter.ToStringInvariant(this.StorageName));
+            }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            if (this.Password != null)
+            {
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/json",
+            };
+        }
 
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            return null;
         }
     }
 }

@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents save file to cloud result.
@@ -42,31 +36,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// This class has a property named SavedFiles of type List Link.
         /// </summary>
-        public virtual IList<Link> SavedFiles { get; set; }
+        [JsonPropertyName("SavedFiles")]
+        public List<Link>? SavedFiles { get; set; }
 
-        /// <summary>
-        /// Gets or sets Description.
-        /// </summary>
-        public override string Description { get; set; }
-
-        /// <summary>
-        /// Gets or sets OutFileList.
-        /// </summary>
-        public override IList<DataSource> OutFileList { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SaveFilesToCloudResult {\n");
-            sb.Append("  SavedFiles: ").Append(this.SavedFiles).Append("\n");
-            sb.Append("  Description: ").Append(this.Description).Append("\n");
-            sb.Append("  OutFileList: ").Append(this.OutFileList).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

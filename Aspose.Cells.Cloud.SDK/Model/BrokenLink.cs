@@ -25,54 +25,36 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// BrokenLink.
+    /// Model BrokenLink.
     /// </summary>
     public class BrokenLink
     {
         /// <summary>
         /// Gets or sets Filename.
         /// </summary>
-        public virtual string Filename { get; set; }
+        [JsonPropertyName("Filename")]
+        public string? Filename { get; set; }
 
         /// <summary>
         /// Gets or sets Worksheet.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
         /// <summary>
         /// Gets or sets Position.
         /// </summary>
-        public virtual string Position { get; set; }
+        [JsonPropertyName("Position")]
+        public string? Position { get; set; }
 
         /// <summary>
         /// Gets or sets LinkAddress.
         /// </summary>
-        public virtual string LinkAddress { get; set; }
+        [JsonPropertyName("LinkAddress")]
+        public string? LinkAddress { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class BrokenLink {\n");
-            sb.Append("  Filename: ").Append(this.Filename).Append("\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("  Position: ").Append(this.Position).Append("\n");
-            sb.Append("  LinkAddress: ").Append(this.LinkAddress).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

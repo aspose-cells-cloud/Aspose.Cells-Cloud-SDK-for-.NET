@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Used by workbook moving requests.
@@ -40,27 +33,16 @@ namespace Aspose.Cells.Cloud.SDK.Model
     public class WorksheetMovingRequest
     {
         /// <summary>
-        /// Destination worksheet name.  
+        /// Destination worksheet name.
         /// </summary>
-        public virtual string DestinationWorksheet { get; set; }
+        [JsonPropertyName("DestinationWorksheet")]
+        public string? DestinationWorksheet { get; set; }
 
         /// <summary>
         /// Position to move. Can be BEFORE or AFTER.
         /// </summary>
-        public virtual string Position { get; set; }
+        [JsonPropertyName("Position")]
+        public string? Position { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class WorksheetMovingRequest {\n");
-            sb.Append("  DestinationWorksheet: ").Append(this.DestinationWorksheet).Append("\n");
-            sb.Append("  Position: ").Append(this.Position).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents analyzed table description.
@@ -42,109 +36,100 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents table name.
         /// </summary>
-        public virtual string Name { get; set; }
+        [JsonPropertyName("Name")]
+        public string? Name { get; set; }
 
         /// <summary>
         /// Represents worksheet name which is where the table is located.
         /// </summary>
-        public virtual string SheetName { get; set; }
+        [JsonPropertyName("SheetName")]
+        public string? SheetName { get; set; }
 
         /// <summary>
         /// Represents analyzed description about table columns.
         /// </summary>
-        public virtual IList<AnalyzedColumnDescription> Columns { get; set; }
+        [JsonPropertyName("Columns")]
+        public List<AnalyzedColumnDescription>? Columns { get; set; }
 
         /// <summary>
         /// Represents date columns list.
         /// </summary>
-        public virtual IList<int?> DateColumns { get; set; }
+        [JsonPropertyName("DateColumns")]
+        public List<int>? DateColumns { get; set; }
 
         /// <summary>
         /// Represents number columns list.
         /// </summary>
-        public virtual IList<int?> NumberColumns { get; set; }
+        [JsonPropertyName("NumberColumns")]
+        public List<int>? NumberColumns { get; set; }
 
         /// <summary>
         /// Represents string columns list.
         /// </summary>
-        public virtual IList<int?> TextColumns { get; set; }
+        [JsonPropertyName("TextColumns")]
+        public List<int>? TextColumns { get; set; }
 
         /// <summary>
         /// Represents exception columns list.
         /// </summary>
-        public virtual IList<int?> ExceptionColumns { get; set; }
+        [JsonPropertyName("ExceptionColumns")]
+        public List<int>? ExceptionColumns { get; set; }
 
         /// <summary>
         /// Represents there is a table header in the table.
         /// </summary>
-        public virtual bool? HasTableHeaderRow { get; set; }
+        [JsonPropertyName("HasTableHeaderRow")]
+        public bool? HasTableHeaderRow { get; set; }
 
         /// <summary>
         /// Represents there is a total row in the table.
         /// </summary>
-        public virtual bool? HasTableTotalRow { get; set; }
+        [JsonPropertyName("HasTableTotalRow")]
+        public bool? HasTableTotalRow { get; set; }
 
         /// <summary>
         /// Represents the column index as the start data column.
         /// </summary>
-        public virtual int? StartDataColumnIndex { get; set; }
+        [JsonPropertyName("StartDataColumnIndex")]
+        public int? StartDataColumnIndex { get; set; }
 
         /// <summary>
         /// Represents the column index as the end data column.
         /// </summary>
-        public virtual int? EndDataColumnIndex { get; set; }
+        [JsonPropertyName("EndDataColumnIndex")]
+        public int? EndDataColumnIndex { get; set; }
 
         /// <summary>
         /// Represents the row index as the start data row.
         /// </summary>
-        public virtual int? StartDataRowIndex { get; set; }
+        [JsonPropertyName("StartDataRowIndex")]
+        public int? StartDataRowIndex { get; set; }
 
         /// <summary>
         /// Represents the row index as the end data row.
         /// </summary>
-        public virtual int? EndDataRowIndex { get; set; }
+        [JsonPropertyName("EndDataRowIndex")]
+        public int? EndDataRowIndex { get; set; }
 
         /// <summary>
         /// Represents table thumbnail. Base64String
         /// </summary>
-        public virtual string Thumbnail { get; set; }
+        [JsonPropertyName("Thumbnail")]
+        public string? Thumbnail { get; set; }
 
         /// <summary>
-        /// Represents a collection of charts, which is a collection of charts created based on data analysis of a table.
+        /// Represents a collection of charts, which is a collection of charts created based on data analysis of
+        /// a table.
         /// </summary>
-        public virtual IList<DiscoverChart> DiscoverCharts { get; set; }
+        [JsonPropertyName("DiscoverCharts")]
+        public List<DiscoverChart>? DiscoverCharts { get; set; }
 
         /// <summary>
-        /// Represents a collection of pivot tables, which is a collection of pivot tables created based on data analysis of a table.
+        /// Represents a collection of pivot tables, which is a collection of pivot tables created based on data
+        /// analysis of a table.
         /// </summary>
-        public virtual IList<DiscoverPivotTable> DiscoverPivotTables { get; set; }
+        [JsonPropertyName("DiscoverPivotTables")]
+        public List<DiscoverPivotTable>? DiscoverPivotTables { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class AnalyzedTableDescription {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  SheetName: ").Append(this.SheetName).Append("\n");
-            sb.Append("  Columns: ").Append(this.Columns).Append("\n");
-            sb.Append("  DateColumns: ").Append(this.DateColumns).Append("\n");
-            sb.Append("  NumberColumns: ").Append(this.NumberColumns).Append("\n");
-            sb.Append("  TextColumns: ").Append(this.TextColumns).Append("\n");
-            sb.Append("  ExceptionColumns: ").Append(this.ExceptionColumns).Append("\n");
-            sb.Append("  HasTableHeaderRow: ").Append(this.HasTableHeaderRow).Append("\n");
-            sb.Append("  HasTableTotalRow: ").Append(this.HasTableTotalRow).Append("\n");
-            sb.Append("  StartDataColumnIndex: ").Append(this.StartDataColumnIndex).Append("\n");
-            sb.Append("  EndDataColumnIndex: ").Append(this.EndDataColumnIndex).Append("\n");
-            sb.Append("  StartDataRowIndex: ").Append(this.StartDataRowIndex).Append("\n");
-            sb.Append("  EndDataRowIndex: ").Append(this.EndDataRowIndex).Append("\n");
-            sb.Append("  Thumbnail: ").Append(this.Thumbnail).Append("\n");
-            sb.Append("  DiscoverCharts: ").Append(this.DiscoverCharts).Append("\n");
-            sb.Append("  DiscoverPivotTables: ").Append(this.DiscoverPivotTables).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

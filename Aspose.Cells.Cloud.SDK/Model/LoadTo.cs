@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// A description of the location to which the data is mounted.
@@ -42,31 +35,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// The worksheet name.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
         /// <summary>
         /// The begin row index of worksheet.
         /// </summary>
-        public virtual int? beginRowIndex { get; set; }
+        [JsonPropertyName("beginRowIndex")]
+        public int? BeginRowIndex { get; set; }
 
         /// <summary>
         /// The begin column index of worksheet.
         /// </summary>
-        public virtual int? beginColumnIndex { get; set; }
+        [JsonPropertyName("beginColumnIndex")]
+        public int? BeginColumnIndex { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class LoadTo {\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("  beginRowIndex: ").Append(this.beginRowIndex).Append("\n");
-            sb.Append("  beginColumnIndex: ").Append(this.beginColumnIndex).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

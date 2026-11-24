@@ -25,120 +25,96 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
+    using Aspose.Cells.Cloud.SDK.Model;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.PostProtect" /> operation.
+    /// Request for the PostProtect operation: POST /v3.0/cells/protect.
     /// </summary>
-    public class PostProtectRequest : IRequestModel
+    public class PostProtectRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostProtectRequest"/> class.
-        /// </summary>
-        public PostProtectRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostProtectRequest"/> class.
-        /// </summary>
-        /// <param name="file">File to upload</param>
-        /// <param name="protectWorkbookRequest"></param>
-        /// <param name="password">The password needed to open an Excel file.</param>
-        public PostProtectRequest(string localPath ,  ProtectWorkbookRequest protectWorkbookRequest  ,  string password   = null)
-        {
-            this.LocalPath = localPath ;
-            this.protectWorkbookRequest = protectWorkbookRequest;
-            this.password = password;
-        }
-        
         /// <summary>
         /// File to upload
         /// </summary>
-            public string LocalPath { get; set; }
-            public IDictionary<string, System.IO.Stream> File { get; set; }      
-
+        public FileParameter File { get; set; }
 
         /// <summary>
-        /// Gets or sets protectWorkbookRequest.
+        /// Parameter protectWorkbookRequest.
         /// </summary>
-        public ProtectWorkbookRequest protectWorkbookRequest { get; set; }
-
+        public ProtectWorkbookRequest ProtectWorkbookRequest { get; set; }
 
         /// <summary>
         /// The password needed to open an Excel file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
-        /// <summary>
-        /// Gets or sets extendQueryParameterMap.
-        /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
-
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>Creates a new <see cref="PostProtectRequest" /> with its required parameters.</summary>
+        public PostProtectRequest(FileParameter file, ProtectWorkbookRequest protectWorkbookRequest)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.File = file;
+            this.ProtectWorkbookRequest = protectWorkbookRequest;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'file' is set
-            if (   string.IsNullOrEmpty(this.LocalPath) &&  this.File == null    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "POST";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v3.0/cells/protect";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            if (this.Password != null)
             {
-                throw new ApiException(400, "Missing required parameter 'file' when calling PostProtect");
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
             }
-
-            // verify the required parameter 'protectWorkbookRequest' is set
-            if ( this.protectWorkbookRequest == null)
+            foreach (var kvp in this.extendQueryParameterMap)
             {
-                throw new ApiException(400, "Missing required parameter 'protectWorkbookRequest' when calling PostProtect");
+                query[kvp.Key] = kvp.Value;
             }
+            return query;
+        }
 
-            var path = baseUri + "/cells/protect";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
+
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return this.ProtectWorkbookRequest;
+        }
+
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.File != null)
+            {
+                form.Add("@File", this.File);
             }
-
-            if (!string.IsNullOrEmpty(LocalPath ) && System.IO.File.Exists(LocalPath )) {
-                        System.IO.FileInfo fileInfo = new System.IO.FileInfo(LocalPath);
-                        localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(LocalPath), fileInfo.Name));
-               }
-
-            if (File != null){
-                    foreach (KeyValuePair<string, System.IO.Stream> keyValueFileParam in File )
-                    {
-                        localVarFileParams.Add(keyValueFileParam.Key, UrlHelper.ToFileInfo(keyValueFileParam.Value, keyValueFileParam.Key));
-                    }
-            }
-
-            localVarPostBody = ( this.protectWorkbookRequest != null ? JsonConvert.SerializeObject(this.protectWorkbookRequest) : null);
-
-
-            return UrlHelper.PrepareRequest(path, "POST", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+            return form;
         }
     }
 }

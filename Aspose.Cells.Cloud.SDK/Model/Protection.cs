@@ -25,150 +25,115 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the various types of protection options available for a worksheet.
-    ///             
     /// </summary>
     public class Protection
     {
         /// <summary>
         /// Represents if the deletion of columns is allowed on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowDeletingColumn { get; set; }
+        [JsonPropertyName("AllowDeletingColumn")]
+        public bool? AllowDeletingColumn { get; set; }
 
         /// <summary>
         /// Represents if the deletion of rows is allowed on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowDeletingRow { get; set; }
+        [JsonPropertyName("AllowDeletingRow")]
+        public bool? AllowDeletingRow { get; set; }
 
         /// <summary>
-        /// Represents if the user is allowed to make use of an AutoFilter that was created before the sheet was protected.
-        ///  
+        /// Represents if the user is allowed to make use of an AutoFilter that was created before the sheet was
+        /// protected.
         /// </summary>
-        public virtual bool? AllowFiltering { get; set; }
+        [JsonPropertyName("AllowFiltering")]
+        public bool? AllowFiltering { get; set; }
 
         /// <summary>
         /// Represents if the formatting of cells is allowed on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowFormattingCell { get; set; }
+        [JsonPropertyName("AllowFormattingCell")]
+        public bool? AllowFormattingCell { get; set; }
 
         /// <summary>
         /// Represents if the formatting of columns is allowed on a protected worksheet
-        ///  
         /// </summary>
-        public virtual bool? AllowFormattingColumn { get; set; }
+        [JsonPropertyName("AllowFormattingColumn")]
+        public bool? AllowFormattingColumn { get; set; }
 
         /// <summary>
         /// Represents if the formatting of rows is allowed on a protected worksheet
-        ///  
         /// </summary>
-        public virtual bool? AllowFormattingRow { get; set; }
+        [JsonPropertyName("AllowFormattingRow")]
+        public bool? AllowFormattingRow { get; set; }
 
         /// <summary>
         /// Represents if the insertion of columns is allowed on a protected worksheet
-        ///  
         /// </summary>
-        public virtual bool? AllowInsertingColumn { get; set; }
+        [JsonPropertyName("AllowInsertingColumn")]
+        public bool? AllowInsertingColumn { get; set; }
 
         /// <summary>
         /// Represents if the insertion of hyperlinks is allowed on a protected worksheet
-        ///  
         /// </summary>
-        public virtual bool? AllowInsertingHyperlink { get; set; }
+        [JsonPropertyName("AllowInsertingHyperlink")]
+        public bool? AllowInsertingHyperlink { get; set; }
 
         /// <summary>
         /// Represents if the insertion of rows is allowed on a protected worksheet
-        ///  
         /// </summary>
-        public virtual bool? AllowInsertingRow { get; set; }
+        [JsonPropertyName("AllowInsertingRow")]
+        public bool? AllowInsertingRow { get; set; }
 
         /// <summary>
         /// Represents if the sorting option is allowed on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowSorting { get; set; }
+        [JsonPropertyName("AllowSorting")]
+        public bool? AllowSorting { get; set; }
 
         /// <summary>
         /// Represents if the user is allowed to manipulate pivot tables on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowUsingPivotTable { get; set; }
+        [JsonPropertyName("AllowUsingPivotTable")]
+        public bool? AllowUsingPivotTable { get; set; }
 
         /// <summary>
         /// Represents if the user is allowed to edit contents of locked cells on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowEditingContent { get; set; }
+        [JsonPropertyName("AllowEditingContent")]
+        public bool? AllowEditingContent { get; set; }
 
         /// <summary>
         /// Represents if the user is allowed to manipulate drawing objects on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowEditingObject { get; set; }
+        [JsonPropertyName("AllowEditingObject")]
+        public bool? AllowEditingObject { get; set; }
 
         /// <summary>
         /// Represents if the user is allowed to edit scenarios on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowEditingScenario { get; set; }
+        [JsonPropertyName("AllowEditingScenario")]
+        public bool? AllowEditingScenario { get; set; }
 
         /// <summary>
         /// Represents the password to protect the worksheet.
-        ///  
         /// </summary>
-        public virtual string Password { get; set; }
+        [JsonPropertyName("Password")]
+        public string? Password { get; set; }
 
         /// <summary>
         /// Represents if the user is allowed to select locked cells on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowSelectingLockedCell { get; set; }
+        [JsonPropertyName("AllowSelectingLockedCell")]
+        public bool? AllowSelectingLockedCell { get; set; }
 
         /// <summary>
         /// Represents if the user is allowed to select unlocked cells on a protected worksheet.
-        ///  
         /// </summary>
-        public virtual bool? AllowSelectingUnlockedCell { get; set; }
+        [JsonPropertyName("AllowSelectingUnlockedCell")]
+        public bool? AllowSelectingUnlockedCell { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Protection {\n");
-            sb.Append("  AllowDeletingColumn: ").Append(this.AllowDeletingColumn).Append("\n");
-            sb.Append("  AllowDeletingRow: ").Append(this.AllowDeletingRow).Append("\n");
-            sb.Append("  AllowFiltering: ").Append(this.AllowFiltering).Append("\n");
-            sb.Append("  AllowFormattingCell: ").Append(this.AllowFormattingCell).Append("\n");
-            sb.Append("  AllowFormattingColumn: ").Append(this.AllowFormattingColumn).Append("\n");
-            sb.Append("  AllowFormattingRow: ").Append(this.AllowFormattingRow).Append("\n");
-            sb.Append("  AllowInsertingColumn: ").Append(this.AllowInsertingColumn).Append("\n");
-            sb.Append("  AllowInsertingHyperlink: ").Append(this.AllowInsertingHyperlink).Append("\n");
-            sb.Append("  AllowInsertingRow: ").Append(this.AllowInsertingRow).Append("\n");
-            sb.Append("  AllowSorting: ").Append(this.AllowSorting).Append("\n");
-            sb.Append("  AllowUsingPivotTable: ").Append(this.AllowUsingPivotTable).Append("\n");
-            sb.Append("  AllowEditingContent: ").Append(this.AllowEditingContent).Append("\n");
-            sb.Append("  AllowEditingObject: ").Append(this.AllowEditingObject).Append("\n");
-            sb.Append("  AllowEditingScenario: ").Append(this.AllowEditingScenario).Append("\n");
-            sb.Append("  Password: ").Append(this.Password).Append("\n");
-            sb.Append("  AllowSelectingLockedCell: ").Append(this.AllowSelectingLockedCell).Append("\n");
-            sb.Append("  AllowSelectingUnlockedCell: ").Append(this.AllowSelectingUnlockedCell).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

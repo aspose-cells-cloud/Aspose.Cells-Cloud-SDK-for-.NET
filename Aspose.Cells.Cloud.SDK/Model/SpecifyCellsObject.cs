@@ -25,48 +25,30 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// SpecifyCellsObject.
+    /// Model SpecifyCellsObject.
     /// </summary>
     public class SpecifyCellsObject
     {
         /// <summary>
         /// Gets or sets WorksheetName.
         /// </summary>
-        public virtual string WorksheetName { get; set; }
+        [JsonPropertyName("WorksheetName")]
+        public string? WorksheetName { get; set; }
 
         /// <summary>
         /// Gets or sets PageIndex.
         /// </summary>
-        public virtual int? PageIndex { get; set; }
+        [JsonPropertyName("PageIndex")]
+        public int? PageIndex { get; set; }
 
         /// <summary>
         /// Gets or sets Region.
         /// </summary>
-        public virtual string Region { get; set; }
+        [JsonPropertyName("Region")]
+        public string? Region { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class SpecifyCellsObject {\n");
-            sb.Append("  WorksheetName: ").Append(this.WorksheetName).Append("\n");
-            sb.Append("  PageIndex: ").Append(this.PageIndex).Append("\n");
-            sb.Append("  Region: ").Append(this.Region).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

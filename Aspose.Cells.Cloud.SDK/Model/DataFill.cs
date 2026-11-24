@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents data filling.
@@ -42,31 +36,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents range of data filling.
         /// </summary>
-        public virtual IList<Range> Ranges { get; set; }
+        [JsonPropertyName("Ranges")]
+        public List<Range>? Ranges { get; set; }
 
         /// <summary>
         /// Represents that the data column is populated with the default value.
         /// </summary>
-        public virtual DataFillValue DataFillDefaultValue { get; set; }
+        [JsonPropertyName("DataFillDefaultValue")]
+        public DataFillValue? DataFillDefaultValue { get; set; }
 
         /// <summary>
         /// Represents that the data column is populated with the specified value.
         /// </summary>
-        public virtual IList<DataColumnFillValue> DataColumnFillValueList { get; set; }
+        [JsonPropertyName("DataColumnFillValueList")]
+        public List<DataColumnFillValue>? DataColumnFillValueList { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DataFill {\n");
-            sb.Append("  Ranges: ").Append(this.Ranges).Append("\n");
-            sb.Append("  DataFillDefaultValue: ").Append(this.DataFillDefaultValue).Append("\n");
-            sb.Append("  DataColumnFillValueList: ").Append(this.DataColumnFillValueList).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

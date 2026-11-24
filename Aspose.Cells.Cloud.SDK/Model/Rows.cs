@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Collects the  objects that represent the individual rows in a worksheet.
@@ -42,37 +36,20 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// This property allows access to set and retrieve the maximum row value in the class.
         /// </summary>
-        public virtual int? MaxRow { get; set; }
+        [JsonPropertyName("MaxRow")]
+        public int? MaxRow { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets RowsCount.
         /// </summary>
-        public virtual int? RowsCount { get; set; }
+        [JsonPropertyName("RowsCount")]
+        public int? RowsCount { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets RowsList.
         /// </summary>
-        public virtual IList<LinkElement> RowsList { get; set; }
+        [JsonPropertyName("RowsList")]
+        public List<LinkElement>? RowsList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Rows {\n");
-            sb.Append("  MaxRow: ").Append(this.MaxRow).Append("\n");
-            sb.Append("  RowsCount: ").Append(this.RowsCount).Append("\n");
-            sb.Append("  RowsList: ").Append(this.RowsList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

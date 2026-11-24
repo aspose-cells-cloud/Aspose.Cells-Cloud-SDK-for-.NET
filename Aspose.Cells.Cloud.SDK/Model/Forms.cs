@@ -25,42 +25,20 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// "Summary: The class covers a range of features including advanced machine learning techniques, statistical analysis tools, and computer vision algorithms."
+    /// "Summary: The class covers a range of features including advanced machine learning techniques,
+    /// statistical analysis tools, and computer vision algorithms."
     /// </summary>
     public class Forms : LinkElement
     {
         /// <summary>
         /// Property: FormList is a list of LinkElements that are serialized as "form" XML elements.
         /// </summary>
-        public virtual IList<LinkElement> FormList { get; set; }
+        [JsonPropertyName("FormList")]
+        public List<LinkElement>? FormList { get; set; }
 
-        /// <summary>
-        /// Gets or sets link.
-        /// </summary>
-        public override Link link { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class Forms {\n");
-            sb.Append("  FormList: ").Append(this.FormList).Append("\n");
-            sb.Append("  link: ").Append(this.link).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents convert task parameter.
@@ -42,43 +35,32 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents data source of task object.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// Represents data source of task object.
         /// </summary>
-        public virtual FileSource Workbook { get; set; }
+        [JsonPropertyName("Workbook")]
+        public FileSource? Workbook { get; set; }
 
         /// <summary>
         /// Represents destination file.
         /// </summary>
-        public virtual string DestinationFile { get; set; }
+        [JsonPropertyName("DestinationFile")]
+        public string? DestinationFile { get; set; }
 
         /// <summary>
         /// Represents Excel data region.
         /// </summary>
-        public virtual string Region { get; set; }
+        [JsonPropertyName("Region")]
+        public string? Region { get; set; }
 
         /// <summary>
         /// Represents save options.
         /// </summary>
-        public virtual SaveOptions SaveOptions { get; set; }
+        [JsonPropertyName("SaveOptions")]
+        public SaveOptions? SaveOptions { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ConvertTaskParameter {\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  Workbook: ").Append(this.Workbook).Append("\n");
-            sb.Append("  DestinationFile: ").Append(this.DestinationFile).Append("\n");
-            sb.Append("  Region: ").Append(this.Region).Append("\n");
-            sb.Append("  SaveOptions: ").Append(this.SaveOptions).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

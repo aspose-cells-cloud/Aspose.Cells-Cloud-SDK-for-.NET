@@ -25,14 +25,8 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents pivot table operate parameter.
@@ -42,67 +36,50 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents source data of pivot table.
         /// </summary>
-        public virtual string SourceData { get; set; }
+        [JsonPropertyName("SourceData")]
+        public string? SourceData { get; set; }
 
         /// <summary>
         /// Represents start cell name of the pivot table.
         /// </summary>
-        public virtual string DestCellName { get; set; }
+        [JsonPropertyName("DestCellName")]
+        public string? DestCellName { get; set; }
 
         /// <summary>
         /// Represents table name of pivot table.
         /// </summary>
-        public virtual string TableName { get; set; }
+        [JsonPropertyName("TableName")]
+        public string? TableName { get; set; }
 
         /// <summary>
         /// Represents whether the same source is used.
         /// </summary>
-        public virtual bool? UseSameSource { get; set; }
+        [JsonPropertyName("UseSameSource")]
+        public bool? UseSameSource { get; set; }
 
         /// <summary>
         /// Represents pivot table index.
         /// </summary>
-        public virtual int? PivotTableIndex { get; set; }
+        [JsonPropertyName("PivotTableIndex")]
+        public int? PivotTableIndex { get; set; }
 
         /// <summary>
         /// Represents pivot row fields.
         /// </summary>
-        public virtual List<int?> PivotFieldRows { get; set; }
+        [JsonPropertyName("PivotFieldRows")]
+        public List<int>? PivotFieldRows { get; set; }
 
         /// <summary>
         /// Represents pivot column fields.
         /// </summary>
-        public virtual List<int?> PivotFieldColumns { get; set; }
+        [JsonPropertyName("PivotFieldColumns")]
+        public List<int>? PivotFieldColumns { get; set; }
 
         /// <summary>
         /// Represents pivot data field.
         /// </summary>
-        public virtual List<int?> PivotFieldData { get; set; }
+        [JsonPropertyName("PivotFieldData")]
+        public List<int>? PivotFieldData { get; set; }
 
-        /// <summary>
-        /// Gets or sets OperateType.
-        /// </summary>
-        public override string OperateType { get; set; }
-
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PivotTableOperateParameter {\n");
-            sb.Append("  SourceData: ").Append(this.SourceData).Append("\n");
-            sb.Append("  DestCellName: ").Append(this.DestCellName).Append("\n");
-            sb.Append("  TableName: ").Append(this.TableName).Append("\n");
-            sb.Append("  UseSameSource: ").Append(this.UseSameSource).Append("\n");
-            sb.Append("  PivotTableIndex: ").Append(this.PivotTableIndex).Append("\n");
-            sb.Append("  PivotFieldRows: ").Append(this.PivotFieldRows).Append("\n");
-            sb.Append("  PivotFieldColumns: ").Append(this.PivotFieldColumns).Append("\n");
-            sb.Append("  PivotFieldData: ").Append(this.PivotFieldData).Append("\n");
-            sb.Append("  OperateType: ").Append(this.OperateType).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

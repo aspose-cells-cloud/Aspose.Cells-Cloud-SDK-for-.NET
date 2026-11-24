@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the copy options.
@@ -41,68 +34,51 @@ namespace Aspose.Cells.Cloud.SDK.Model
     {
         /// <summary>
         /// Indicates whether copying column width in unit of characters.
-        ///  
         /// </summary>
-        public virtual bool? ColumnCharacterWidth { get; set; }
+        [JsonPropertyName("ColumnCharacterWidth")]
+        public bool? ColumnCharacterWidth { get; set; }
 
         /// <summary>
         /// If the formula is not valid for the dest destination, only copy values.
-        ///  
         /// </summary>
-        public virtual bool? CopyInvalidFormulasAsValues { get; set; }
+        [JsonPropertyName("CopyInvalidFormulasAsValues")]
+        public bool? CopyInvalidFormulasAsValues { get; set; }
 
         /// <summary>
         /// Indicates whether copying the names.
-        ///  
         /// </summary>
-        public virtual bool? CopyNames { get; set; }
+        [JsonPropertyName("CopyNames")]
+        public bool? CopyNames { get; set; }
 
         /// <summary>
         /// Indicates whether extend ranges when copying the range to adjacent range.
-        ///  
         /// </summary>
-        public virtual bool? ExtendToAdjacentRange { get; set; }
+        [JsonPropertyName("ExtendToAdjacentRange")]
+        public bool? ExtendToAdjacentRange { get; set; }
 
         /// <summary>
-        /// When copying the range in the same file and the chart refers to the source sheet,
-        ///             False means the copied chart's data source will not be changed.
-        ///             True means the copied chart's data source refers to the destination sheet.
-        ///  
+        /// When copying the range in the same file and the chart refers to the source sheet,             False
+        /// means the copied chart's data source will not be changed.             True means the copied chart's
+        /// data source refers to the destination sheet.
         /// </summary>
-        public virtual bool? ReferToDestinationSheet { get; set; }
+        [JsonPropertyName("ReferToDestinationSheet")]
+        public bool? ReferToDestinationSheet { get; set; }
 
         /// <summary>
-        /// In ms excel, when copying formulas which refer to other worksheets while copying a worksheet to another one,
-        ///             the copied formulas should refer to source workbook.
-        ///             However, for some situations user may need the copied formulas refer to worksheets with the same name
-        ///             in the same workbook, such as when those worksheets have been copied before this copy operation,
-        ///             then this property should be kept as true.
-        ///  
+        /// In ms excel, when copying formulas which refer to other worksheets while copying a worksheet to
+        /// another one,             the copied formulas should refer to source workbook.             However,
+        /// for some situations user may need the copied formulas refer to worksheets with the same name
+        /// in the same workbook, such as when those worksheets have been copied before this copy operation,
+        /// then this property should be kept as true.
         /// </summary>
-        public virtual bool? ReferToSheetWithSameName { get; set; }
+        [JsonPropertyName("ReferToSheetWithSameName")]
+        public bool? ReferToSheetWithSameName { get; set; }
 
         /// <summary>
         /// Gets or sets CopyTheme.
         /// </summary>
-        public virtual bool? CopyTheme { get; set; }
+        [JsonPropertyName("CopyTheme")]
+        public bool? CopyTheme { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CopyOptions {\n");
-            sb.Append("  ColumnCharacterWidth: ").Append(this.ColumnCharacterWidth).Append("\n");
-            sb.Append("  CopyInvalidFormulasAsValues: ").Append(this.CopyInvalidFormulasAsValues).Append("\n");
-            sb.Append("  CopyNames: ").Append(this.CopyNames).Append("\n");
-            sb.Append("  ExtendToAdjacentRange: ").Append(this.ExtendToAdjacentRange).Append("\n");
-            sb.Append("  ReferToDestinationSheet: ").Append(this.ReferToDestinationSheet).Append("\n");
-            sb.Append("  ReferToSheetWithSameName: ").Append(this.ReferToSheetWithSameName).Append("\n");
-            sb.Append("  CopyTheme: ").Append(this.CopyTheme).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

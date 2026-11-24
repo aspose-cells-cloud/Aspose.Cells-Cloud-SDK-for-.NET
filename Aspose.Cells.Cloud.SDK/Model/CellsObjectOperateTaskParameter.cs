@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents cells object operate task parameter.
@@ -42,37 +35,26 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Represents object operate.
         /// </summary>
-        public virtual OperateObject OperateObject { get; set; }
+        [JsonPropertyName("OperateObject")]
+        public OperateObject? OperateObject { get; set; }
 
         /// <summary>
         /// Represents operate parameter.
         /// </summary>
-        public virtual OperateParameter OperateParameter { get; set; }
+        [JsonPropertyName("OperateParameter")]
+        public OperateParameter? OperateParameter { get; set; }
 
         /// <summary>
         /// Represents destination data source.
         /// </summary>
-        public virtual DataSource DestinationDataSource { get; set; }
+        [JsonPropertyName("DestinationDataSource")]
+        public DataSource? DestinationDataSource { get; set; }
 
         /// <summary>
         /// Represents destination data source.
         /// </summary>
-        public virtual FileSource DestinationWorkbook { get; set; }
+        [JsonPropertyName("DestinationWorkbook")]
+        public FileSource? DestinationWorkbook { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CellsObjectOperateTaskParameter {\n");
-            sb.Append("  OperateObject: ").Append(this.OperateObject).Append("\n");
-            sb.Append("  OperateParameter: ").Append(this.OperateParameter).Append("\n");
-            sb.Append("  DestinationDataSource: ").Append(this.DestinationDataSource).Append("\n");
-            sb.Append("  DestinationWorkbook: ").Append(this.DestinationWorkbook).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

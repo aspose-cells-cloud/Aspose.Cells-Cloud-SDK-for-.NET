@@ -25,86 +25,60 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents all types of color.
-    ///            
     /// </summary>
     public class CellsColor
     {
         /// <summary>
         /// Gets and sets the RGB color.
-        ///  
         /// </summary>
-        public virtual Color Color { get; set; }
+        [JsonPropertyName("Color")]
+        public Color? Color { get; set; }
 
         /// <summary>
         /// Gets and sets the color index in the color palette. Only applies of indexed color.
-        ///  
         /// </summary>
-        public virtual int? ColorIndex { get; set; }
+        [JsonPropertyName("ColorIndex")]
+        public int? ColorIndex { get; set; }
 
         /// <summary>
         /// Gets and set the color which should apply to cell or shape.
-        ///  
         /// </summary>
-        public virtual bool? IsShapeColor { get; set; }
+        [JsonPropertyName("IsShapeColor")]
+        public bool? IsShapeColor { get; set; }
 
         /// <summary>
         /// Set the tint of the shape color
         /// </summary>
-        public virtual double? tint { get; set; }
+        [JsonPropertyName("tint")]
+        public double? Tint { get; set; }
 
         /// <summary>
         /// Gets and sets the color from a 32-bit ARGB value.
-        ///  
         /// </summary>
-        public virtual int? Argb { get; set; }
+        [JsonPropertyName("Argb")]
+        public int? Argb { get; set; }
 
         /// <summary>
         /// Gets the theme color. Only applies for theme color type.
-        ///  
         /// </summary>
-        public virtual ThemeColor ThemeColor { get; set; }
+        [JsonPropertyName("ThemeColor")]
+        public ThemeColor? ThemeColor { get; set; }
 
         /// <summary>
         /// The color type.
-        ///  
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
         /// <summary>
         /// Gets and sets transparency as a value from 0.0 (opaque) through 1.0 (clear).
-        ///  
         /// </summary>
-        public virtual double? Transparency { get; set; }
+        [JsonPropertyName("Transparency")]
+        public double? Transparency { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class CellsColor {\n");
-            sb.Append("  Color: ").Append(this.Color).Append("\n");
-            sb.Append("  ColorIndex: ").Append(this.ColorIndex).Append("\n");
-            sb.Append("  IsShapeColor: ").Append(this.IsShapeColor).Append("\n");
-            sb.Append("  tint: ").Append(this.tint).Append("\n");
-            sb.Append("  Argb: ").Append(this.Argb).Append("\n");
-            sb.Append("  ThemeColor: ").Append(this.ThemeColor).Append("\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("  Transparency: ").Append(this.Transparency).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

@@ -25,96 +25,74 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// I'm happy to help! Could you please provide me with the features you would like me to summarize for you?
+    /// I'm happy to help! Could you please provide me with the features you would like me to summarize for
+    /// you?
     /// </summary>
     public class ExtractTextOptions : BaseOperateOptions
     {
         /// <summary>
-        /// This class has a public property for storing and retrieving a name value.
+        /// Represents data source.  There are three types of data, they are CloudFileSystem, RequestFiles,
+        /// HttpUri.
         /// </summary>
-        public override string Name { get; set; }
-
-        /// <summary>
-        /// Represents data source.  There are three types of data, they are CloudFileSystem, RequestFiles, HttpUri.
-        /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
         /// Represents file information. Include of filename, filesize, and file content(base64String).
         /// </summary>
-        public virtual FileInfo FileInfo { get; set; }
+        [JsonPropertyName("FileInfo")]
+        public FileInfo? FileInfo { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Worksheet.
         /// </summary>
-        public virtual string Worksheet { get; set; }
+        [JsonPropertyName("Worksheet")]
+        public string? Worksheet { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Range.
         /// </summary>
-        public virtual string Range { get; set; }
+        [JsonPropertyName("Range")]
+        public string? Range { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets ExtractTextType.
         /// </summary>
-        public virtual string ExtractTextType { get; set; }
+        [JsonPropertyName("ExtractTextType")]
+        public string? ExtractTextType { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets BeforeText.
         /// </summary>
-        public virtual string BeforeText { get; set; }
+        [JsonPropertyName("BeforeText")]
+        public string? BeforeText { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AfterText.
         /// </summary>
-        public virtual string AfterText { get; set; }
+        [JsonPropertyName("AfterText")]
+        public string? AfterText { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets BeforePosition.
         /// </summary>
-        public virtual int? BeforePosition { get; set; }
+        [JsonPropertyName("BeforePosition")]
+        public int? BeforePosition { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets AfterPosition.
         /// </summary>
-        public virtual int? AfterPosition { get; set; }
+        [JsonPropertyName("AfterPosition")]
+        public int? AfterPosition { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets OutPositionRange.
         /// </summary>
-        public virtual string OutPositionRange { get; set; }
+        [JsonPropertyName("OutPositionRange")]
+        public string? OutPositionRange { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ExtractTextOptions {\n");
-            sb.Append("  Name: ").Append(this.Name).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  FileInfo: ").Append(this.FileInfo).Append("\n");
-            sb.Append("  Worksheet: ").Append(this.Worksheet).Append("\n");
-            sb.Append("  Range: ").Append(this.Range).Append("\n");
-            sb.Append("  ExtractTextType: ").Append(this.ExtractTextType).Append("\n");
-            sb.Append("  BeforeText: ").Append(this.BeforeText).Append("\n");
-            sb.Append("  AfterText: ").Append(this.AfterText).Append("\n");
-            sb.Append("  BeforePosition: ").Append(this.BeforePosition).Append("\n");
-            sb.Append("  AfterPosition: ").Append(this.AfterPosition).Append("\n");
-            sb.Append("  OutPositionRange: ").Append(this.OutPositionRange).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

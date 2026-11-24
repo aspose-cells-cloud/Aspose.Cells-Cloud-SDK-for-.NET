@@ -25,208 +25,177 @@
 
 namespace Aspose.Cells.Cloud.SDK.Request
 {
-    using Aspose.Cells.Cloud.SDK.Model;
-    using Newtonsoft.Json;
     using System.Collections.Generic;
-    using System.Net;
-    using System.Text.RegularExpressions;
 
     /// <summary>
-    /// Request model for <see cref="Aspose.Cells.Cloud.SDK.Api.CellsApi.ImportCSVDataIntoSpreadsheet" /> operation.
+    /// Request for the ImportCSVDataIntoSpreadsheet operation: PUT /v4.0/cells/import/data/csv.
     /// </summary>
-    public class ImportCSVDataIntoSpreadsheetRequest : IRequestModel
+    public class ImportCSVDataIntoSpreadsheetRequest : IRequestOption
     {
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ImportCSVDataIntoSpreadsheetRequest"/> class.
-        /// </summary>
-        public ImportCSVDataIntoSpreadsheetRequest()
-        {
-
-        }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ImportCSVDataIntoSpreadsheetRequest"/> class.
-        /// </summary>
-        /// <param name="datafile">Upload data file.</param>
-        /// <param name="spreadsheet">Upload spreadsheet file.</param>
-        /// <param name="worksheet">Need to import CSV data into the worksheet.</param>
-        /// <param name="startcell">Starting position for data import</param>
-        /// <param name="insert">Controls the insertion behavior. true: inserts data; false: overwrites existing data.</param>
-        /// <param name="convertNumericData">Whether the string in text file is converted to numeric data.</param>
-        /// <param name="splitter"></param>
-        /// <param name="outPath">(Optional) The folder path where the workbook is stored. The default is null.</param>
-        /// <param name="outStorageName">Output file Storage Name.</param>
-        /// <param name="fontsLocation">Use Custom fonts.</param>
-        /// <param name="region">Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.</param>
-        /// <param name="password">The password for opening spreadsheet file.</param>
-        public ImportCSVDataIntoSpreadsheetRequest(string  datafile, string  spreadsheet, string  worksheet, string  startcell, bool?  insert = null, bool?  convertNumericData = null, string  splitter = null, string  outPath = null, string  outStorageName = null, string  fontsLocation = null, string  region = null, string  password = null)
-        {
-            this.datafile = datafile;
-            this.Spreadsheet = spreadsheet;
-            this.worksheet = worksheet;
-            this.startcell = startcell;
-            this.insert = insert;
-            this.convertNumericData = convertNumericData;
-            this.splitter = splitter;
-            this.outPath = outPath;
-            this.outStorageName = outStorageName;
-            this.fontsLocation = fontsLocation;
-            this.region = region;
-            this.password = password;
-        }
-        
         /// <summary>
         /// Upload data file.
         /// </summary>
-            public string datafile { get; set; }
-
+        public FileParameter Datafile { get; set; }
 
         /// <summary>
         /// Upload spreadsheet file.
         /// </summary>
-            public string Spreadsheet { get; set; }
-
-
-        /// <summary>
-        /// Need to import CSV data into the worksheet.
-        /// </summary>
-        public string worksheet { get; set; }
-
+        public FileParameter Spreadsheet { get; set; }
 
         /// <summary>
         /// Starting position for data import
         /// </summary>
-        public string startcell { get; set; }
-
+        public string Startcell { get; set; }
 
         /// <summary>
-        /// Controls the insertion behavior. true: inserts data; false: overwrites existing data.
+        /// Need to import CSV data into the worksheet.
         /// </summary>
-        public bool? insert { get; set; }
-
+        public string Worksheet { get; set; }
 
         /// <summary>
         /// Whether the string in text file is converted to numeric data.
         /// </summary>
-        public bool? convertNumericData { get; set; }
-
-
-        /// <summary>
-        /// Gets or sets splitter.
-        /// </summary>
-        public string splitter { get; set; }
-
-
-        /// <summary>
-        /// (Optional) The folder path where the workbook is stored. The default is null.
-        /// </summary>
-        public string outPath { get; set; }
-
-
-        /// <summary>
-        /// Output file Storage Name.
-        /// </summary>
-        public string outStorageName { get; set; }
-
+        public bool? ConvertNumericData { get; set; }
 
         /// <summary>
         /// Use Custom fonts.
         /// </summary>
-        public string fontsLocation { get; set; }
-
+        public string? FontsLocation { get; set; }
 
         /// <summary>
-        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date parsing, and locale‑specific behavior.
+        /// Controls the insertion behavior. true: inserts data; false: overwrites existing data.
         /// </summary>
-        public string region { get; set; }
+        public bool? Insert { get; set; }
 
+        /// <summary>
+        /// (Optional) The folder path where the workbook is stored. The default is null.
+        /// </summary>
+        public string? OutPath { get; set; }
+
+        /// <summary>
+        /// Output file Storage Name.
+        /// </summary>
+        public string? OutStorageName { get; set; }
 
         /// <summary>
         /// The password for opening spreadsheet file.
         /// </summary>
-        public string password { get; set; }
-        
+        public string? Password { get; set; }
 
         /// <summary>
-        /// Gets or sets extendQueryParameterMap.
+        /// Spreadsheet region/language setting (e.g., `en-US`, `fr-FR`). Influences number formatting, date
+        /// parsing, and locale‑specific behavior.
         /// </summary>
-        public IDictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>{};
+        public string? Region { get; set; }
 
-        public void AddExtendQueryParameter(string name ,string value)
+        /// <summary>
+        /// Parameter splitter.
+        /// </summary>
+        public string? Splitter { get; set; }
+
+        /// <summary>Creates a new <see cref="ImportCSVDataIntoSpreadsheetRequest" /> with its required parameters.</summary>
+        public ImportCSVDataIntoSpreadsheetRequest(FileParameter datafile, FileParameter spreadsheet, string startcell, string worksheet)
         {
-            extendQueryParameterMap.Add(name,value);
+            this.Datafile = datafile;
+            this.Spreadsheet = spreadsheet;
+            this.Startcell = startcell;
+            this.Worksheet = worksheet;
         }
-        /// <summary>
-        /// Creates the http request based on this request.
-        /// </summary>
-        /// <param name="baseUri">Api base uri.</param>
-        /// <returns>The http request instance.</returns>
-        public HttpWebRequest CreateHttpRequest(string baseUri,IDictionary<string, string> defaultHeaderMap, List<Invoker.IRequestHandler> requestHandlers)
+
+        private readonly Dictionary<string, string> extendQueryParameterMap = new Dictionary<string, string>();
+
+        /// <summary>Adds an extra query parameter that is appended to the operation's own query.</summary>
+        public void AddExtendQueryParameter(string name, string value)
         {
-            var localVarHeaderParams = new Dictionary<string, string>();
-            var localVarFileParams = new Dictionary<string, object>();
-            string localVarPostBody ="";
-            string localVarHttpContentType = "application/json";
-            // verify the required parameter 'datafile' is set
-            if (    string.IsNullOrEmpty(this.datafile)    )
+            this.extendQueryParameterMap[name] = value;
+        }
+
+        /// <summary>The HTTP verb of the operation.</summary>
+        public string GetMethod()
+        {
+            return "PUT";
+        }
+
+        /// <summary>The request path with every {param} placeholder substituted.</summary>
+        public string GetPath()
+        {
+            var path = "/v4.0/cells/import/data/csv";
+            return path;
+        }
+
+        /// <summary>The query string parameters (wire name to value).</summary>
+        public Dictionary<string, string> GetQueryParameters()
+        {
+            var query = new Dictionary<string, string>();
+            query.Add("worksheet", RequestFormatter.ToStringInvariant(this.Worksheet));
+            query.Add("startcell", RequestFormatter.ToStringInvariant(this.Startcell));
+            if (this.Insert.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'datafile' when calling ImportCSVDataIntoSpreadsheet");
+                query.Add("insert", RequestFormatter.ToStringInvariant(this.Insert));
             }
-
-            // verify the required parameter 'spreadsheet' is set
-            if (    string.IsNullOrEmpty(this.Spreadsheet)    )
+            if (this.ConvertNumericData.HasValue)
             {
-                throw new ApiException(400, "Missing required parameter 'spreadsheet' when calling ImportCSVDataIntoSpreadsheet");
+                query.Add("convertNumericData", RequestFormatter.ToStringInvariant(this.ConvertNumericData));
             }
-
-            // verify the required parameter 'worksheet' is set
-            if (string.IsNullOrEmpty (this.worksheet ))
+            if (this.Splitter != null)
             {
-                throw new ApiException(400, "Missing required parameter 'worksheet' when calling ImportCSVDataIntoSpreadsheet");
+                query.Add("splitter", RequestFormatter.ToStringInvariant(this.Splitter));
             }
-
-            // verify the required parameter 'startcell' is set
-            if (string.IsNullOrEmpty (this.startcell ))
+            if (this.OutPath != null)
             {
-                throw new ApiException(400, "Missing required parameter 'startcell' when calling ImportCSVDataIntoSpreadsheet");
+                query.Add("outPath", RequestFormatter.ToStringInvariant(this.OutPath));
             }
-
-            var path = baseUri + "/cells/import/data/csv";
-            path = Regex
-                    .Replace(path, "\\*", string.Empty)
-                    .Replace("&amp;", "&")
-                    .Replace("/?", "?");
-
-            path = UrlHelper.AddQueryParameterToUrl(path, "worksheet", this.worksheet);
-            path = UrlHelper.AddQueryParameterToUrl(path, "startcell", this.startcell);
-            if(this.insert != null)  path = UrlHelper.AddQueryParameterToUrl(path, "insert", this.insert);
-            if(this.convertNumericData != null)  path = UrlHelper.AddQueryParameterToUrl(path, "convertNumericData", this.convertNumericData);
-            if (!string.IsNullOrEmpty(this.splitter))  path = UrlHelper.AddQueryParameterToUrl(path, "splitter", this.splitter);
-            if (!string.IsNullOrEmpty(this.outPath))  path = UrlHelper.AddQueryParameterToUrl(path, "outPath", this.outPath);
-            if (!string.IsNullOrEmpty(this.outStorageName))  path = UrlHelper.AddQueryParameterToUrl(path, "outStorageName", this.outStorageName);
-            if (!string.IsNullOrEmpty(this.fontsLocation))  path = UrlHelper.AddQueryParameterToUrl(path, "fontsLocation", this.fontsLocation);
-            if (!string.IsNullOrEmpty(this.region))  path = UrlHelper.AddQueryParameterToUrl(path, "region", this.region);
-            if (!string.IsNullOrEmpty(this.password))  path = UrlHelper.AddQueryParameterToUrl(path, "password", this.password);
-            if (this.extendQueryParameterMap != null)
+            if (this.OutStorageName != null)
             {
-                foreach (KeyValuePair<string, string> kvp in extendQueryParameterMap)
-                {
-                    path = UrlHelper.AddQueryParameterToUrl(path, kvp.Key, kvp.Value);
-                }
+                query.Add("outStorageName", RequestFormatter.ToStringInvariant(this.OutStorageName));
             }
+            if (this.FontsLocation != null)
+            {
+                query.Add("fontsLocation", RequestFormatter.ToStringInvariant(this.FontsLocation));
+            }
+            if (this.Region != null)
+            {
+                query.Add("region", RequestFormatter.ToStringInvariant(this.Region));
+            }
+            if (this.Password != null)
+            {
+                query.Add("password", RequestFormatter.ToStringInvariant(this.Password));
+            }
+            foreach (var kvp in this.extendQueryParameterMap)
+            {
+                query[kvp.Key] = kvp.Value;
+            }
+            return query;
+        }
 
-             if (!string.IsNullOrEmpty(datafile ) && System.IO.File.Exists(datafile )) {
-                 System.IO.FileInfo fileInfo = new System.IO.FileInfo(datafile);
-                 localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(datafile), fileInfo.Name));
-             } 
-             if (!string.IsNullOrEmpty(Spreadsheet ) && System.IO.File.Exists(Spreadsheet )) {
-                 System.IO.FileInfo fileInfo = new System.IO.FileInfo(Spreadsheet);
-                 localVarFileParams.Add(fileInfo.Name, UrlHelper.ToFileInfo(System.IO.File.OpenRead(Spreadsheet), fileInfo.Name));
-             } 
+        /// <summary>The header parameters. The client sets the real Content-Type from the payload.</summary>
+        public Dictionary<string, string> GetHeaderParameters()
+        {
+            return new Dictionary<string, string>
+            {
+                ["Content-Type"] = "multipart/form-data",
+            };
+        }
 
+        /// <summary>The JSON body payload, or null when the operation has no body.</summary>
+        public object? GetJsonBody()
+        {
+            return null;
+        }
 
-
-            return UrlHelper.PrepareRequest(path, "PUT", localVarFileParams, localVarHeaderParams, localVarPostBody, localVarHttpContentType, defaultHeaderMap, requestHandlers);
+        /// <summary>The multipart form fields ('@'-prefixed keys are file parts), or null when the operation has no form data.</summary>
+        public Dictionary<string, object>? GetMultipartForm()
+        {
+            var form = new Dictionary<string, object>();
+            if (this.Datafile != null)
+            {
+                form.Add("@datafile", this.Datafile);
+            }
+            if (this.Spreadsheet != null)
+            {
+                form.Add("@Spreadsheet", this.Spreadsheet);
+            }
+            return form;
         }
     }
 }

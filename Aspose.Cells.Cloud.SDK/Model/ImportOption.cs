@@ -25,60 +25,43 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Class Summary: This class covers the features of artificial intelligence, machine learning, deep learning, and natural language processing.
+    /// Class Summary: This class covers the features of artificial intelligence, machine learning, deep
+    /// learning, and natural language processing.
     /// </summary>
     public class ImportOption
     {
         /// <summary>
-        /// Destination worksheet name.  
+        /// Destination worksheet name.
         /// </summary>
-        public virtual string DestinationWorksheet { get; set; }
+        [JsonPropertyName("DestinationWorksheet")]
+        public string? DestinationWorksheet { get; set; }
 
         /// <summary>
         /// A boolean property `IsInsert` that can be both read and written.
         /// </summary>
-        public virtual bool? IsInsert { get; set; }
+        [JsonPropertyName("IsInsert")]
+        public bool? IsInsert { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets ImportDataType.
         /// </summary>
-        public virtual string ImportDataType { get; set; }
+        [JsonPropertyName("ImportDataType")]
+        public string? ImportDataType { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets DataSource.
         /// </summary>
-        public virtual DataSource DataSource { get; set; }
+        [JsonPropertyName("DataSource")]
+        public DataSource? DataSource { get; set; }
 
         /// <summary>
-        /// 
+        /// Gets or sets Source.
         /// </summary>
-        public virtual FileSource Source { get; set; }
+        [JsonPropertyName("Source")]
+        public FileSource? Source { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class ImportOption {\n");
-            sb.Append("  DestinationWorksheet: ").Append(this.DestinationWorksheet).Append("\n");
-            sb.Append("  IsInsert: ").Append(this.IsInsert).Append("\n");
-            sb.Append("  ImportDataType: ").Append(this.ImportDataType).Append("\n");
-            sb.Append("  DataSource: ").Append(this.DataSource).Append("\n");
-            sb.Append("  Source: ").Append(this.Source).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

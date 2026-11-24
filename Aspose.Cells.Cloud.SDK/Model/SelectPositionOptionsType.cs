@@ -25,20 +25,9 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
-
     /// <summary>
     /// Represents where text should be inserted or selected in the spreadsheet.
-    ///             
     /// </summary>
-    [JsonConverter(typeof(StringEnumConverter))]
     public enum SelectPositionOptionsType
     {
     }

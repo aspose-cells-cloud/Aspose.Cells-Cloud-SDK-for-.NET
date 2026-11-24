@@ -25,96 +25,79 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
     using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
-    /// RenderingWatermark.
+    /// Model RenderingWatermark.
     /// </summary>
     public class RenderingWatermark
     {
         /// <summary>
         /// Gets or sets Rotation.
         /// </summary>
-        public virtual double? Rotation { get; set; }
+        [JsonPropertyName("Rotation")]
+        public double? Rotation { get; set; }
 
         /// <summary>
         /// Gets or sets ScaleToPagePercent.
         /// </summary>
-        public virtual int? ScaleToPagePercent { get; set; }
+        [JsonPropertyName("ScaleToPagePercent")]
+        public int? ScaleToPagePercent { get; set; }
 
         /// <summary>
         /// Gets or sets Opacity.
         /// </summary>
-        public virtual double? Opacity { get; set; }
+        [JsonPropertyName("Opacity")]
+        public double? Opacity { get; set; }
 
         /// <summary>
         /// Gets or sets IsBackground.
         /// </summary>
-        public virtual bool? IsBackground { get; set; }
+        [JsonPropertyName("IsBackground")]
+        public bool? IsBackground { get; set; }
 
         /// <summary>
         /// Gets or sets Text.
         /// </summary>
-        public virtual string Text { get; set; }
+        [JsonPropertyName("Text")]
+        public string? Text { get; set; }
 
         /// <summary>
         /// Gets or sets Font.
         /// </summary>
-        public virtual RenderingFont Font { get; set; }
+        [JsonPropertyName("Font")]
+        public RenderingFont? Font { get; set; }
 
         /// <summary>
         /// Gets or sets Image.
         /// </summary>
-        public virtual byte[] Image { get; set; }
+        [JsonPropertyName("Image")]
+        public List<int>? Image { get; set; }
 
         /// <summary>
         /// Gets or sets HAlignment.
         /// </summary>
-        public virtual string HAlignment { get; set; }
+        [JsonPropertyName("HAlignment")]
+        public string? HAlignment { get; set; }
 
         /// <summary>
         /// Gets or sets VAlignment.
         /// </summary>
-        public virtual string VAlignment { get; set; }
+        [JsonPropertyName("VAlignment")]
+        public string? VAlignment { get; set; }
 
         /// <summary>
         /// Gets or sets OffsetX.
         /// </summary>
-        public virtual double? OffsetX { get; set; }
+        [JsonPropertyName("OffsetX")]
+        public double? OffsetX { get; set; }
 
         /// <summary>
         /// Gets or sets OffsetY.
         /// </summary>
-        public virtual double? OffsetY { get; set; }
+        [JsonPropertyName("OffsetY")]
+        public double? OffsetY { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class RenderingWatermark {\n");
-            sb.Append("  Rotation: ").Append(this.Rotation).Append("\n");
-            sb.Append("  ScaleToPagePercent: ").Append(this.ScaleToPagePercent).Append("\n");
-            sb.Append("  Opacity: ").Append(this.Opacity).Append("\n");
-            sb.Append("  IsBackground: ").Append(this.IsBackground).Append("\n");
-            sb.Append("  Text: ").Append(this.Text).Append("\n");
-            sb.Append("  Font: ").Append(this.Font).Append("\n");
-            sb.Append("  Image: ").Append(this.Image).Append("\n");
-            sb.Append("  HAlignment: ").Append(this.HAlignment).Append("\n");
-            sb.Append("  VAlignment: ").Append(this.VAlignment).Append("\n");
-            sb.Append("  OffsetX: ").Append(this.OffsetX).Append("\n");
-            sb.Append("  OffsetY: ").Append(this.OffsetY).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

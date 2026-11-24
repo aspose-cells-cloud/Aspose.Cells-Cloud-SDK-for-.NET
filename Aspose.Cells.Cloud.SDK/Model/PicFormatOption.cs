@@ -25,73 +25,48 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     ///            Represents picture format option
-    ///            
     /// </summary>
     public class PicFormatOption
     {
         /// <summary>
         /// Gets or sets the picture fill type.
-        ///  
         /// </summary>
-        public virtual string Type { get; set; }
+        [JsonPropertyName("Type")]
+        public string? Type { get; set; }
 
         /// <summary>
         /// Gets or sets how many the picture stack and scale with.
-        ///  
         /// </summary>
-        public virtual double? Scale { get; set; }
+        [JsonPropertyName("Scale")]
+        public double? Scale { get; set; }
 
         /// <summary>
         /// Gets or sets the left offset for stretching picture.
-        ///  
         /// </summary>
-        public virtual double? Left { get; set; }
+        [JsonPropertyName("Left")]
+        public double? Left { get; set; }
 
         /// <summary>
         /// Gets or sets the right offset for stretching picture.
-        ///  
         /// </summary>
-        public virtual double? Right { get; set; }
+        [JsonPropertyName("Right")]
+        public double? Right { get; set; }
 
         /// <summary>
         /// Gets or sets the top offset for stretching picture.
-        ///  
         /// </summary>
-        public virtual double? Top { get; set; }
+        [JsonPropertyName("Top")]
+        public double? Top { get; set; }
 
         /// <summary>
         /// Gets or sets the bottom offset for stretching picture.
-        ///  
         /// </summary>
-        public virtual double? Bottom { get; set; }
+        [JsonPropertyName("Bottom")]
+        public double? Bottom { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class PicFormatOption {\n");
-            sb.Append("  Type: ").Append(this.Type).Append("\n");
-            sb.Append("  Scale: ").Append(this.Scale).Append("\n");
-            sb.Append("  Left: ").Append(this.Left).Append("\n");
-            sb.Append("  Right: ").Append(this.Right).Append("\n");
-            sb.Append("  Top: ").Append(this.Top).Append("\n");
-            sb.Append("  Bottom: ").Append(this.Bottom).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

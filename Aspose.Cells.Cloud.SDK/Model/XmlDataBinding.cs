@@ -25,38 +25,18 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents Xml Data Binding information.
-    ///  
     /// </summary>
     public class XmlDataBinding
     {
         /// <summary>
         /// Gets source url of this data binding.
-        ///  
         /// </summary>
-        public virtual string Url { get; set; }
+        [JsonPropertyName("Url")]
+        public string? Url { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class XmlDataBinding {\n");
-            sb.Append("  Url: ").Append(this.Url).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }

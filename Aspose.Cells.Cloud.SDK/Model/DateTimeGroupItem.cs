@@ -25,14 +25,7 @@
 
 namespace Aspose.Cells.Cloud.SDK.Model
 {
-    using System;  
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-    using System.Drawing;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Converters;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// Represents the datetime's group setting.
@@ -42,55 +35,44 @@ namespace Aspose.Cells.Cloud.SDK.Model
         /// <summary>
         /// Gets and sets the group type.
         /// </summary>
-        public virtual string DateTimeGroupingType { get; set; }
+        [JsonPropertyName("DateTimeGroupingType")]
+        public string? DateTimeGroupingType { get; set; }
 
         /// <summary>
         /// Gets and sets the day of the grouped date time.
         /// </summary>
-        public virtual int? Day { get; set; }
+        [JsonPropertyName("Day")]
+        public int? Day { get; set; }
 
         /// <summary>
         /// Gets and sets the hour of the grouped date time.
         /// </summary>
-        public virtual int? Hour { get; set; }
+        [JsonPropertyName("Hour")]
+        public int? Hour { get; set; }
 
         /// <summary>
         /// Gets and sets the minute of the grouped date time.
         /// </summary>
-        public virtual int? Minute { get; set; }
+        [JsonPropertyName("Minute")]
+        public int? Minute { get; set; }
 
         /// <summary>
         /// Gets and sets the month of the grouped date time.
         /// </summary>
-        public virtual int? Month { get; set; }
+        [JsonPropertyName("Month")]
+        public int? Month { get; set; }
 
         /// <summary>
         /// Gets and sets the second of the grouped date time.
         /// </summary>
-        public virtual int? Second { get; set; }
+        [JsonPropertyName("Second")]
+        public int? Second { get; set; }
 
         /// <summary>
         /// Gets and sets the year of the grouped date time.
         /// </summary>
-        public virtual int? Year { get; set; }
+        [JsonPropertyName("Year")]
+        public int? Year { get; set; }
 
-        /// <summary>
-        /// Get the string presentation of the object.
-        /// </summary>
-        /// <returns>String presentation of the object.</returns>
-        public override string ToString()
-        {
-            var sb = new StringBuilder();
-            sb.Append("class DateTimeGroupItem {\n");
-            sb.Append("  DateTimeGroupingType: ").Append(this.DateTimeGroupingType).Append("\n");
-            sb.Append("  Day: ").Append(this.Day).Append("\n");
-            sb.Append("  Hour: ").Append(this.Hour).Append("\n");
-            sb.Append("  Minute: ").Append(this.Minute).Append("\n");
-            sb.Append("  Month: ").Append(this.Month).Append("\n");
-            sb.Append("  Second: ").Append(this.Second).Append("\n");
-            sb.Append("  Year: ").Append(this.Year).Append("\n");
-            sb.Append("}\n");
-            return sb.ToString();
-        }
     }
 }
