@@ -12,6 +12,8 @@ Built on the **Aspose.Cells Cloud Web API**, this MIT-licensed SDK supports adva
 
 It seamlessly integrates with **AWS**, **Microsoft Azure**, and **Google Cloud**, ensuring **high availability**, **scalability**, and **data integrity**. Ideal for serverless apps, microservices, and cloud automation workflows.
 
+**Starting with version v26.11.0, the Aspose.Cells Cloud SDK adopts a new model.**
+
 ## Quick Start Guide
 
 To get started with Aspose.Cells Cloud for .NET, follow these steps:
@@ -90,36 +92,6 @@ namespace Aspose.Cells.Cloud.SDK.Examples
 | [DBF](https://docs.fileformat.com/ebook/epub/)                    | DBF File Format                                                                                                                                                                     |          | &radic;  |
 | [EPUB](https://docs.fileformat.com/database/dbf/)                 | database file                                                                                                                                                                       |          | &radic;  |
 | [XHTML](https://docs.fileformat.com/web/xhtml/)                   | XHTML File Format                                                                                                                                                                   |          | &radic;  |
-
-## Architecture
-
-```mermaid
-graph TB
-
-    subgraph "Client Layer"
-        C1[Web Application]
-        C2[Mobile Application]
-        C3[Desktop Application]
-    end
-
-    subgraph "API Gateway Layer"
-        G1[Gateway Service]
-        G2[Authentication Services]
-        G3[Load Balancing]
-    end
-
-    subgraph "Cloud Microservices layer"
-        S1[User Application]
-        S2[Product Services]
-    end
-
-    C1 & C2 & C3 --> G1
-    G1 --> S1 & S2
-
-    style C1 fill:#e1f5fe
-    style G1 fill:#f3e5f5
-    style S1 fill:#e8f5e8
-```
 
 ## [Developer Reference](docs/DeveloperGuide.md#overview)
 
