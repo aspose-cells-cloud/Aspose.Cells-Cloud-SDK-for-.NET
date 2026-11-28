@@ -23,7 +23,6 @@ TestResults/
 test-results/
 node_modules/
 *.userprefs
-packages/
 *.gitattributes
 *.pyc
 # Built application files
