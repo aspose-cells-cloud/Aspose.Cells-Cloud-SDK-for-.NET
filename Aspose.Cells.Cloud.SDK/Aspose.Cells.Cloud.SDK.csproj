@@ -9,7 +9,7 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <AssemblyName>Aspose.Cells.Cloud.SDK</AssemblyName>
     <RootNamespace>Aspose.Cells.Cloud</RootNamespace>
-    <PackageId>Aspose.Cells.Cloud.SDK</PackageId>
+    <PackageId>Aspose.Cells-Cloud</PackageId>
     <Version>26.11.0</Version>
     <Description>Aspose.Cells Cloud SDK for .NET (generated from aspose.cells.cloud.specification.json)</Description>
   </PropertyGroup>
