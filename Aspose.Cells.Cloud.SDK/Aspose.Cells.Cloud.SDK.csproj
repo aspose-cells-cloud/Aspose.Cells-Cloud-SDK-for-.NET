@@ -5,16 +5,35 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+
     <AssemblyName>Aspose.Cells.Cloud.SDK</AssemblyName>
     <RootNamespace>Aspose.Cells.Cloud</RootNamespace>
     <PackageId>Aspose.Cells-Cloud</PackageId>
     <Version>26.11.0</Version>
-    <Description>Aspose.Cells Cloud SDK for .NET (generated from aspose.cells.cloud.specification.json)</Description>
+
+    <AssemblyTitle>Aspose.Cells Cloud SDK for .NET</AssemblyTitle>
+    <Description>Aspose.Cells Cloud SDK for .NET (generated from aspose.cells.cloud.specification.json). A powerful and fast cloud SDK for manipulating and converting Excel (XLS, XLSX, XLSB), ODS, CSV, JSON and HTML files. Zero external runtime dependencies, built on System.Text.Json and HttpClient.</Description>
+
+    <Authors>Aspose.Cells Cloud Team</Authors>
+    <Company>Aspose</Company>
+    <Owners>asposecloud</Owners>
+    <Copyright>MIT</Copyright>
+
+    <PackageProjectUrl>https://products.aspose.cloud/cells/family</PackageProjectUrl>
+    <RepositoryURL>https://github.com/aspose-cells-cloud/aspose-cells-cloud-dotnet/</RepositoryURL>
+    <RepositoryType>GitHub</RepositoryType>
+    <PackageTags>Cloud REST API Excel XLS XLSX XLSB CSV PDF JPG PNG HTML ODS XLSM OOXML Spreadsheet JSON SVG TIFF</PackageTags>
+    <PackageReleaseNotes>https://github.com/aspose-cells-cloud/aspose-cells-cloud-dotnet/releases/tag/26.11</PackageReleaseNotes>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <!-- No external PackageReferences: the client and the generated code use
        System.Text.Json and HttpClient, both in-box on net8.0. -->
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>
