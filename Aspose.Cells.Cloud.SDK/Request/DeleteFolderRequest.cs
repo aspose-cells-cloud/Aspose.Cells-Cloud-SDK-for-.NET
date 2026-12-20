@@ -33,17 +33,17 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class DeleteFolderRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter path.
+        /// Folder path e.g. '/folder'
         /// </summary>
         public string Path { get; set; }
 
         /// <summary>
-        /// Parameter recursive.
+        /// Enable to delete folders, subfolders and files
         /// </summary>
         public bool? Recursive { get; set; }
 
         /// <summary>
-        /// Parameter storageName.
+        /// Storage name
         /// </summary>
         public string? StorageName { get; set; }
 

@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model DbfSaveOptions.
+    /// Represents the options of saving dbf file.
     /// </summary>
     public class DbfSaveOptions : SaveOptions
     {

@@ -34,12 +34,12 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class SearchAllTextItemsInRemoteSpreadsheet_LegacyPutRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter folder.
+        /// The folder path where the workbook is stored.
         /// </summary>
         public string Folder { get; set; }
 
         /// <summary>
-        /// Parameter name.
+        /// The name of the workbook file.
         /// </summary>
         public string Name { get; set; }
 

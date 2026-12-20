@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model ImageSaveOptions.
+    /// Represents options of saving image file.
     /// </summary>
     public class ImageSaveOptions : SaveOptions
     {

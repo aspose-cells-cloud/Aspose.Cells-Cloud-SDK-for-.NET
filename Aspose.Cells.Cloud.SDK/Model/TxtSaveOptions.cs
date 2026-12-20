@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model TxtSaveOptions.
+    /// Represents the options of saving .txt file.
     /// </summary>
     public class TxtSaveOptions : SaveOptions
     {

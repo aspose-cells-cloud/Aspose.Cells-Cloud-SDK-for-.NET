@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model PptxSaveOptions.
+    /// Represents the options of saving pptx file.
     /// </summary>
     public class PptxSaveOptions : PaginatedSaveOptions
     {

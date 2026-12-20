@@ -33,12 +33,12 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class CreateFolderRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter path.
+        /// Folder path to create e.g. 'folder_1/folder_2/'
         /// </summary>
         public string Path { get; set; }
 
         /// <summary>
-        /// Parameter storageName.
+        /// Storage name
         /// </summary>
         public string? StorageName { get; set; }
 

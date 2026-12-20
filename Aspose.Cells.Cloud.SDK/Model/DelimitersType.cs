@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration DelimitersType.
+    /// Specifies the delimiter character used to split text.
     /// </summary>
     public enum DelimitersType
     {

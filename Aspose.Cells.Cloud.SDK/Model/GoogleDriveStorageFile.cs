@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model GoogleDriveStorageFile.
+    /// Google Drive file or folder information
     /// </summary>
     public class GoogleDriveStorageFile : StorageFile
     {

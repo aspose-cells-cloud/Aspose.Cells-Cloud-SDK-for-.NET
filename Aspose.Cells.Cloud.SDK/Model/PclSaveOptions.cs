@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model PclSaveOptions.
+    /// Represents the options of saving a PCL (Printer Command Language) file.
     /// </summary>
     public class PclSaveOptions : SaveOptions
     {

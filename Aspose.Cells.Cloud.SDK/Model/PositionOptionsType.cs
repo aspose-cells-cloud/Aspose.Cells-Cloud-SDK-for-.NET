@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration PositionOptionsType.
+    /// Specifies the position option for inserting or removing text relative to the existing content.
     /// </summary>
     public enum PositionOptionsType
     {

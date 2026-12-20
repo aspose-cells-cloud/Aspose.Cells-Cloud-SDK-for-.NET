@@ -29,7 +29,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model BrokenLinksResponse.
+    /// Represents the response containing a list of broken external links found in a workbook.
     /// </summary>
     public class BrokenLinksResponse : CellsCloudResponse
     {

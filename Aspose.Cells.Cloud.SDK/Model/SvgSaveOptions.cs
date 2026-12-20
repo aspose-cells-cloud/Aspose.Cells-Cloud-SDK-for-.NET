@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model SvgSaveOptions.
+    /// Represents the options of saving .svg file.
     /// </summary>
     public class SvgSaveOptions : SaveOptions
     {

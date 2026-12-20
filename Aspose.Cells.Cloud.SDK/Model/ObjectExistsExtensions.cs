@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model ObjectExistsExtensions.
+    /// File information extensions.
     /// </summary>
     public abstract class ObjectExistsExtensions
     {

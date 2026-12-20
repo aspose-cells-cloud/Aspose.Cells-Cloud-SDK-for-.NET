@@ -33,22 +33,22 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class CopyFolderRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter destPath.
+        /// Destination folder path e.g. '/dst'
         /// </summary>
         public string DestPath { get; set; }
 
         /// <summary>
-        /// Parameter srcPath.
+        /// Source folder path e.g. '/src'
         /// </summary>
         public string SrcPath { get; set; }
 
         /// <summary>
-        /// Parameter destStorageName.
+        /// Destination storage name
         /// </summary>
         public string? DestStorageName { get; set; }
 
         /// <summary>
-        /// Parameter srcStorageName.
+        /// Source storage name
         /// </summary>
         public string? SrcStorageName { get; set; }
 

@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model MHtmlSaveOptions.
+    /// Represents options of saving .mhtml file.
     /// </summary>
     public class MHtmlSaveOptions : SaveOptions
     {

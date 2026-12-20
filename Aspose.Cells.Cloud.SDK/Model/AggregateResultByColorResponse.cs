@@ -29,7 +29,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model AggregateResultByColorResponse.
+    /// Represents the response containing aggregate results grouped and summarized by cell color.
     /// </summary>
     public class AggregateResultByColorResponse : CellsCloudResponse
     {

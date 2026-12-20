@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model SaveOptionsData.
+    /// Represents the data for a save operation, including the save options, target filename, and storage.
     /// </summary>
     public class SaveOptionsData
     {

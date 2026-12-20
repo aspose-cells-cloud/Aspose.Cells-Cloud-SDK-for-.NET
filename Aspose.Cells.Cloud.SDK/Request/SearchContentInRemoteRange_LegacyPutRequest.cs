@@ -34,32 +34,32 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class SearchContentInRemoteRange_LegacyPutRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter cellArea.
+        /// Specify the search cell area (e.g., "A1:C10").
         /// </summary>
         public string CellArea { get; set; }
 
         /// <summary>
-        /// Parameter name.
+        /// Specify the search workbook file name.
         /// </summary>
         public string Name { get; set; }
 
         /// <summary>
-        /// Parameter searchText.
+        /// Specify the search content.
         /// </summary>
         public string SearchText { get; set; }
 
         /// <summary>
-        /// Parameter worksheet.
+        /// Specify the search worksheet name.
         /// </summary>
         public string Worksheet { get; set; }
 
         /// <summary>
-        /// Parameter folder.
+        /// The folder path where the workbook is stored.
         /// </summary>
         public string? Folder { get; set; }
 
         /// <summary>
-        /// Parameter ignoringCase.
+        /// Ignore the text case of the search. Default is true.
         /// </summary>
         public bool? IgnoringCase { get; set; }
 

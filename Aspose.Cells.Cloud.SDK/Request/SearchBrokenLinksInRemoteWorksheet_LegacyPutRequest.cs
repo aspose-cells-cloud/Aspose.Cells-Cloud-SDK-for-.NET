@@ -34,17 +34,17 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class SearchBrokenLinksInRemoteWorksheet_LegacyPutRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter name.
+        /// The name of the workbook file to be search.
         /// </summary>
         public string Name { get; set; }
 
         /// <summary>
-        /// Parameter worksheet.
+        /// Specify the worksheet for the lookup.
         /// </summary>
         public string Worksheet { get; set; }
 
         /// <summary>
-        /// Parameter folder.
+        /// The folder path where the workbook is stored.
         /// </summary>
         public string? Folder { get; set; }
 

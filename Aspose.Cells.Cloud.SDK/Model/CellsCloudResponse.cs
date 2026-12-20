@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model CellsCloudResponse.
+    /// Represents the CellsCloud Response.
     /// </summary>
     public class CellsCloudResponse
     {

@@ -33,27 +33,27 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class CopyFileRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter destPath.
+        /// Destination file path
         /// </summary>
         public string DestPath { get; set; }
 
         /// <summary>
-        /// Parameter srcPath.
+        /// Source file path e.g. '/folder/file.ext'
         /// </summary>
         public string SrcPath { get; set; }
 
         /// <summary>
-        /// Parameter destStorageName.
+        /// Destination storage name
         /// </summary>
         public string? DestStorageName { get; set; }
 
         /// <summary>
-        /// Parameter srcStorageName.
+        /// Source storage name
         /// </summary>
         public string? SrcStorageName { get; set; }
 
         /// <summary>
-        /// Parameter versionId.
+        /// File version ID to copy
         /// </summary>
         public string? VersionId { get; set; }
 

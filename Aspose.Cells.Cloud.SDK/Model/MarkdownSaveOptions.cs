@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model MarkdownSaveOptions.
+    /// Represents options of saving .md file.
     /// </summary>
     public class MarkdownSaveOptions : SaveOptions
     {

@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model DifSaveOptions.
+    /// Represents the options of saving dif file.
     /// </summary>
     public class DifSaveOptions : SaveOptions
     {

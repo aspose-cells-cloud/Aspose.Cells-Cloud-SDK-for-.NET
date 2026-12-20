@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model SpreadsheetML2003SaveOptions.
+    /// Represents the options of saving .xml file.
     /// </summary>
     public class SpreadsheetML2003SaveOptions : SaveOptions
     {

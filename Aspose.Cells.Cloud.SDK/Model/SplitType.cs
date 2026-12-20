@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration SplitType.
+    /// Specifies the direction in which text is split into separate cells.
     /// </summary>
     public enum SplitType
     {

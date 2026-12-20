@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model PaginatedSaveOptions.
+    /// Represents the options for pagination.
     /// </summary>
     public class PaginatedSaveOptions : SaveOptions
     {

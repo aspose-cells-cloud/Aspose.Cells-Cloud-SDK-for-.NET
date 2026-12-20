@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model FileVersion.
+    /// File Version
     /// </summary>
     public class FileVersion : StorageFile
     {

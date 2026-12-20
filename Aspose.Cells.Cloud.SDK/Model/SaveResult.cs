@@ -29,7 +29,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model SaveResult.
+    /// Represents save result.
     /// </summary>
     public class SaveResult
     {

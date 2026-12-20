@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model XlsbSaveOptions.
+    ///  Represents the options of saving .xlsb file.
     /// </summary>
     public class XlsbSaveOptions : SaveOptions
     {

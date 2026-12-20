@@ -28,7 +28,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model EbookSaveOptions.
+    /// Represents options of saving an ebook file (e.g. EPUB, MOBI). Inherits HTML export options to
+    /// generate the ebook content.
     /// </summary>
     public class EbookSaveOptions : HtmlSaveOptions
     {

@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model OoxmlSaveOptions.
+    /// Represents options of saving ooxml file.
     /// </summary>
     public class OoxmlSaveOptions : SaveOptions
     {

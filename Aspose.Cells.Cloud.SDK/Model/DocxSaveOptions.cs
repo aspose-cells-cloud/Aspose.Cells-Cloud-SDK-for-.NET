@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model DocxSaveOptions.
+    /// Represents options of saving .docx file.
     /// </summary>
     public class DocxSaveOptions : PaginatedSaveOptions
     {

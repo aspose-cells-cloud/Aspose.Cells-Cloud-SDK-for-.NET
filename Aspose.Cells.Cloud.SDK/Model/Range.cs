@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model Range.
+    /// Encapsulates the object that represents a range of cells within a spreadsheet.
     /// </summary>
     public class Range
     {

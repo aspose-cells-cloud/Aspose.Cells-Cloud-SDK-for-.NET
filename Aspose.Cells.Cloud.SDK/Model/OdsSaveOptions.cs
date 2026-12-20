@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model OdsSaveOptions.
+    /// Represents options of saving .ods file.
     /// </summary>
     public class OdsSaveOptions : SaveOptions
     {

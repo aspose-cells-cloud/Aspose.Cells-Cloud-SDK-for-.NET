@@ -33,12 +33,12 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class GetFilesListRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter path.
+        /// Folder path e.g. '/folder'
         /// </summary>
         public string? Path { get; set; }
 
         /// <summary>
-        /// Parameter storageName.
+        /// Storage name
         /// </summary>
         public string? StorageName { get; set; }
 

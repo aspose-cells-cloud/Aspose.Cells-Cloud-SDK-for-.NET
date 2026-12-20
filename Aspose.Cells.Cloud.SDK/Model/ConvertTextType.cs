@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration ConvertTextType.
+    /// Specifies the type of text conversion to apply.
     /// </summary>
     public enum ConvertTextType
     {

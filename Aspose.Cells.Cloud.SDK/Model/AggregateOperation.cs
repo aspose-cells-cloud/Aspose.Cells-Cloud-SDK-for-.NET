@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration AggregateOperation.
+    /// Specifies the type of aggregate operation to perform on a set of values.
     /// </summary>
     public enum AggregateOperation
     {

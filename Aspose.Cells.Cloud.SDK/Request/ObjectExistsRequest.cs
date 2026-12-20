@@ -33,17 +33,17 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class ObjectExistsRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter path.
+        /// File or folder path e.g. '/file.ext' or '/folder'
         /// </summary>
         public string Path { get; set; }
 
         /// <summary>
-        /// Parameter storageName.
+        /// Storage name
         /// </summary>
         public string? StorageName { get; set; }
 
         /// <summary>
-        /// Parameter versionId.
+        /// File version ID
         /// </summary>
         public string? VersionId { get; set; }
 

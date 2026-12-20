@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration ExtractTextType.
+    /// Specifies the method used to extract text from a cell value.
     /// </summary>
     public enum ExtractTextType
     {

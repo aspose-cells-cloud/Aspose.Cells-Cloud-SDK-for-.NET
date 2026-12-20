@@ -29,7 +29,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model SearchResponse.
+    /// Represents the response containing the results of a text search operation across a workbook.
     /// </summary>
     public class SearchResponse : CellsCloudResponse
     {

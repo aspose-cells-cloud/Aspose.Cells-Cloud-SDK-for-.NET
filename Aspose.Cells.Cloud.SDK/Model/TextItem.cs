@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model TextItem.
+    /// Represents a text item found during a text search operation, including its location and content.
     /// </summary>
     public class TextItem
     {

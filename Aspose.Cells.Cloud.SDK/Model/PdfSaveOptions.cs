@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model PdfSaveOptions.
+    /// Represents options of saving pdf file.
     /// </summary>
     public class PdfSaveOptions : SaveOptions
     {

@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model CellArea.
+    /// Represent an area of cells.
     /// </summary>
     public class CellArea
     {

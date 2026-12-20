@@ -33,17 +33,17 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class DeleteFileRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter path.
+        /// File path e.g. '/folder/file.ext'
         /// </summary>
         public string Path { get; set; }
 
         /// <summary>
-        /// Parameter storageName.
+        /// Storage name
         /// </summary>
         public string? StorageName { get; set; }
 
         /// <summary>
-        /// Parameter versionId.
+        /// File version ID to delete
         /// </summary>
         public string? VersionId { get; set; }
 

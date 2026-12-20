@@ -33,7 +33,8 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class MathCalculateRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter operation.
+        /// Specify calculation operation methods, including Addition, subtraction, multiplication, and
+        /// division.
         /// </summary>
         public string Operation { get; set; }
 
@@ -43,7 +44,7 @@ namespace Aspose.Cells.Cloud.SDK.Request
         public FileParameter Spreadsheet { get; set; }
 
         /// <summary>
-        /// Parameter value.
+        /// The specific value can be an integer or a floating point number.
         /// </summary>
         public string Value { get; set; }
 
@@ -53,7 +54,7 @@ namespace Aspose.Cells.Cloud.SDK.Request
         public string? Password { get; set; }
 
         /// <summary>
-        /// Parameter range.
+        /// Specified range.
         /// </summary>
         public string? Range { get; set; }
 
@@ -64,7 +65,7 @@ namespace Aspose.Cells.Cloud.SDK.Request
         public string? Region { get; set; }
 
         /// <summary>
-        /// Parameter worksheet.
+        /// Specified worksheet.
         /// </summary>
         public string? Worksheet { get; set; }
 

@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration ColorPositionType.
+    /// Specifies whether the color applies to the font or the background of a cell.
     /// </summary>
     public enum ColorPositionType
     {

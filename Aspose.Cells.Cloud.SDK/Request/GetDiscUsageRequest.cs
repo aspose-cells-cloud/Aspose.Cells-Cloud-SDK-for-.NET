@@ -33,7 +33,7 @@ namespace Aspose.Cells.Cloud.SDK.Request
     public class GetDiscUsageRequest : IRequestOption
     {
         /// <summary>
-        /// Parameter storageName.
+        /// Storage name
         /// </summary>
         public string? StorageName { get; set; }
 

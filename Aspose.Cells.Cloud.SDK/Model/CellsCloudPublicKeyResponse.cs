@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model CellsCloudPublicKeyResponse.
+    /// Represents the response containing the CellsCloud public key used for encryption operations.
     /// </summary>
     public class CellsCloudPublicKeyResponse : CellsCloudResponse
     {

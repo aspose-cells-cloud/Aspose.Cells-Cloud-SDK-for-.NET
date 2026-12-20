@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model XpsSaveOptions.
+    ///  Represents the options of saving .xps file.
     /// </summary>
     public class XpsSaveOptions : PaginatedSaveOptions
     {

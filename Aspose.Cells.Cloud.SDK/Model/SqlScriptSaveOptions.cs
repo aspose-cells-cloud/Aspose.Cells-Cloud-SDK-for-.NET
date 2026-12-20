@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model SqlScriptSaveOptions.
+    /// Represents the options of saving .sql file.
     /// </summary>
     public class SqlScriptSaveOptions : SaveOptions
     {

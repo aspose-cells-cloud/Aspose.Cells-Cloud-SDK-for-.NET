@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model RemoveCharactersByPosition.
+    /// Specifies which characters to remove based on their position within the text.
     /// </summary>
     public class RemoveCharactersByPosition
     {

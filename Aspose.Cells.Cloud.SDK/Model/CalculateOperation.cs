@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration CalculateOperation.
+    /// Specifies the arithmetic operation to apply during a calculation.
     /// </summary>
     public enum CalculateOperation
     {

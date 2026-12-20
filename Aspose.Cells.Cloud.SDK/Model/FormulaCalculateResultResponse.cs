@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model FormulaCalculateResultResponse.
+    /// Represents the response containing the calculated result of a formula in a specified worksheet.
     /// </summary>
     public class FormulaCalculateResultResponse : CellsCloudResponse
     {

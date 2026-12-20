@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration RemoveTextMethodType.
+    /// Specifies the method used to remove text from cell values.
     /// </summary>
     public enum RemoveTextMethodType
     {

@@ -11,7 +11,7 @@
     <AssemblyName>Aspose.Cells.Cloud.SDK</AssemblyName>
     <RootNamespace>Aspose.Cells.Cloud</RootNamespace>
     <PackageId>Aspose.Cells-Cloud</PackageId>
-    <Version>26.11.0</Version>
+    <Version>26.12.2</Version>
 
     <AssemblyTitle>Aspose.Cells Cloud SDK for .NET</AssemblyTitle>
     <Description>Aspose.Cells Cloud SDK for .NET (generated from aspose.cells.cloud.specification.json). A powerful and fast cloud SDK for manipulating and converting Excel (XLS, XLSX, XLSB), ODS, CSV, JSON and HTML files. Zero external runtime dependencies, built on System.Text.Json and HttpClient.</Description>

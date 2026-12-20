@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model BrokenLink.
+    /// Represents a broken hyperlink found within a spreadsheet, including its location and target address.
     /// </summary>
     public class BrokenLink
     {

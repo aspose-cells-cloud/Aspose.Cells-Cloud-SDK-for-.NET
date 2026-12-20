@@ -28,7 +28,8 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model PdfSecurityOptions.
+    /// Options for encrypting and access permissions for a PDF document.            PDF/A does not allow
+    /// security setting.
     /// </summary>
     public class PdfSecurityOptions
     {

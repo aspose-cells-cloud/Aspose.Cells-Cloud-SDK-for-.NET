@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model RenderingFont.
+    /// Font for rendering.
     /// </summary>
     public class RenderingFont
     {

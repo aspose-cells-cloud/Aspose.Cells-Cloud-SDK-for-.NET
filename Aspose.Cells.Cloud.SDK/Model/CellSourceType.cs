@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration CellSourceType.
+    /// Specifies the source type of cell formatting or data.
     /// </summary>
     public enum CellSourceType
     {

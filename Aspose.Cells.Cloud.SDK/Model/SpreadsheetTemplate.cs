@@ -28,7 +28,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model SpreadsheetTemplate.
+    /// Provides predefined spreadsheet template file names for common use cases.
     /// </summary>
     public class SpreadsheetTemplate
     {

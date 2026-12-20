@@ -26,7 +26,7 @@
 namespace Aspose.Cells.Cloud.SDK.Model
 {
     /// <summary>
-    /// Enumeration WordCaseType.
+    ///  Defines the types of word case transformations.
     /// </summary>
     public enum WordCaseType
     {

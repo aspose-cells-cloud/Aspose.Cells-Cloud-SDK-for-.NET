@@ -29,7 +29,7 @@ namespace Aspose.Cells.Cloud.SDK.Model
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// Model RenderingWatermark.
+    /// Watermark for rendering.
     /// </summary>
     public class RenderingWatermark
     {
