@@ -14,7 +14,7 @@
     <Version>26.12.2</Version>
 
     <AssemblyTitle>Aspose.Cells Cloud SDK for .NET</AssemblyTitle>
-    <Description>Aspose.Cells Cloud SDK for .NET (generated from aspose.cells.cloud.specification.json). A powerful and fast cloud SDK for manipulating and converting Excel (XLS, XLSX, XLSB), ODS, CSV, JSON and HTML files. Zero external runtime dependencies, built on System.Text.Json and HttpClient.</Description>
+    <Description>Aspose.Cells Cloud SDK for .NET (generated from aspose.cells.cloud.specification.json). A powerful and fast cloud SDK for manipulating and converting Excel (XLS, XLSX, XLSB), ODS, CSV, JSON and HTML files. Uses System.Text.Json and HttpClient, with Newtonsoft.Json and Microsoft.CSharp package references.</Description>
 
     <Authors>Aspose.Cells Cloud Team</Authors>
     <Company>Aspose</Company>
@@ -29,9 +29,11 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
-  <!-- No external PackageReferences: the client and the generated code use
-       System.Text.Json and HttpClient, both in-box on net8.0. -->
-
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+  </ItemGroup>
+    
   <ItemGroup>
     <None Include="..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
